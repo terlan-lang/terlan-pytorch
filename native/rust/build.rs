@@ -20,6 +20,7 @@ fn main() {
     build.file(root.join("cpp/tensor_ops.cc"));
     build.file(root.join("cpp/tensor_advanced.cc"));
     build.file(root.join("cpp/torchscript_compat.cc"));
+    build.file(root.join("cpp/checkpoint.cc"));
     build.file(root.join("cpp/terlan_enum_adapters.cc"));
     build.file(root.join("cpp/terlan_string_adapters.cc"));
     build.file(root.join("cpp/terlan_collection_adapters.cc"));
@@ -49,11 +50,13 @@ fn main() {
         println!("cargo:rustc-link-lib=dylib=torch_cuda");
         println!("cargo:rustc-link-lib=dylib=c10_cuda");
         if let Some(include) = cuda_include {
+            println!("cargo:rerun-if-changed={}", include.join("cuda.h").display());
+            println!("cargo:rerun-if-changed={}", include.join("cuda_runtime_api.h").display());
             build.define("TERLAN_LIBTORCH_CUDA", None);
             build.include(include);
         } else {
-            println!(
-                "cargo:warning=CUDA LibTorch is present but CUDA developer headers are unavailable; compiling the explicit CPU-safe stream fallback"
+            panic!(
+                "CUDA LibTorch requires cuda.h and cuda_runtime_api.h; install the CUDA developer headers in LIBTORCH/include or /usr/local/cuda/include (broken symlinks are not valid headers)"
             );
         }
     }

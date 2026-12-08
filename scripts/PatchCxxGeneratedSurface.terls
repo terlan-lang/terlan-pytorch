@@ -16,13 +16,14 @@ import std.system.Arguments.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
 canonical_files(): List[String] ->
     [
         "src/pytorch/Tensor.terl",
+        "src/pytorch/Checkpoint.terl",
         "src/pytorch/Optimizer.terl",
         "src/pytorch/CreationCompletionNative.terl",
         "src/pytorch/RangeNative.terl",
@@ -42,7 +43,7 @@ copy_one(repository: String, generated: String, relative: String): Bool ->
         Ok(contents) ->
             let adjusted =
                 if {
-                    relative == "native/rust/src/bin/native_boundary_helper.rs" -> String.append(contents, "\n");
+                    relative == "native/rust/src/bin/native_boundary_helper.rs" -> contents.append("\n");
                     true -> contents
                 };
             case File.write_text(destination, adjusted) {
@@ -60,8 +61,8 @@ patch_unique(generated: String): Bool ->
             let imports = "import pytorch.Tensor.{dispose, flatten}.\nimport std.core.Option.{None, Option, Some}.\n\n";
             let patched =
                 if {
-                    String.contains(source, "import std.core.Option.") -> source;
-                    true -> source.replace(marker, String.append(marker, imports))
+                    source.contains("import std.core.Option.") -> source;
+                    true -> source.replace(marker, marker.append(imports))
                 };
             case File.write_text(path, patched) {
                 Ok(Unit) -> true;
@@ -135,8 +136,24 @@ patch_packet_metadata(generated: String, repository: String): Bool ->
         _ -> false
     };
     if {
-        String.contains(source, "pytorch.tensor.try_import_packet") -> true;
-        true -> case File.write_text(path, String.append(source, entry)) {
+        source.contains("pytorch.tensor.try_import_packet") -> true;
+        true -> case File.write_text(path, source.append(entry)) {
+            Ok(Unit) -> true;
+            Err(_) -> false
+        }
+    }.
+
+patch_checkpoint_metadata(generated: String, repository: String): Bool ->
+    let path = child(generated, "native/terlan-native.toml");
+    when {
+        Ok(source) <- File.read_text(path);
+        Ok(entry) <- File.read_text(child(repository, "bindings/cxx/checkpoint-native.toml"))
+    } else {
+        _ -> false
+    };
+    if {
+        source.contains("pytorch.checkpoint.try_load") -> true;
+        true -> case File.write_text(path, source.append(entry)) {
             Ok(Unit) -> true;
             Err(_) -> false
         }
@@ -145,6 +162,7 @@ patch_packet_metadata(generated: String, repository: String): Bool ->
 execute(generated: String, repository: String): Bool ->
     copy_all(repository, generated, canonical_files())
         and patch_packet_metadata(generated, repository)
+        and patch_checkpoint_metadata(generated, repository)
         and patch_generated_exception_adapters(generated)
         and patch_generated_owned_adapters(generated)
         and patch_unique(generated).

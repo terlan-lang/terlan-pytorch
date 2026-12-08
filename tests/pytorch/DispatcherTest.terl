@@ -2853,3 +2853,12 @@ pub torchscript_output_outlives_disposed_model_and_input(): Bool ->
     dispose(input);
     let result = item_float(output);
     (dispose(output); result == 6.0).
+
+
+/** Exercises receiver dispatch through the native tensor helper. */
+@test
+pub receiver_methods_preserve_tensor_disposal(): Bool ->
+    let value = from_float(3.0);
+    let observed = value.item_float();
+    value.dispose();
+    observed == 3.0.

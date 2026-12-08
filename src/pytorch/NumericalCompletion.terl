@@ -15,7 +15,7 @@ pub type MemoryFormat: Int = CONTIGUOUS = 0 | PRESERVE = 1 | CHANNELS_LAST = 2 |
 /**
  * Lowers a typed memory format to LibTorch's stable enum value.
  */
-pub memory_format_code(format: MemoryFormat): Int ->
+pub (format: MemoryFormat) memory_format_code(): Int ->
     case format {
         MemoryFormat.CONTIGUOUS -> 0;
         MemoryFormat.PRESERVE -> 1;

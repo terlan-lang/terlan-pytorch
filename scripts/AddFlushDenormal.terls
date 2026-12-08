@@ -13,7 +13,7 @@ import std.system.Arguments.
 import type std.core.Option.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_manifest]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_manifest]: ").append(message));
     false.
 
 bool_type(): Json ->
@@ -215,8 +215,7 @@ execute(root: String): Bool ->
                         array_has(functions, "name", "set_flush_denormal") -> true;
                         true -> when {
                             Ok(rendered) <-
-                                Json.stringify_pretty(
-                                    document
+                                (document
                                         .put(
                                             "cpp_metadata",
                                             replace_metadata(
@@ -241,9 +240,8 @@ execute(root: String): Bool ->
                                                     updated_module_function(function_template),
                                                 ),
                                             ),
-                                        ),
-                                );
-                            Ok(Unit) <- File.write_text(root, String.append(rendered, "\n"))
+                                        )).stringify_pretty();
+                            Ok(Unit) <- File.write_text(root, rendered.append("\n"))
                         } else {
                             _ -> false
                         };

@@ -18,16 +18,16 @@ import type std.system.Process.{EnvironmentEntry, Output}.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_cxx_check]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_cxx_check]: ").append(message));
     false.
 
 announce(message: String): Bool ->
-    let _printed = println(String.append("[terlan_pytorch_cxx_check] ", message));
+    let _printed = println(("[terlan_pytorch_cxx_check] ").append(message));
     true.
 
 basename(path: String): String ->
@@ -46,27 +46,18 @@ run_command(
     environment: List[EnvironmentEntry],
 ): Bool ->
     let base =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_working_directory(
-                    Process.with_arguments(Process.command(program), arguments),
-                    working_directory,
-                ),
-                3_600_000,
-            ),
-            16_777_216,
-        );
+        ((((Process.command(program)).with_arguments(arguments)).with_working_directory(working_directory,)).with_timeout_ms(3_600_000,)).with_output_limit_bytes(16_777_216,);
     let request =
         if {
             environment == [] -> base;
-            true -> Process.with_environment(base, environment)
+            true -> base.with_environment(environment)
         };
-    case Process.run(request) {
+    case request.run() {
         Err(reason) -> failure(reason.message);
         Ok(output) ->
             if {
                 output.status == 0 -> true;
-                true -> failure(String.append(output.stderr, output.stdout))
+                true -> failure(output.stderr.append(output.stdout))
             }
     }.
 
@@ -80,7 +71,7 @@ run_test_files(
         [] -> true;
         [path | rest] ->
             if {
-                String.ends_with(path, ".terl") -> announce(String.append("running ", basename(path)))
+                path.ends_with(".terl") -> announce(("running ").append(basename(path)))
                     and run_command(compiler, ["--incremental", "test", path], repository, environment)
                     and run_test_files(rest, compiler, repository, environment);
                 true -> run_test_files(rest, compiler, repository, environment)
@@ -133,7 +124,7 @@ copy_supports(paths: List[String], destination_root: String): Bool ->
         [source | rest] ->
             let name = basename(source);
             if {
-                String.ends_with(name, "BehaviorSupport.terl")
+                name.ends_with("BehaviorSupport.terl")
                     or name == "OutputCompletionDTypeSupport.terl" -> copy_one(source, child(destination_root, name))
                     and copy_supports(rest, destination_root);
                 true -> copy_supports(rest, destination_root)
@@ -147,9 +138,9 @@ copy_tests(paths: List[String], destination_root: String, cuda: Bool): Bool ->
             let name = basename(source);
             let selected =
                 if {
-                    cuda -> String.ends_with(name, "CudaBehaviorTest.terl");
-                    true -> String.ends_with(name, "BehaviorTest.terl")
-                        and not String.ends_with(name, "CudaBehaviorTest.terl")
+                    cuda -> name.ends_with("CudaBehaviorTest.terl");
+                    true -> name.ends_with("BehaviorTest.terl")
+                        and not name.ends_with("CudaBehaviorTest.terl")
                 };
             if {
                 selected -> copy_one(source, child(destination_root, name))
@@ -245,7 +236,7 @@ copy_public_test_files(paths: List[String], destination: String, cuda: Bool): Bo
         [source | rest] ->
             let name = basename(source);
             let selected =
-                String.ends_with(name, "Test.terl")
+                name.ends_with("Test.terl")
                     and name != "TensorTest.terl"
                     and (cuda or name != "CudaTest.terl");
             if {
@@ -435,6 +426,7 @@ execute(mode: String, repository: String, compiler: String, libtorch: String): B
     repository,
     [],
 )
+        and run_command(compiler, ["lint", "--fix", "--only", "TL0507", child(generated, "src")], repository, [])
         and run_command(
     compiler,
     ["run", "scripts/CheckCxxExceptionSurface.terls", "--", repository, generated],

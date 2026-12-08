@@ -59,21 +59,21 @@ pub histogramdd_tensor_bins_result(
  * Projects the histogram tensor.
  */
 @compiler.native {pytorch.histogramdd.result_hist}
-pub histogramdd_result_hist(result: HistogramddResult): Tensor ->
+pub (result: HistogramddResult) histogramdd_result_hist(): Tensor ->
     native.
 
 /**
  * Projects histogram bin-edge tensors.
  */
 @compiler.native {pytorch.histogramdd.result_bin_edges}
-pub histogramdd_result_bin_edges(result: HistogramddResult): List[Tensor] ->
+pub (result: HistogramddResult) histogramdd_result_bin_edges(): List[Tensor] ->
     native.
 
 /**
  * Drops a histogramdd result carrier.
  */
 @compiler.native {pytorch.histogramdd.result_dispose}
-pub histogramdd_result_dispose(result: HistogramddResult): Unit ->
+pub (result: HistogramddResult) histogramdd_result_dispose(): Unit ->
     native.
 
 /**

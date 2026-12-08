@@ -53,7 +53,7 @@ pub struct StagingContext {
  */
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -74,30 +74,18 @@ run_command(
     environment: List[EnvironmentEntry],
 ): Option[Output] ->
     let base =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_working_directory(
-                    Process.with_arguments(Process.command(program), arguments),
-                    working_directory,
-                ),
-                600_000,
-            ),
-            16_777_216,
-        );
+        ((((Process.command(program)).with_arguments(arguments)).with_working_directory(working_directory,)).with_timeout_ms(600_000,)).with_output_limit_bytes(16_777_216,);
     let request =
         if {
             environment == [] -> base;
-            true -> Process.with_environment(base, environment)
+            true -> base.with_environment(environment)
         };
     let isolated =
-        Process.without_environment(
-            request,
-            [
+        request.without_environment([
                 "TERLAN_PYTORCH_NATIVE_BOUNDARY_HELPER_PATH",
                 "TERLAN_NDARRAY_NATIVE_BOUNDARY_HELPER_PATH",
-            ],
-        );
-    case Process.run(isolated) {
+            ],);
+    case isolated.run() {
         Err(reason) ->
             let _reported = failure("terlan_pytorch_consumer_process", reason.message);
             None;
@@ -120,7 +108,7 @@ command_succeeds(
                 output.status == 0 -> true;
                 true -> failure(
                     "terlan_pytorch_consumer_command",
-                    String.append(output.stderr, output.stdout),
+                    output.stderr.append(output.stdout),
                 )
             }
     }.
@@ -138,11 +126,11 @@ command_stdout(
         None -> None;
         Some(output) ->
             if {
-                output.status == 0 -> Some(String.trim(output.stdout));
+                output.status == 0 -> Some(output.stdout.trim());
                 true -> let _reported =
                     failure(
                         "terlan_pytorch_consumer_command",
-                        String.append(output.stderr, output.stdout),
+                        output.stderr.append(output.stdout),
                     );
                 None
             }
@@ -233,15 +221,13 @@ write_staged_manifest(
         Ok(contents) ->
             let path_dependency = "ndarray = { path = \"../terlan-ndarray\" }";
             if {
-                not String.contains(contents, path_dependency) -> failure(
+                not contents.contains(path_dependency) -> failure(
                     "terlan_pytorch_ndarray_dependency_missing",
                     "package manifest does not depend on ndarray",
                 );
                 true -> case File.write_text(
                     child(destination, "terlan.toml"),
-                    String.replace(
-                        contents,
-                        path_dependency,
+                    contents.replace(path_dependency,
                         String.concat(
                             [
                                 "ndarray = { git = \"",
@@ -250,8 +236,7 @@ write_staged_manifest(
                                 ndarray_revision,
                                 "\" }",
                             ],
-                        ),
-                    ),
+                        ),),
                 ) {
                     Ok(Unit) -> true;
                     Err(reason) -> failure("terlan_pytorch_consumer_manifest", reason.message)
@@ -343,7 +328,7 @@ fetch_dependencies(compiler: String, consumer: String): Bool ->
     Err(reason) -> failure("terlan_pytorch_consumer_lock", reason.message);
     Ok(contents) ->
         if {
-            String.contains(contents, "name = \"terlan-ndarray\"") -> true;
+            contents.contains("name = \"terlan-ndarray\"") -> true;
             true -> failure(
                 "terlan_pytorch_consumer_lock",
                 "resolved lock omits the transitive ndarray package",
@@ -356,21 +341,21 @@ fetch_dependencies(compiler: String, consumer: String): Bool ->
  */
 substitute_paths(source: String, repository: String, workspace: String): String ->
     let models = child(repository, "fixtures/models");
-    let s1 = String.replace(source, "$two_input_model", child(models, "weighted_difference.pt"));
-    let s2 = String.replace(s1, "$tensor_pair_model", child(models, "tensor_pair.pt"));
-    let s3 = String.replace(s2, "$scalar_float_model", child(models, "scalar_float.pt"));
-    let s4 = String.replace(s3, "$scalar_int_model", child(models, "scalar_int.pt"));
-    let s5 = String.replace(s4, "$scalar_bool_model", child(models, "scalar_bool.pt"));
-    let s6 = String.replace(s5, "$scalar_string_model", child(models, "scalar_string.pt"));
-    let s7 = String.replace(s6, "$int_list_model", child(models, "int_list.pt"));
-    let s8 = String.replace(s7, "$float_list_model", child(models, "float_list.pt"));
-    let s9 = String.replace(s8, "$bool_list_model", child(models, "bool_list.pt"));
-    let s10 = String.replace(s9, "$string_list_model", child(models, "string_list.pt"));
-    let s11 = String.replace(s10, "$optional_tensor_model", child(models, "optional_tensor.pt"));
-    let s12 = String.replace(s11, "$tensor_list_model", child(models, "tensor_list.pt"));
-    let s13 = String.replace(s12, "$invalid_model", child(models, "invalid.pt"));
-    let s14 = String.replace(s13, "$model", child(models, "double.pt"));
-    let s15 = String.replace(s14, "$workspace", workspace);
+    let s1 = source.replace("$two_input_model", child(models, "weighted_difference.pt"));
+    let s2 = s1.replace("$tensor_pair_model", child(models, "tensor_pair.pt"));
+    let s3 = s2.replace("$scalar_float_model", child(models, "scalar_float.pt"));
+    let s4 = s3.replace("$scalar_int_model", child(models, "scalar_int.pt"));
+    let s5 = s4.replace("$scalar_bool_model", child(models, "scalar_bool.pt"));
+    let s6 = s5.replace("$scalar_string_model", child(models, "scalar_string.pt"));
+    let s7 = s6.replace("$int_list_model", child(models, "int_list.pt"));
+    let s8 = s7.replace("$float_list_model", child(models, "float_list.pt"));
+    let s9 = s8.replace("$bool_list_model", child(models, "bool_list.pt"));
+    let s10 = s9.replace("$string_list_model", child(models, "string_list.pt"));
+    let s11 = s10.replace("$optional_tensor_model", child(models, "optional_tensor.pt"));
+    let s12 = s11.replace("$tensor_list_model", child(models, "tensor_list.pt"));
+    let s13 = s12.replace("$invalid_model", child(models, "invalid.pt"));
+    let s14 = s13.replace("$model", child(models, "double.pt"));
+    let s15 = s14.replace("$workspace", workspace);
     s15.
 
 /**
@@ -379,7 +364,7 @@ substitute_paths(source: String, repository: String, workspace: String): String 
 output_list(value: String): List[String] ->
     if {
         value == "" -> [];
-        true -> String.split(value, ",")
+        true -> value.split(",")
     }.
 
 /**
@@ -389,7 +374,7 @@ contains_all(output: String, expected: List[String]): Bool ->
     case expected {
         [] -> true;
         [marker | rest] ->
-            let present = String.contains(output, marker);
+            let present = output.contains(marker);
             let remaining = contains_all(output, rest);
             present and remaining
     }.
@@ -401,7 +386,7 @@ contains_none(output: String, forbidden: List[String]): Bool ->
     case forbidden {
         [] -> true;
         [marker | rest] ->
-            let absent = not String.contains(output, marker);
+            let absent = not output.contains(marker);
             let remaining = contains_none(output, rest);
             absent and remaining
     }.
@@ -419,7 +404,7 @@ write_fixture(path: String, source: String): Bool ->
  * Validates process status and every declared output marker.
  */
 output_contract(current: Scenario, output: Output): Bool ->
-    let combined = String.append(output.stderr, output.stdout);
+    let combined = output.stderr.append(output.stdout);
     let status_correct =
         if {
             current.mode == "success" -> output.status == 0;
@@ -491,8 +476,8 @@ run_scenarios(lines: List[String], context: ConsumerContext): Bool ->
         [] -> true;
         [line | rest] ->
             if {
-                line == "" or String.starts_with(line, "#") -> run_scenarios(rest, context);
-                true -> case String.split(line, "\t") {
+                line == "" or line.starts_with("#") -> run_scenarios(rest, context);
+                true -> case line.split("\t") {
                     [fixture, mode, build_directory, required, forbidden] ->
                         let current =
                             Scenario(
@@ -511,7 +496,7 @@ run_scenarios(lines: List[String], context: ConsumerContext): Bool ->
                     _ ->
                         failure(
                             "terlan_pytorch_consumer_manifest",
-                            String.append("invalid scenario row: ", line),
+                            ("invalid scenario row: ").append(line),
                         )
                 }
             }
@@ -529,7 +514,7 @@ run_cached_scenarios(context: StagingContext): Bool ->
             case {package_removed, ndarray_removed} {
                 {Ok(Unit), Ok(Unit)} ->
                     run_scenarios(
-                        String.split(contents, "\n"),
+                        contents.split("\n"),
                         ConsumerContext(
                             compiler = context.compiler,
                             repository = context.repository,
@@ -611,7 +596,7 @@ execute(
     if {
         not selection_valid -> failure(
             "terlan_pytorch_consumer_selector",
-            String.append("unknown consumer fixture: ", selector),
+            ("unknown consumer fixture: ").append(selector),
         );
         true -> execute_in_temporary(compiler, repository, libtorch, ndarray, selector)
     }.

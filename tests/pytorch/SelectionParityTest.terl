@@ -21,7 +21,7 @@ item(tensor: pytorch.Tensor.Tensor): Int ->
         Ok(value) <- converted
     } else {
         Err(_reason) ->
-            let _failed = fail(exit_reason(1));
+            let _failed = (exit_reason(1)).fail();
             0
     };
     value.

@@ -14,17 +14,20 @@ import std.system.Arguments.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[cxx_source_ownership]: ", message));
+    let _printed = eprintln(("error[cxx_source_ownership]: ").append(message));
     false.
 
 canonical_files(): List[String] ->
     [
         "native/rust/build.rs",
+        "native/rust/cpp/checkpoint.cc",
+        "native/rust/include/checkpoint.hpp",
+        "native/rust/include/checkpoint_pickle.hpp",
         "native/rust/src/lib.rs",
         "native/rust/cpp/cuda_stream.cc",
         "native/rust/cpp/libtorch_metadata.cc",
@@ -49,9 +52,9 @@ same_file(source: String, target: String, relative: String): Bool ->
         {Ok(left), Ok(right)} ->
             if {
                 left == right -> true;
-                true -> failure(String.append("generated CXX source drift: ", relative))
+                true -> failure(("generated CXX source drift: ").append(relative))
             };
-        _ -> failure(String.append("missing canonical/generated source: ", relative))
+        _ -> failure(("missing canonical/generated source: ").append(relative))
     }.
 
 check_all(repository: String, generated: String, paths: List[String]): Bool ->

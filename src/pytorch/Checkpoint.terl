@@ -1,0 +1,88 @@
+/**
+ * Native LibTorch checkpoint decoding and named tensor ownership. Trusted torch.save archives only.
+ */
+module pytorch.Checkpoint.
+
+import std.core.Error.
+import std.core.Result.{Err, Ok, Result}.
+import std.vm.Bytes.
+
+import type pytorch.Tensor.Tensor.
+
+/**
+ * Owned native value. Dispose explicitly.
+ */
+pub opaque type IValue.
+
+/**
+ * Owned native value. Dispose explicitly.
+ */
+pub opaque type Checkpoint.
+
+/**
+ * Trusted native checkpoint operation; dispose owned results explicitly.
+ */
+@compiler.native
+pub load(path: String): Checkpoint.
+
+/**
+ * Trusted native checkpoint operation; dispose owned results explicitly.
+ */
+@compiler.native
+pub decode(bytes: Bytes): IValue.
+
+/**
+ * Trusted native checkpoint operation; dispose owned results explicitly.
+ */
+@compiler.native
+pub (value: IValue) from_value(): Checkpoint.
+
+/**
+ * Trusted native checkpoint operation; dispose owned results explicitly.
+ */
+@compiler.native
+pub (checkpoint: Checkpoint) names(): List[String].
+
+/**
+ * Trusted native checkpoint operation; dispose owned results explicitly.
+ */
+@compiler.native
+pub (checkpoint: Checkpoint) tensor(name: String): Tensor.
+
+/**
+ * Dispose the native value.
+ */
+@compiler.native
+pub (value: Checkpoint) dispose(): Unit.
+
+/**
+ * Dispose the native value.
+ */
+@compiler.native
+pub (value: IValue) dispose_value(): Unit.
+
+/**
+ * Stable checkpoint loading error code.
+ */
+pub type CheckpointLoadFailed.
+
+/**
+ * A rejected checkpoint transfers no ownership.
+ */
+pub struct CheckpointError {
+    code: CheckpointLoadFailed,
+    message: String,
+}.
+
+/**
+ * Loads trusted named weights, preserving native format and I/O diagnostics.
+ */
+pub try_load(path: String): Result[Checkpoint, CheckpointError] ->
+    case try_load_native(path) {
+        Ok(value) -> Ok(value);
+        Err(error) -> Err(CheckpointError {code: CheckpointLoadFailed, message: error.message})
+    }.
+
+@compiler.native {pytorch.checkpoint.try_load}
+try_load_native(path: String): Result[Checkpoint, Error] ->
+    native.

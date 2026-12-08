@@ -18,7 +18,7 @@ pub type Layout: Int = STRIDED = 0.
 /**
  * Lowers a typed range layout to LibTorch's stable layout identifier.
  */
-pub layout_code(layout: Layout): Int ->
+pub (layout: Layout) layout_code(): Int ->
     case layout {
         Layout.STRIDED -> 0
     }.

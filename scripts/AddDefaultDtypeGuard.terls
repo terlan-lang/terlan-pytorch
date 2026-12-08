@@ -17,7 +17,7 @@ import std.system.Arguments.
 import type std.core.Option.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_manifest]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_manifest]: ").append(message));
     false.
 
 bool_type(): Json ->
@@ -477,15 +477,13 @@ execute(path: String): Bool ->
                     case locate_backend(modules, 0, module_count) {
                         None -> failure("BackendAvailability module is missing");
                         Some(index) ->
-                            case Json.stringify_pretty(
-                                document
+                            case (document
                                     .put("cpp_metadata", updated_metadata)
                                     .put("mapping", updated_mapping)
-                                    .put("modules", update_module(modules, index)),
-                            ) {
+                                    .put("modules", update_module(modules, index))).stringify_pretty() {
                                 Err(_reason) -> failure("could not render libtorch-cxx.json");
                                 Ok(rendered) ->
-                                    case File.write_text(path, String.append(rendered, "\n")) {
+                                    case File.write_text(path, rendered.append("\n")) {
                                         Ok(Unit) -> true;
                                         Err(_reason) ->
                                             failure("could not write libtorch-cxx.json")

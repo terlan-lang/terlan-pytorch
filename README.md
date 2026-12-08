@@ -57,6 +57,49 @@ Every operation that returns a `Tensor`, `TensorPair`, or `TorchScriptModel`
 returns a separately owned resource. Dispose each resource when it is no longer
 needed.
 
+## Named weight checkpoints
+
+`pytorch.Checkpoint.load(path)` reads a trusted `torch.save` named tensor
+dictionary through LibTorch. Protocol-2 Python `OrderedDict` state dictionaries
+are supported, including their final `_metadata` state. File bytes stay in native memory; loading
+does not require Python or pass the archive through the VM byte transport.
+
+```terlan
+import pytorch.Checkpoint.{load, tensor, names, dispose}.
+import pytorch.Tensor.{shape, dtype, dispose}.
+
+let checkpoint = load("qwen3-0.6B-base.pth");
+let weight = checkpoint.tensor("model.embed_tokens.weight");
+checkpoint.dispose();
+let dimensions = weight.shape();
+let element_type = weight.dtype();
+weight.dispose();
+```
+
+`checkpoint.names()` lists weight names. Retrieved tensors own references to
+their original storage and remain valid after checkpoint disposal; shapes and
+dtypes are preserved without conversion. Each returned tensor must be disposed.
+
+The supported root is a dictionary of string names to tensors. Nested training
+checkpoints, arbitrary Python objects, and Python `torch.load(weights_only=True)`
+security guarantees are outside this API. Archives retain their serialized
+devices; this API does not provide `map_location`. Use CPU checkpoints on CPU
+hosts. The Qwen3 0.6B base OrderedDict archive was verified to load 311 named tensors.
+
+For small archives, `decode(bytes)` uses the same native compatibility reader and
+returns an owned `IValue`; `value.from_value()` validates its named tensor
+dictionary and `value.dispose_value()` releases the intermediate value.
+Use `load(path)` for large model files.
+
+Use `try_load(path)` for recoverable loading: it returns
+`Result[Checkpoint, CheckpointError]` with `CheckpointLoadFailed` and the native
+diagnostic. Unsupported pickle protocols, other object state, malformed archives,
+and I/O errors are rejected. Only pickle metadata (at most 64 MiB) is transformed;
+tensor storage records are read directly from the open archive.
+
+Run `make checkpoint-check` to verify native errors, dtype preservation,
+named lookup, and Terlan ownership across checkpoint disposal.
+
 ## Setup
 
 The verified release host is Linux x86_64. macOS, Windows, Linux AArch64, and
@@ -102,7 +145,11 @@ make cuda-check LIBTORCH=/path/to/cuda/libtorch
 
 The admitted CUDA distribution must include the developer headers
 `include/cuda.h` and `include/cuda_runtime_api.h`; runtime-only CUDA bundles are
-rejected before compilation. Generated executables use relocatable package
+rejected before compilation. The native Cargo build also rejects a CUDA SDK
+with missing or broken header links instead of silently disabling stream support.
+Keep CUDA headers and runtime libraries inside the SDK or a stable toolkit
+installation, rather than linking to another project’s virtual environment.
+Generated executables use relocatable package
 RPATHs for the bundled `cuda-runtime` layout, while development invocations may
 provide equivalent toolkit directories through `LD_LIBRARY_PATH`.
 

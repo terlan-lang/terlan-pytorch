@@ -1,0 +1,23 @@
+module pytorch.RangeReceiverTest.
+
+import pytorch.Range.arange.
+import pytorch.Scalar.from_int.
+import pytorch.Tensor.{dispose, dtype, item_float, shape, sum}.
+
+@test
+pub default_integer_arange_keeps_native_failure_guards_lowerable(): Bool ->
+    let value = arange(from_int(6));
+    let total = value.sum();
+    let valid = value.shape() == [6] and value.dtype() == 4 and total.item_float() == 15.0;
+    total.dispose();
+    value.dispose();
+    valid.
+
+@test
+pub stepped_integer_arange_keeps_native_failure_guards_lowerable(): Bool ->
+    let value = arange(from_int(1), from_int(7), from_int(2));
+    let total = value.sum();
+    let valid = value.shape() == [3] and value.dtype() == 4 and total.item_float() == 9.0;
+    total.dispose();
+    value.dispose();
+    valid.

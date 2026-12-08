@@ -21,21 +21,21 @@ pub create_stream(device_index: Int, high_priority: Bool): Stream ->
  * Returns the stream device index.
  */
 @compiler.native {pytorch.cuda.stream.device_index}
-pub device_index(stream: Stream): Int ->
+pub (stream: Stream) device_index(): Int ->
     native.
 
 /**
  * Makes a CUDA stream current.
  */
 @compiler.native {pytorch.cuda.stream.set_current}
-pub set_current(stream: Stream): Unit ->
+pub (stream: Stream) set_current(): Unit ->
     native.
 
 /**
  * Synchronizes a CUDA stream.
  */
 @compiler.native {pytorch.cuda.stream.synchronize}
-pub synchronize(stream: Stream): Unit ->
+pub (stream: Stream) synchronize(): Unit ->
     native.
 
 /**
@@ -49,7 +49,7 @@ pub record_stream(tensor: Tensor, stream: Stream): Unit ->
  * Releases an owned CUDA stream resource.
  */
 @compiler.native {pytorch.cuda.stream.dispose}
-pub dispose(stream: Stream): Unit ->
+pub (stream: Stream) dispose(): Unit ->
     native.
 
 /**

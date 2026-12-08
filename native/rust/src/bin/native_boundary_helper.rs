@@ -246,6 +246,8 @@ enum HandleValue {
     PytorchOptimizerAdam(cxx::UniquePtr<ffi::Adam>),
     PytorchHistogramddNativeHistogramddResult(cxx::UniquePtr<ffi::HistogramddResult>),
     PytorchStorageNativeStorageHandle(cxx::UniquePtr<ffi::StorageHandle>),
+    PytorchCheckpointIValue(cxx::UniquePtr<ffi::IValue>),
+    PytorchCheckpointCheckpoint(cxx::UniquePtr<ffi::Checkpoint>),
 }
 
 #[derive(Clone)]
@@ -51334,6 +51336,94 @@ impl Worker {
                 self.handles.insert(id, HandleEntry { generation: 1, type_name: "pytorch.Tensor.Tensor", value: HandleValue::PytorchTensorTensor(result) });
                 format!("ok_handle {} {id} 1 {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("pytorch.Tensor.Tensor"))
             }
+            "pytorch.checkpoint.load" | "pytorch.checkpoint.try_load" => {
+                let [Arg::String(arg_0)] = request.args.as_slice() else {
+                    return protocol_error("invalid_arguments", "load received invalid arguments");
+                };
+                let value = ffi::terlan_owned_value_pytorch_checkpoint_load(arg_0.as_str());
+                if value.is_null() {
+                    return checkpoint_failure(request.operation == "pytorch.checkpoint.try_load");
+                }
+                self.next_id += 1;
+                let id = self.next_id;
+                self.handles.insert(id, HandleEntry { generation: 1, type_name: "pytorch.Checkpoint.Checkpoint", value: HandleValue::PytorchCheckpointCheckpoint(value) });
+                let tag = if request.operation == "pytorch.checkpoint.try_load" { "result_ok_handle" } else { "ok_handle" };
+                format!("{tag} {} {id} 1 {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("pytorch.Checkpoint.Checkpoint"))
+            }
+            "pytorch.checkpoint.decode" => {
+                let [Arg::Bytes(arg_0)] = request.args.as_slice() else {
+                    return protocol_error("invalid_arguments", "decode received invalid arguments");
+                };
+                let value = ffi::terlan_owned_value_pytorch_checkpoint_decode(arg_0.as_slice());
+                if value.is_null() {
+                    return checkpoint_failure(false);
+                }
+                self.next_id += 1;
+                let id = self.next_id;
+                self.handles.insert(id, HandleEntry { generation: 1, type_name: "pytorch.Checkpoint.IValue", value: HandleValue::PytorchCheckpointIValue(value) });
+                format!("ok_handle {} {id} 1 {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("pytorch.Checkpoint.IValue"))
+            }
+            "pytorch.checkpoint.from_value" => {
+                let [Arg::Handle(arg_0)] = request.args.as_slice() else {
+                    return protocol_error("invalid_arguments", "from_value received invalid arguments");
+                };
+                let arg_0_entry = match self.live(arg_0, "pytorch.Checkpoint.IValue") { Ok(entry) => entry, Err(error) => return error };
+                let HandleValue::PytorchCheckpointIValue(arg_0_value) = &arg_0_entry.value else { return protocol_error("handle_type_mismatch", "pytorch.Checkpoint.IValue"); };
+                let arg_0_ref = arg_0_value.as_ref().expect("validated non-null handle");
+                let value = ffi::terlan_owned_value_pytorch_checkpoint_from_value(arg_0_ref);
+                if value.is_null() {
+                    return checkpoint_failure(false);
+                }
+                self.next_id += 1;
+                let id = self.next_id;
+                self.handles.insert(id, HandleEntry { generation: 1, type_name: "pytorch.Checkpoint.Checkpoint", value: HandleValue::PytorchCheckpointCheckpoint(value) });
+                format!("ok_handle {} {id} 1 {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("pytorch.Checkpoint.Checkpoint"))
+            }
+            "pytorch.checkpoint.last_error" => {
+                if !request.args.is_empty() { return protocol_error("invalid_arguments", "last_error expects no arguments"); }
+                let result = ffi_result!(ffi::checkpoint_last_error());
+                let Some(result) = result.as_ref() else { return protocol_error("native_null_value", "checkpoint diagnostic was null"); };
+                format!("ok_string {}", STANDARD.encode(result.as_bytes()))
+            }
+            "pytorch.checkpoint.names" => {
+                let [Arg::Handle(arg_0)] = request.args.as_slice() else {
+                    return protocol_error("invalid_arguments", "names received invalid arguments");
+                };
+                let entry = match self.live(arg_0, "pytorch.Checkpoint.Checkpoint") { Ok(entry) => entry, Err(error) => return error };
+                let HandleValue::PytorchCheckpointCheckpoint(value) = &entry.value else { return protocol_error("handle_type_mismatch", "pytorch.Checkpoint.Checkpoint"); };
+                let result = ffi_result!(value.as_ref().expect("validated non-null handle").names());
+                let Some(result) = result.as_ref() else { return protocol_error("native_null_value", "string list result was null"); };
+                if result.is_empty() { "ok_strings".to_string() } else { format!("ok_strings {}", result.iter().map(|value| STANDARD.encode(value.as_bytes())).collect::<Vec<_>>().join(",")) }
+            }
+            "pytorch.checkpoint.tensor" => {
+                let [Arg::Handle(arg_0), Arg::String(arg_1)] = request.args.as_slice() else {
+                    return protocol_error("invalid_arguments", "tensor received invalid arguments");
+                };
+                let entry = match self.live(arg_0, "pytorch.Checkpoint.Checkpoint") { Ok(entry) => entry, Err(error) => return error };
+                let HandleValue::PytorchCheckpointCheckpoint(value) = &entry.value else { return protocol_error("handle_type_mismatch", "pytorch.Checkpoint.Checkpoint"); };
+                let result = ffi::terlan_owned_value_pytorch_checkpoint_tensor(value.as_ref().expect("validated non-null handle"), arg_1.as_str());
+                if result.is_null() { return checkpoint_failure(false); }
+                self.next_id += 1;
+                let id = self.next_id;
+                self.handles.insert(id, HandleEntry { generation: 1, type_name: "pytorch.Tensor.Tensor", value: HandleValue::PytorchTensorTensor(result) });
+                format!("ok_handle {} {id} 1 {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("pytorch.Tensor.Tensor"))
+            }
+            "pytorch.checkpoint.dispose" => {
+                let [Arg::Handle(arg_0)] = request.args.as_slice() else {
+                    return protocol_error("invalid_arguments", "dispose received invalid arguments");
+                };
+                if let Err(error) = self.validate(arg_0, "pytorch.Checkpoint.Checkpoint") { return error; }
+                self.handles.remove(&arg_0.id);
+                "ok_unit".to_string()
+            }
+            "pytorch.checkpoint.dispose_value" => {
+                let [Arg::Handle(arg_0)] = request.args.as_slice() else {
+                    return protocol_error("invalid_arguments", "dispose_value received invalid arguments");
+                };
+                if let Err(error) = self.validate(arg_0, "pytorch.Checkpoint.IValue") { return error; }
+                self.handles.remove(&arg_0.id);
+                "ok_unit".to_string()
+            }
             _ => protocol_error("unknown_operation", &request.operation),
         }
     }
@@ -51618,4 +51708,13 @@ mod packet_result_tests {
         assert_eq!(reply, "ok_unit");
         assert!(worker.handles.is_empty());
     }
+}
+
+fn checkpoint_failure(fallible: bool) -> String {
+    let message = ffi::checkpoint_last_error().ok()
+        .and_then(|value| value.as_ref().map(|text| text.to_string_lossy().into_owned()))
+        .filter(|text| !text.is_empty())
+        .unwrap_or_else(|| "Native checkpoint operation failed".into());
+    let tag = if fallible { "result_err" } else { "err" };
+    format!("{tag} {} {}", STANDARD.encode("checkpoint_load_failed"), STANDARD.encode(message))
 }

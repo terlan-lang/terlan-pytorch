@@ -17,7 +17,7 @@ import type std.system.Process.{EnvironmentEntry, Output}.
  */
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -33,9 +33,9 @@ failure(code: String, message: String): Bool ->
  */
 read_required(path: String, code: String): Option[String] ->
     case File.read_text(path) {
-        Ok(contents) -> Some(String.trim(contents));
+        Ok(contents) -> Some(contents.trim());
         Err(_reason) ->
-            let _reported = failure(code, String.append("missing LibTorch file: ", path));
+            let _reported = failure(code, ("missing LibTorch file: ").append(path));
             None
     }.
 
@@ -46,7 +46,7 @@ require_file(path: String, code: String, description: String): Bool ->
     if {
         File.exists(path) -> true;
         code.is_empty() -> false;
-        true -> failure(code, String.append(description, path))
+        true -> failure(code, description.append(path))
     }.
 
 /**
@@ -58,19 +58,13 @@ run(
     environment: List[EnvironmentEntry],
 ): Option[Output] ->
     let base =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_arguments(Process.command(program), arguments),
-                120_000,
-            ),
-            16_777_216,
-        );
+        (((Process.command(program)).with_arguments(arguments)).with_timeout_ms(120_000,)).with_output_limit_bytes(16_777_216,);
     let request =
         if {
             environment == [] -> base;
-            true -> Process.with_environment(base, environment)
+            true -> base.with_environment(environment)
         };
-    case Process.run(request) {
+    case request.run() {
         Err(reason) ->
             let _reported = failure("terlan_pytorch_libtorch_inspection_failed", reason.message);
             None;
@@ -80,7 +74,7 @@ run(
                 true -> let _reported =
                     failure(
                         "terlan_pytorch_libtorch_inspection_failed",
-                        String.append(output.stderr, output.stdout),
+                        output.stderr.append(output.stdout),
                     );
                 None
             }
@@ -93,9 +87,9 @@ contains_symbol(lines: List[String], symbol: String): Bool ->
     case lines {
         [] -> false;
         [line | rest] ->
-            let trimmed = String.trim(line);
+            let trimmed = line.trim();
             trimmed == symbol
-                or String.ends_with(trimmed, String.append(" ", symbol))
+                or trimmed.ends_with((" ").append(symbol))
                 or contains_symbol(rest, symbol)
     }.
 
@@ -103,13 +97,13 @@ contains_symbol(lines: List[String], symbol: String): Bool ->
  * Requires every symbol in an ordered list.
  */
 require_symbols(output: Output, symbols: List[String], code: String, description: String): Bool ->
-    let lines = String.split(output.stdout, "\n");
+    let lines = output.stdout.split("\n");
     case symbols {
         [] -> true;
         [symbol | rest] ->
             if {
                 contains_symbol(lines, symbol) -> require_symbols(output, rest, code, description);
-                true -> failure(code, String.append(description, symbol))
+                true -> failure(code, description.append(symbol))
             }
     }.
 
@@ -187,7 +181,7 @@ valid_version(actual: String, flavor: String): Bool ->
         );
         true -> failure(
             "terlan_pytorch_libtorch_flavor",
-            String.append("unsupported LibTorch flavor: ", flavor),
+            ("unsupported LibTorch flavor: ").append(flavor),
         )
     }.
 
@@ -255,11 +249,11 @@ check_cuda(root: String, cuda_library: String): Bool ->
     } else {
         _ -> false
     };
-    (let dependency_output = String.append(dependencies.stdout, dependencies.stderr);
+    (let dependency_output = dependencies.stdout.append(dependencies.stderr);
 if {
-    String.contains(dependency_output, "not found") -> failure(
+    dependency_output.contains("not found") -> failure(
         "terlan_pytorch_libtorch_cuda_runtime_dependency_missing",
-        String.append("unresolved CUDA runtime dependencies: ", dependency_output),
+        ("unresolved CUDA runtime dependencies: ").append(dependency_output),
     );
     true -> true
 }).
@@ -305,7 +299,7 @@ check(root: String, flavor: String): Bool ->
         _ -> false
     };
     if {
-        not String.contains(demangled.stdout, "torch::jit::load(") -> failure(
+        not demangled.stdout.contains("torch::jit::load(") -> failure(
             "terlan_pytorch_libtorch_torchscript_load_missing",
             "LibTorch does not export torch::jit::load",
         );

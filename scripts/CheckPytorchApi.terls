@@ -24,7 +24,7 @@ struct Inventory {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[pytorch.api]: ", message));
+    let _printed = eprintln(("error[pytorch.api]: ").append(message));
     false.
 
 invalid(reason: String): Inventory ->
@@ -55,7 +55,7 @@ reverse_strings(values: List[String], output: List[String]): List[String] ->
 
 json_strings(value: Json): Option[List[String]] ->
     case value.length() {
-        Ok(length) -> json_strings_at(value, 0, length, List.new[String]());
+        Ok(length) -> json_strings_at(value, 0, length, List[String]());
         Err(_reason) -> None
     }.
 
@@ -66,7 +66,7 @@ json_strings_at(
     output: List[String],
 ): Option[List[String]] ->
     if {
-        index == length -> Some(reverse_strings(output, List.new[String]()));
+        index == length -> Some(reverse_strings(output, List[String]()));
         true -> when {
             Ok(item) <- value.at(index);
             Ok(text) <- item.as_string()
@@ -187,7 +187,7 @@ available_functions(manifest: Json): Option[Map[String, Bool]] ->
     } else {
         _ -> None
     };
-    collect_manifest_modules(modules, 0, module_count, Map.new[String, Bool]()).
+    collect_manifest_modules(modules, 0, module_count, Map[String, Bool]()).
 
 mapping(policy: Json, signature: String): Option[{String, String}] ->
     when {
@@ -225,28 +225,28 @@ contains_any(source: String, tokens: List[String]): Bool ->
     case tokens {
         [] -> false;
         [token | rest] ->
-            not token.is_empty() and String.contains(source, token) or contains_any(source, rest)
+            not token.is_empty() and source.contains(token) or contains_any(source, rest)
     }.
 
 evidence_operation_tokens(signature: String): List[String] ->
-    let before_arguments = first_segment(String.split(signature, "("), signature);
-    let operation_parts = String.split(before_arguments, ".");
+    let before_arguments = first_segment(signature.split("("), signature);
+    let operation_parts = before_arguments.split(".");
     let first = first_segment(operation_parts, before_arguments);
     let last = last_segment(operation_parts, before_arguments);
     [
         first,
-        String.replace(first, "unsafe_", ""),
-        String.replace(first, "sym_", ""),
-        String.replace(first, "_nd", ""),
+        first.replace("unsafe_", ""),
+        first.replace("sym_", ""),
+        first.replace("_nd", ""),
         last,
     ].
 
 evidence_matches_target(path: String, target: String, signature: String): Bool ->
     case File.read_text(path) {
         Ok(source) ->
-            let leaf = last_segment(String.split(target, "."), target);
-            let test_marker = String.contains(source, "@test") or String.contains(source, "#[test]");
-            (String.contains(source, leaf) or contains_any(source, evidence_operation_tokens(signature)))
+            let leaf = last_segment(target.split("."), target);
+            let test_marker = source.contains("@test") or source.contains("#[test]");
+            (source.contains(leaf) or contains_any(source, evidence_operation_tokens(signature)))
                 and test_marker;
         Err(_reason) -> false
     }.
@@ -276,7 +276,7 @@ classify_schemas(
             );
         [signature | rest] ->
             if {
-                seen.contains_key(signature) -> invalid(String.append("duplicate frozen schema: ", signature));
+                seen.contains_key(signature) -> invalid(("duplicate frozen schema: ").append(signature));
                 true -> let _seen = seen.put(signature, true);
                 let implemented = mapping(implemented_policy, signature);
                 let equivalent = mapping(equivalent_policy, signature);
@@ -293,7 +293,7 @@ classify_schemas(
     None -> 0
 };
                 if {
-                    category_count > 1 -> invalid(String.append("schema has multiple classifications: ", signature));
+                    category_count > 1 -> invalid(("schema has multiple classifications: ").append(signature));
                     true -> case {implemented, equivalent, excluded} {
                         {Some({target, evidence}), None, None} ->
                             if {
@@ -367,7 +367,7 @@ classify_schemas(
                             };
                         {None, None, Some(reason)} ->
                             if {
-                                reason.is_empty() -> invalid(String.append("empty exclusion reason: ", signature));
+                                reason.is_empty() -> invalid(("empty exclusion reason: ").append(signature));
                                 true -> classify_schemas(
                                     rest,
                                     implemented_policy,
@@ -440,7 +440,7 @@ classify(
             or build_hash != "cf30153c4c131c8164ee7798e5022d810682e2cb"
             or header_sha256 != expected_reference_hash
             or schema_count != expected_schema_count
-            or List.length(schemas) != schema_count -> invalid("pinned PyTorch reference identity or schema count drifted");
+            or schemas.length() != schema_count -> invalid("pinned PyTorch reference identity or schema count drifted");
         true -> let inventory =
             classify_schemas(
                 schemas,
@@ -448,7 +448,7 @@ classify(
                 equivalent_policy,
                 excluded_policy,
                 available,
-                Map.new[String, Bool](),
+                Map[String, Bool](),
                 0,
                 0,
                 0,
@@ -494,8 +494,8 @@ render(
                     },
                 ),
             );
-    case Json.stringify_pretty(report) {
-        Ok(value) -> Some(String.append(value, "\n"));
+    case report.stringify_pretty() {
+        Ok(value) -> Some(value.append("\n"));
         Err(_reason) -> None
     }.
 
@@ -534,7 +534,7 @@ execute(
     _ -> failure("cannot render the API report")
 };
 if {
-    not inventory.valid -> failure(String.append("classification policy is inconsistent: ", inventory.reason));
+    not inventory.valid -> failure(("classification policy is inconsistent: ").append(inventory.reason));
     inventory.missing > 0 and not allow -> failure("unclassified PyTorch schemas remain");
     true -> case File.write_text(report_path, report) {
         Ok(Unit) ->
@@ -543,13 +543,13 @@ if {
                     String.concat(
                         [
                             label,
-                            Int.to_string(inventory.implemented),
+                            inventory.implemented.to_string(),
                             " implemented, ",
-                            Int.to_string(inventory.equivalent),
+                            inventory.equivalent.to_string(),
                             " equivalent, ",
-                            Int.to_string(inventory.non_applicable),
+                            inventory.non_applicable.to_string(),
                             " non-applicable, ",
-                            Int.to_string(inventory.missing),
+                            inventory.missing.to_string(),
                             " missing",
                         ],
                     ),

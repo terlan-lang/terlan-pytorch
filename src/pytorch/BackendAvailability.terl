@@ -286,7 +286,7 @@ pub enter_inference_mode(enabled: Bool = true): InferenceModeGuard ->
  * Releases the inference-mode guard and restores prior state.
  */
 @compiler.native {pytorch.backend_availability.inference_mode_dispose}
-pub dispose_inference_mode(guard: InferenceModeGuard): Unit ->
+pub (guard: InferenceModeGuard) dispose_inference_mode(): Unit ->
     native.
 
 /**
@@ -300,7 +300,7 @@ pub enter_autocast_cpu(enabled: Bool, dtype: Int, cache_enabled: Bool): Autocast
  * Restores CPU autocast state and releases the guard.
  */
 @compiler.native {pytorch.backend_availability.autocast_cpu_dispose}
-pub dispose_autocast_cpu(guard: AutocastCpuGuard): Unit ->
+pub (guard: AutocastCpuGuard) dispose_autocast_cpu(): Unit ->
     native.
 
 /**
@@ -314,7 +314,7 @@ pub enter_anomaly_mode(enabled: Bool, check_nan: Bool): AnomalyModeGuard ->
  * Restores anomaly detection state and releases the guard.
  */
 @compiler.native {pytorch.backend_availability.anomaly_mode_dispose}
-pub dispose_anomaly_mode(guard: AnomalyModeGuard): Unit ->
+pub (guard: AnomalyModeGuard) dispose_anomaly_mode(): Unit ->
     native.
 
 /**
@@ -328,7 +328,7 @@ pub enter_warning_mode(enabled: Bool): WarningModeGuard ->
  * Restores warning policy and releases the guard.
  */
 @compiler.native {pytorch.backend_availability.warning_mode_dispose}
-pub dispose_warning_mode(guard: WarningModeGuard): Unit ->
+pub (guard: WarningModeGuard) dispose_warning_mode(): Unit ->
     native.
 
 /**
@@ -342,7 +342,7 @@ pub enter_deterministic_algorithms(enabled: Bool, warn_only: Bool): Deterministi
  * Restores deterministic-algorithm state and releases the guard.
  */
 @compiler.native {pytorch.backend_availability.deterministic_algorithms_dispose}
-pub dispose_deterministic_algorithms(guard: DeterministicAlgorithmsGuard): Unit ->
+pub (guard: DeterministicAlgorithmsGuard) dispose_deterministic_algorithms(): Unit ->
     native.
 
 /**
@@ -356,7 +356,7 @@ pub enter_float32_matmul_precision_code(code: Int): Float32MatmulPrecisionGuard 
  * Restores float32 matmul precision and releases the guard.
  */
 @compiler.native {pytorch.backend_availability.float32_matmul_precision_dispose}
-pub dispose_float32_matmul_precision(guard: Float32MatmulPrecisionGuard): Unit ->
+pub (guard: Float32MatmulPrecisionGuard) dispose_float32_matmul_precision(): Unit ->
     native.
 
 /**
@@ -370,7 +370,7 @@ pub enter_default_dtype(dtype: Int): DefaultDtypeGuard ->
  * Restores default dtype and releases the guard.
  */
 @compiler.native {pytorch.backend_availability.default_dtype_dispose}
-pub dispose_default_dtype(guard: DefaultDtypeGuard): Unit ->
+pub (guard: DefaultDtypeGuard) dispose_default_dtype(): Unit ->
     native.
 
 /**

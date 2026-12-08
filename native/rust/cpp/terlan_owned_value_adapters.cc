@@ -10100,6 +10100,38 @@ std::unique_ptr<at::Tensor> terlan_owned_value_pytorch_scalartensorcompletion_sc
   }
 }
 
+std::unique_ptr<at::native::Checkpoint> terlan_owned_value_pytorch_checkpoint_load(rust::Str path) noexcept {
+  try {
+    return std::make_unique<at::native::Checkpoint>(checkpoint_load(std::string_view(path.data(), path.size())));
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+std::unique_ptr<c10::IValue> terlan_owned_value_pytorch_checkpoint_decode(rust::Slice<const std::uint8_t> bytes) noexcept {
+  try {
+    return std::make_unique<c10::IValue>(checkpoint_decode(std::vector<char>(bytes.begin(), bytes.end())));
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+std::unique_ptr<at::native::Checkpoint> terlan_owned_value_pytorch_checkpoint_from_value(const c10::IValue& value) noexcept {
+  try {
+    return std::make_unique<at::native::Checkpoint>(checkpoint_from_value(value));
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+std::unique_ptr<at::Tensor> terlan_owned_value_pytorch_checkpoint_tensor(const at::native::Checkpoint& value, rust::Str name) noexcept {
+  try {
+    return std::make_unique<at::Tensor>(value.tensor(std::string_view(name.data(), name.size())));
+  } catch (...) {
+    return nullptr;
+  }
+}
+
 std::unique_ptr<TerlanOwnedTuplePytorchTensorEmbeddingBag> terlan_owned_tuple_pytorch_tensor_embedding_bag(const at::Tensor & arg0, const at::Tensor & arg1, const at::Tensor & arg2, bool arg3, std::int64_t arg4, bool arg5, bool arg6) noexcept {
   try {
     auto result = at::native::tensor_embedding_bag(arg0, arg1, arg2, arg3, arg4, arg5, arg6);

@@ -96,5 +96,5 @@ pub storage_set_in_place_offset(
  * Drops an owned storage handle.
  */
 @compiler.native {pytorch.storage.dispose}
-pub storage_dispose(source: StorageHandle): Unit ->
+pub (source: StorageHandle) storage_dispose(): Unit ->
     native.

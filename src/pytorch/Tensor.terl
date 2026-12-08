@@ -319,7 +319,7 @@ pub type Device = String.
 /**
  * Returns the stable c10 scalar-type code used by native adapters.
  */
-pub dtype_code(dtype: DType): Int ->
+pub (dtype: DType) dtype_code(): Int ->
     if {
         dtype == DType.UINT8 -> 0;
         dtype == DType.INT8 -> 1;
@@ -377,20 +377,20 @@ pub cpu(): Device -> "cpu".
 /**
  * Returns the numeric backend kind for a canonical device spelling.
  */
-pub device_kind(device: Device): Int ->
+pub (device: Device) device_kind(): Int ->
     if {
         device == "cpu" -> 0;
-        starts_with(device, "cuda:") -> 1;
+        device.starts_with("cuda:") -> 1;
         true -> 0
     }.
 
 /**
  * Returns the CUDA ordinal, or -1 for CPU.
  */
-pub device_index_for(device: Device): Int ->
+pub (device: Device) device_index_for(): Int ->
     if {
         device == "cpu" -> -1;
-        starts_with(device, "cuda:") -> case std.core.Int.from_string(utf8_slice(device, 5, length(device) - 5)) {
+        device.starts_with("cuda:") -> case std.core.Int.from_string(device.utf8_slice(5, device.length() - 5)) {
             Some(index) -> index;
             _ -> -1
         };
@@ -401,7 +401,7 @@ pub device_index_for(device: Device): Int ->
  * Returns a canonical CUDA device spelling.
  */
 pub cuda(index: Int): Device ->
-    "cuda:" + std.core.Int.to_string(index).
+    "cuda:" + index.to_string().
 
 /**
  * Owned TorchScript module.
@@ -447,21 +447,21 @@ pub ones_options(size: List[Int], dtype: Int, layout: Int, device: Device, pin_m
  * Returns the single tensor element as a scalar.
  */
 @compiler.native {pytorch.cxx_migration.tensor.item}
-pub item(tensor: Tensor): Scalar ->
+pub (tensor: Tensor) item(): Scalar ->
     native.
 
 /**
  * Returns the elementwise product with an integer scalar.
  */
 @compiler.native {pytorch.cxx_migration.tensor.mul_int}
-pub mul_int(tensor: Tensor, scalar: Int): Tensor ->
+pub (tensor: Tensor) mul_int(scalar: Int): Tensor ->
     native.
 
 /**
  * Converts a scalar to an integer with contained errors.
  */
 @compiler.native {pytorch.cxx_migration.scalar.to_int}
-pub scalar_to_int(scalar: Scalar): Result[Int, Error] ->
+pub (scalar: Scalar) scalar_to_int(): Result[Int, Error] ->
     native.
 
 /**
@@ -489,7 +489,7 @@ pub meshgrid_indexing(tensors: List[Tensor], indexing: String): List[Tensor] ->
  * Converts a scalar to a double-precision Float through generated exception containment.
  */
 @compiler.native {pytorch.cxx_migration.scalar.to_float}
-pub scalar_to_float(scalar: Scalar): Float ->
+pub (scalar: Scalar) scalar_to_float(): Float ->
     native.
 
 /**
@@ -497,63 +497,63 @@ pub scalar_to_float(scalar: Scalar): Float ->
  * Returns the tensor layout as a reviewed symbolic value.
  */
 @compiler.native {pytorch.cxx_migration.tensor.layout}
-pub layout(tensor: Tensor): Int ->
+pub (tensor: Tensor) layout(): Int ->
     native.
 
 /**
  * Returns the tensor device as its canonical LibTorch spelling.
  */
 @compiler.native {pytorch.cxx_migration.tensor.device}
-pub device(tensor: Tensor): Device ->
+pub (tensor: Tensor) device(): Device ->
     native.
 
 /**
  * Returns whether the tensor has a defined LibTorch implementation.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_defined}
-pub is_defined(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_defined(): Bool ->
     native.
 
 /**
  * Returns whether the tensor uses the CPU backend.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_cpu}
-pub is_cpu(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_cpu(): Bool ->
     native.
 
 /**
  * Returns whether the tensor uses the CUDA backend.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_cuda}
-pub is_cuda(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_cuda(): Bool ->
     native.
 
 /**
  * Returns whether autograd records operations on the tensor.
  */
 @compiler.native {pytorch.cxx_migration.tensor.requires_grad}
-pub requires_grad(tensor: Tensor): Bool ->
+pub (tensor: Tensor) requires_grad(): Bool ->
     native.
 
 /**
  * Returns whether the tensor is an autograd leaf.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_leaf}
-pub is_leaf(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_leaf(): Bool ->
     native.
 
 /**
  * Drops the uniquely owned LibTorch scalar.
  */
 @compiler.native {pytorch.cxx_migration.scalar.dispose}
-pub dispose_scalar(scalar: Scalar): Unit ->
+pub (scalar: Scalar) dispose_scalar(): Unit ->
     native.
 
 /**
  * Returns the elementwise absolute-value tensor.
  */
 @compiler.native {pytorch.cxx_migration.tensor.abs}
-pub abs(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) abs(): Tensor ->
     native.
 
 /**
@@ -567,91 +567,91 @@ detach_native(tensor: Tensor): Tensor ->
  * Returns the elementwise ceiling.
  */
 @compiler.native {pytorch.cxx_migration.tensor.ceil}
-pub ceil(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) ceil(): Tensor ->
     native.
 
 /**
  * Returns the elementwise floor.
  */
 @compiler.native {pytorch.cxx_migration.tensor.floor}
-pub floor(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) floor(): Tensor ->
     native.
 
 /**
  * Returns the elementwise reciprocal.
  */
 @compiler.native {pytorch.cxx_migration.tensor.reciprocal}
-pub reciprocal(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) reciprocal(): Tensor ->
     native.
 
 /**
  * Returns the elementwise rounded value.
  */
 @compiler.native {pytorch.cxx_migration.tensor.round}
-pub round(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) round(): Tensor ->
     native.
 
 /**
  * Returns the elementwise sign.
  */
 @compiler.native {pytorch.cxx_migration.tensor.sign}
-pub sign(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) sign(): Tensor ->
     native.
 
 /**
  * Returns the elementwise square.
  */
 @compiler.native {pytorch.cxx_migration.tensor.square}
-pub square(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) square(): Tensor ->
     native.
 
 /**
  * Returns the elementwise truncation.
  */
 @compiler.native {pytorch.cxx_migration.tensor.trunc}
-pub trunc(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) trunc(): Tensor ->
     native.
 
 /**
  * Returns whether the tensor has storage.
  */
 @compiler.native {pytorch.cxx_migration.tensor.has_storage}
-pub has_storage(tensor: Tensor): Bool ->
+pub (tensor: Tensor) has_storage(): Bool ->
     native.
 
 /**
  * Returns whether the tensor has a complex dtype.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_complex}
-pub is_complex(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_complex(): Bool ->
     native.
 
 /**
  * Returns whether the tensor has a floating-point dtype.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_floating_point}
-pub is_floating_point(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_floating_point(): Bool ->
     native.
 
 /**
  * Returns whether the tensor uses a quantized backend.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_quantized}
-pub is_quantized(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_quantized(): Bool ->
     native.
 
 /**
  * Returns whether the tensor has a signed dtype.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_signed}
-pub is_signed(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_signed(): Bool ->
     native.
 
 /**
  * Returns whether the tensor uses a sparse backend.
  */
 @compiler.native {pytorch.cxx_migration.tensor.is_sparse}
-pub is_sparse(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_sparse(): Bool ->
     native.
 
 /**
@@ -689,7 +689,7 @@ pub struct TensorPacketError {
  */
 pub try_from_packet(packet: Bytes): Result[Tensor, TensorPacketError] ->
     if {
-        Bytes.length(packet) < 16 or Bytes.length(packet) > 16_777_216 -> Err(TensorPacketError {code: TensorPacketRejected, message: "TNXP packet size is invalid"});
+        packet.length() < 16 or packet.length() > 16_777_216 -> Err(TensorPacketError {code: TensorPacketRejected, message: "TNXP packet size is invalid"});
         true -> case try_from_packet_native(packet) {
             Ok(tensor) -> Ok(tensor);
             Err(error) ->
@@ -705,28 +705,28 @@ try_from_packet_native(packet: Bytes): Result[Tensor, Error] ->
  * Copies a contiguous CPU snapshot into a package-neutral TNXP value.
  */
 @compiler.native {pytorch.tensor.export_packet}
-pub to_packet(tensor: Tensor): Bytes ->
+pub (tensor: Tensor) to_packet(): Bytes ->
     native.
 
 /**
  * Copies the tensor shape from LibTorch's borrowed size view.
  */
 @compiler.native {pytorch.tensor.shape}
-pub shape(tensor: Tensor): List[Int] ->
+pub (tensor: Tensor) shape(): List[Int] ->
     native.
 
 /**
  * Copies the tensor strides from LibTorch's borrowed stride view.
  */
 @compiler.native {pytorch.tensor.strides}
-pub strides(tensor: Tensor): List[Int] ->
+pub (tensor: Tensor) strides(): List[Int] ->
     native.
 
 /**
  * Returns whether the tensor is contiguous in LibTorch's default memory format.
  */
 @compiler.native {pytorch.tensor.is_contiguous}
-pub is_contiguous(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_contiguous(): Bool ->
     native.
 
 /**
@@ -739,134 +739,133 @@ is_contiguous_memory_format_native(tensor: Tensor, memory_format: Int): Bool ->
 /**
  * Returns whether the tensor is contiguous in the requested LibTorch memory format.
  */
-pub is_contiguous_memory_format(tensor: Tensor, memory_format: Int): Bool ->
+pub (tensor: Tensor) is_contiguous_memory_format(memory_format: Int): Bool ->
     is_contiguous_memory_format_native(tensor, memory_format).
 
 /**
  * Returns a copy using the default memory-format policy.
  */
 @compiler.native {pytorch.tensor.clone}
-pub clone(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) clone(): Tensor ->
     native.
 
 /**
  * Returns the elementwise rectified tensor.
  */
 @compiler.native {pytorch.tensor.relu}
-pub relu(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) relu(): Tensor ->
     native.
 
 /**
  * Updates leaf autograd participation through exact aten::requires_grad_.
  */
 @compiler.native {pytorch.tensor.requires_grad_in_place}
-pub requires_grad_in_place(tensor: Tensor, requires_grad: Bool = true): Unit ->
+pub (tensor: Tensor) requires_grad_in_place(requires_grad: Bool = true): Unit ->
     native.
 
 /**
  * Returns the elementwise product with another tensor.
  */
 @compiler.native {pytorch.tensor.multiply}
-pub multiply(left: Tensor, right: Tensor): Tensor ->
+pub (left: Tensor) multiply(right: Tensor): Tensor ->
     native.
 
 /**
  * Returns the elementwise product with a floating-point scalar.
  */
 @compiler.native {pytorch.tensor.multiply_scalar}
-pub multiply_scalar(tensor: Tensor, value: Float): Tensor ->
+pub (tensor: Tensor) multiply_scalar(value: Float): Tensor ->
     native.
 
 /**
  * Returns the elementwise negated tensor.
  */
 @compiler.native {pytorch.tensor.negate}
-pub negate(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) negate(): Tensor ->
     native.
 
 /**
  * Returns the tensor rank through generated exception containment.
  */
 @compiler.native {pytorch.tensor.dim}
-pub dim(tensor: Tensor): Int ->
+pub (tensor: Tensor) dim(): Int ->
     native.
 
 /**
  * Returns the tensor element count through generated exception containment.
  */
 @compiler.native {pytorch.tensor.numel}
-pub numel(tensor: Tensor): Int ->
+pub (tensor: Tensor) numel(): Int ->
     native.
 
 /**
  * Drops the uniquely owned LibTorch tensor.
  */
 @compiler.native {pytorch.tensor.dispose}
-pub dispose(tensor: Tensor): Unit ->
+pub (tensor: Tensor) dispose(): Unit ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.unsqueeze}
-pub unsqueeze(tensor: Tensor, dimension: Int): Tensor ->
+pub (tensor: Tensor) unsqueeze(dimension: Int): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.matmul}
-pub matmul(left: Tensor, right: Tensor): Tensor ->
+pub (left: Tensor) matmul(right: Tensor): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.transpose}
-pub transpose(tensor: Tensor, dimension0: Int, dimension1: Int): Tensor ->
+pub (tensor: Tensor) transpose(dimension0: Int, dimension1: Int): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.exp}
-pub exp(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) exp(): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.sqrt}
-pub sqrt(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) sqrt(): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.log}
-pub log(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) log(): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.minimum}
-pub minimum(left: Tensor, right: Tensor): Tensor ->
+pub (left: Tensor) minimum(right: Tensor): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.gather}
-pub gather(input: Tensor, dimension: Int, index: Tensor, sparse_gradient: Bool): Tensor ->
+pub (input: Tensor) gather(dimension: Int, index: Tensor, sparse_gradient: Bool): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.gather_out}
-pub gather_out(
-    output: Tensor,
+pub (output: Tensor) gather_out(
     input: Tensor,
     dimension: Int,
     index: Tensor,
@@ -878,57 +877,56 @@ pub gather_out(
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.mean}
-pub mean(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) mean(): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.sum}
-pub sum(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) sum(): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.mean_dimensions}
-pub mean_dimensions(tensor: Tensor, dimensions: List[Int], keep_dimension: Bool): Tensor ->
+pub (tensor: Tensor) mean_dimensions(dimensions: List[Int], keep_dimension: Bool): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.sum_dimensions}
-pub sum_dimensions(tensor: Tensor, dimensions: List[Int], keep_dimension: Bool): Tensor ->
+pub (tensor: Tensor) sum_dimensions(dimensions: List[Int], keep_dimension: Bool): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.gelu}
-pub gelu(tensor: Tensor, approximation: String = "none"): Tensor ->
+pub (tensor: Tensor) gelu(approximation: String = "none"): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.softmax}
-pub softmax(tensor: Tensor, dimension: Int): Tensor ->
+pub (tensor: Tensor) softmax(dimension: Int): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.argmax}
-pub argmax(tensor: Tensor, dimension: Int, keep_dimension: Bool): Tensor ->
+pub (tensor: Tensor) argmax(dimension: Int, keep_dimension: Bool): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.embedding}
-pub embedding(
-    weight: Tensor,
+pub (weight: Tensor) embedding(
     indices: Tensor,
     padding_index: Int,
     scale_gradient_by_frequency: Bool,
@@ -940,8 +938,7 @@ pub embedding(
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.embedding_out}
-pub embedding_out(
-    output: Tensor,
+pub (output: Tensor) embedding_out(
     weight: Tensor,
     indices: Tensor,
     padding_index: Int = -1,
@@ -954,15 +951,14 @@ pub embedding_out(
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.embedding_renorm}
-pub embedding_renorm(weight: Tensor, indices: Tensor, max_norm: Float, norm_type: Float): Tensor ->
+pub (weight: Tensor) embedding_renorm(indices: Tensor, max_norm: Float, norm_type: Float): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.embedding_renorm_in_place}
-pub embedding_renorm_in_place(
-    weight: Tensor,
+pub (weight: Tensor) embedding_renorm_in_place(
     indices: Tensor,
     max_norm: Float,
     norm_type: Float,
@@ -973,8 +969,7 @@ pub embedding_renorm_in_place(
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.embedding_renorm_out}
-pub embedding_renorm_out(
-    output: Tensor,
+pub (output: Tensor) embedding_renorm_out(
     weight: Tensor,
     indices: Tensor,
     max_norm: Float,
@@ -986,8 +981,7 @@ pub embedding_renorm_out(
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.batch_norm}
-pub batch_norm(
-    input: Tensor,
+pub (input: Tensor) batch_norm(
     weight: Tensor,
     bias: Tensor,
     running_mean: Tensor,
@@ -1003,8 +997,7 @@ pub batch_norm(
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.layer_norm}
-pub layer_norm(
-    input: Tensor,
+pub (input: Tensor) layer_norm(
     normalized_shape: List[Int],
     weight: Tensor,
     bias: Tensor,
@@ -1017,49 +1010,49 @@ pub layer_norm(
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.mse_loss}
-pub mse_loss(predicted: Tensor, target: Tensor, reduction: Int): Tensor ->
+pub (predicted: Tensor) mse_loss(target: Tensor, reduction: Int): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.narrow}
-pub narrow(tensor: Tensor, dimension: Int, start: Int, length: Int): Tensor ->
+pub (tensor: Tensor) narrow(dimension: Int, start: Int, length: Int): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.flatten}
-pub flatten(tensor: Tensor, start_dimension: Int, end_dimension: Int): Tensor ->
+pub (tensor: Tensor) flatten(start_dimension: Int, end_dimension: Int): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.amax}
-pub amax(tensor: Tensor, dimensions: List[Int], keep_dimension: Bool): Tensor ->
+pub (tensor: Tensor) amax(dimensions: List[Int], keep_dimension: Bool): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.adaptive_avg_pool2d}
-pub adaptive_avg_pool2d(input: Tensor, output_size: List[Int]): Tensor ->
+pub (input: Tensor) adaptive_avg_pool2d(output_size: List[Int]): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.copy}
-pub copy(tensor: Tensor, source: Tensor, non_blocking: Bool = false): Tensor ->
+pub (tensor: Tensor) copy(source: Tensor, non_blocking: Bool = false): Tensor ->
     native.
 
 /**
  * Generated direct ATen Tensor adapter.
  */
 @compiler.native {pytorch.tensor.copy_out}
-pub copy_out(output: Tensor, tensor: Tensor, source: Tensor, non_blocking: Bool = false): Unit ->
+pub (output: Tensor) copy_out(tensor: Tensor, source: Tensor, non_blocking: Bool = false): Unit ->
     native.
 
 /**
@@ -1080,7 +1073,7 @@ pub from_float(value: Float): Tensor ->
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.from_bool}
-pub from_bool(value: Bool): Tensor ->
+pub (value: Bool) from_bool(): Tensor ->
     native.
 
 /**
@@ -1115,71 +1108,70 @@ item_int(tensor: Tensor): Int ->
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.item_float}
-pub item_float(tensor: Tensor): Float ->
+pub (tensor: Tensor) item_float(): Float ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.item_bool}
-pub item_bool(tensor: Tensor): Bool ->
+pub (tensor: Tensor) item_bool(): Bool ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.storage_offset}
-pub storage_offset(tensor: Tensor): Int ->
+pub (tensor: Tensor) storage_offset(): Int ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.dtype}
-pub dtype(tensor: Tensor): Int ->
+pub (tensor: Tensor) dtype(): Int ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.device_type}
-pub device_type(tensor: Tensor): Int ->
+pub (tensor: Tensor) device_type(): Int ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.device_index}
-pub device_index(tensor: Tensor): Int ->
+pub (tensor: Tensor) device_index(): Int ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.to_device}
-pub to_device(tensor: Tensor, device_type: Int, device_index: Int): Tensor ->
+pub (tensor: Tensor) to_device(device_type: Int, device_index: Int): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.to_dtype}
-pub to_dtype(tensor: Tensor, dtype: Int): Tensor ->
+pub (tensor: Tensor) to_dtype(dtype: Int): Tensor ->
     native.
 
 /**
  * Generated CXX tensor-to-other conversion adapter.
  */
 @compiler.native {pytorch.tensor.to_other}
-pub to_other(tensor: Tensor, other: Tensor, non_blocking: Bool = false): Tensor ->
+pub (tensor: Tensor) to_other(other: Tensor, non_blocking: Bool = false): Tensor ->
     native.
 
 /**
  * Generated CXX tensor device/dtype conversion adapter.
  */
 @compiler.native {pytorch.tensor.to_device_dtype}
-pub to_device_dtype(
-    tensor: Tensor,
+pub (tensor: Tensor) to_device_dtype(
     device_type: Int,
     device_index: Int,
     dtype: Int,
@@ -1192,8 +1184,7 @@ pub to_device_dtype(
  * Generated CXX tensor dtype/layout conversion adapter.
  */
 @compiler.native {pytorch.tensor.to_dtype_layout}
-pub to_dtype_layout(
-    tensor: Tensor,
+pub (tensor: Tensor) to_dtype_layout(
     has_dtype: Bool,
     dtype: Int,
     has_layout: Bool,
@@ -1221,8 +1212,7 @@ pub nested_from_tensor_list(tensors: List[Tensor]): Tensor ->
  * Exact generated CXX adapter for aten::nested_to_padded_tensor.
  */
 @compiler.native {pytorch.tensor.nested_to_padded_tensor}
-pub nested_to_padded_tensor(
-    tensor: Tensor,
+pub (tensor: Tensor) nested_to_padded_tensor(
     padding: Float,
     has_output_size: Bool,
     output_size: List[Int],
@@ -1233,8 +1223,7 @@ pub nested_to_padded_tensor(
  * Converts a nested tensor to padded dense storage.
  */
 @compiler.native {pytorch.tensor.to_padded_tensor}
-pub to_padded_tensor(
-    tensor: Tensor,
+pub (tensor: Tensor) to_padded_tensor(
     padding: Float,
     has_output_size: Bool,
     output_size: List[Int],
@@ -1245,8 +1234,7 @@ pub to_padded_tensor(
  * Writes a nested tensor's padded dense representation.
  */
 @compiler.native {pytorch.tensor.to_padded_tensor_out}
-pub to_padded_tensor_out(
-    output: Tensor,
+pub (output: Tensor) to_padded_tensor_out(
     tensor: Tensor,
     padding: Float,
     has_output_size: Bool,
@@ -1280,8 +1268,7 @@ pub from_file(
  * Maps file-backed storage into retained output.
  */
 @compiler.native {pytorch.tensor.from_file_out}
-pub from_file_out(
-    output: Tensor,
+pub (output: Tensor) from_file_out(
     filename: String,
     has_shared: Bool,
     shared: Bool,
@@ -1374,71 +1361,70 @@ pub eye_typed_native(
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.add}
-pub add(left: Tensor, right: Tensor, alpha: Float): Tensor ->
+pub (left: Tensor) add(right: Tensor, alpha: Float): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.subtract}
-pub subtract(left: Tensor, right: Tensor, alpha: Float): Tensor ->
+pub (left: Tensor) subtract(right: Tensor, alpha: Float): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.divide}
-pub divide(left: Tensor, right: Tensor): Tensor ->
+pub (left: Tensor) divide(right: Tensor): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.add_scalar}
-pub add_scalar(tensor: Tensor, value: Float, alpha: Float): Tensor ->
+pub (tensor: Tensor) add_scalar(value: Float, alpha: Float): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.gelu_out}
-pub gelu_out(output: Tensor, tensor: Tensor, approximation: String = "none"): Unit ->
+pub (output: Tensor) gelu_out(tensor: Tensor, approximation: String = "none"): Unit ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.gelu_in_place}
-pub gelu_in_place(tensor: Tensor, approximation: String = "none"): Unit ->
+pub (tensor: Tensor) gelu_in_place(approximation: String = "none"): Unit ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.copy_in_place}
-pub copy_in_place(tensor: Tensor, source: Tensor, non_blocking: Bool = false): Unit ->
+pub (tensor: Tensor) copy_in_place(source: Tensor, non_blocking: Bool = false): Unit ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.require_grad}
-pub require_grad(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) require_grad(): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.backward}
-pub backward(loss: Tensor): Unit ->
+pub (loss: Tensor) backward(): Unit ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.backward_with_gradient}
-pub backward_with_gradient(
-    loss: Tensor,
+pub (loss: Tensor) backward_with_gradient(
     gradient: Tensor,
     retain_graph: Bool = false,
     create_graph: Bool = false,
@@ -1474,8 +1460,7 @@ pub autograd_grad_many(
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.autograd_grad}
-pub autograd_grad(
-    output: Tensor,
+pub (output: Tensor) autograd_grad(
     input: Tensor,
     grad_output: Tensor,
     retain_graph: Bool = false,
@@ -1487,36 +1472,35 @@ pub autograd_grad(
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.gradient}
-pub gradient(parameter: Tensor): Tensor ->
+pub (parameter: Tensor) gradient(): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.gradient_with_graph}
-pub gradient_with_graph(parameter: Tensor): Tensor ->
+pub (parameter: Tensor) gradient_with_graph(): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.sgd_step}
-pub sgd_step(parameter: Tensor, learning_rate: Float): Tensor ->
+pub (parameter: Tensor) sgd_step(learning_rate: Float): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.categorical_sample}
-pub categorical_sample(probabilities: Tensor, seed: Int): Tensor ->
+pub (probabilities: Tensor) categorical_sample(seed: Int): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.mse_loss_gradient}
-pub mse_loss_gradient(
-    grad_output: Tensor,
+pub (grad_output: Tensor) mse_loss_gradient(
     predicted: Tensor,
     target: Tensor,
     reduction: Int,
@@ -1527,8 +1511,7 @@ pub mse_loss_gradient(
  * Generated CXX Tensor operation adapter.
  */
 @compiler.native {pytorch.tensor.cross_entropy_loss}
-pub cross_entropy_loss(
-    logits: Tensor,
+pub (logits: Tensor) cross_entropy_loss(
     target: Tensor,
     reduction: Int,
     ignore_index: Int,
@@ -1540,15 +1523,14 @@ pub cross_entropy_loss(
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.clamp}
-pub clamp(tensor: Tensor, minimum: Float, maximum: Float): Tensor ->
+pub (tensor: Tensor) clamp(minimum: Float, maximum: Float): Tensor ->
     native.
 
 /**
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.conv2d}
-pub conv2d(
-    input: Tensor,
+pub (input: Tensor) conv2d(
     weight: Tensor,
     bias: Tensor,
     stride: List[Int],
@@ -1562,8 +1544,7 @@ pub conv2d(
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.embedding_bag}
-pub embedding_bag(
-    weight: Tensor,
+pub (weight: Tensor) embedding_bag(
     indices: Tensor,
     offsets: Tensor,
     scale_gradient_by_frequency: Bool = false,
@@ -1576,8 +1557,7 @@ pub embedding_bag(
 /**
  * Public-compatible embedding_bag form returning only the embedding output while releasing LibTorch auxiliary tensors.
  */
-pub embedding_bag_public(
-    weight: Tensor,
+pub (weight: Tensor) embedding_bag_public(
     indices: Tensor,
     offsets: Tensor,
     scale_gradient_by_frequency: Bool = false,
@@ -1604,8 +1584,7 @@ pub embedding_bag_public(
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.embedding_bag_weighted}
-pub embedding_bag_weighted(
-    weight: Tensor,
+pub (weight: Tensor) embedding_bag_weighted(
     indices: Tensor,
     offsets: Tensor,
     scale_gradient_by_frequency: Bool,
@@ -1620,8 +1599,7 @@ pub embedding_bag_weighted(
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.embedding_bag_padding}
-pub embedding_bag_padding(
-    weight: Tensor,
+pub (weight: Tensor) embedding_bag_padding(
     indices: Tensor,
     offsets: Tensor,
     scale_gradient_by_frequency: Bool,
@@ -1636,8 +1614,7 @@ pub embedding_bag_padding(
  * Generated CXX Tensor compatibility adapter.
  */
 @compiler.native {pytorch.tensor.embedding_bag_padding_weighted}
-pub embedding_bag_padding_weighted(
-    weight: Tensor,
+pub (weight: Tensor) embedding_bag_padding_weighted(
     indices: Tensor,
     offsets: Tensor,
     scale_gradient_by_frequency: Bool,
@@ -1667,91 +1644,91 @@ pub load_torchscript(path: String): TorchScriptModel ->
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward}
-pub torchscript_forward(model: TorchScriptModel, input: Tensor): Tensor ->
+pub (model: TorchScriptModel) torchscript_forward(input: Tensor): Tensor ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward2}
-pub torchscript_forward2(model: TorchScriptModel, first: Tensor, second: Tensor): Tensor ->
+pub (model: TorchScriptModel) torchscript_forward2(first: Tensor, second: Tensor): Tensor ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_pair}
-pub torchscript_forward_pair(model: TorchScriptModel, input: Tensor): TensorPair ->
+pub (model: TorchScriptModel) torchscript_forward_pair(input: Tensor): TensorPair ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_float}
-pub torchscript_forward_float(model: TorchScriptModel, input: Tensor): Float ->
+pub (model: TorchScriptModel) torchscript_forward_float(input: Tensor): Float ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_int}
-pub torchscript_forward_int(model: TorchScriptModel, input: Tensor): Int ->
+pub (model: TorchScriptModel) torchscript_forward_int(input: Tensor): Int ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_bool}
-pub torchscript_forward_bool(model: TorchScriptModel, input: Tensor): Bool ->
+pub (model: TorchScriptModel) torchscript_forward_bool(input: Tensor): Bool ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_string}
-pub torchscript_forward_string(model: TorchScriptModel, input: Tensor): String ->
+pub (model: TorchScriptModel) torchscript_forward_string(input: Tensor): String ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_int_list}
-pub torchscript_forward_int_list(model: TorchScriptModel, input: Tensor): List[Int] ->
+pub (model: TorchScriptModel) torchscript_forward_int_list(input: Tensor): List[Int] ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_float_list}
-pub torchscript_forward_float_list(model: TorchScriptModel, input: Tensor): List[Float] ->
+pub (model: TorchScriptModel) torchscript_forward_float_list(input: Tensor): List[Float] ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_bool_list}
-pub torchscript_forward_bool_list(model: TorchScriptModel, input: Tensor): List[Bool] ->
+pub (model: TorchScriptModel) torchscript_forward_bool_list(input: Tensor): List[Bool] ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_string_list}
-pub torchscript_forward_string_list(model: TorchScriptModel, input: Tensor): List[String] ->
+pub (model: TorchScriptModel) torchscript_forward_string_list(input: Tensor): List[String] ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_optional_tensor}
-pub torchscript_forward_optional_tensor(model: TorchScriptModel, input: Tensor): Option[Tensor] ->
+pub (model: TorchScriptModel) torchscript_forward_optional_tensor(input: Tensor): Option[Tensor] ->
     native.
 
 /**
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.torchscript.forward_tensor_list}
-pub torchscript_forward_tensor_list(model: TorchScriptModel, input: Tensor): List[Tensor] ->
+pub (model: TorchScriptModel) torchscript_forward_tensor_list(input: Tensor): List[Tensor] ->
     native.
 
 /**
@@ -1772,14 +1749,14 @@ pub tensor_pair_second(pair: TensorPair): Tensor ->
  * Generated CXX TorchScript compatibility adapter.
  */
 @compiler.native {pytorch.tensor.run_torchscript}
-pub run_torchscript(input: Tensor, path: String): Tensor ->
+pub (input: Tensor) run_torchscript(path: String): Tensor ->
     native.
 
 /**
  * Drops a TorchScript module.
  */
 @compiler.native {pytorch.torchscript.dispose}
-pub dispose_model(model: TorchScriptModel): Unit ->
+pub (model: TorchScriptModel) dispose_model(): Unit ->
     native.
 
 /**
@@ -1799,20 +1776,20 @@ tanh(tensor: Tensor): Tensor ->
 /**
  * Computes softmin by applying softmax to the negated input.
  */
-pub softmin(tensor: Tensor, dimension: Int): Tensor ->
+pub (tensor: Tensor) softmin(dimension: Int): Tensor ->
     softmax(negate(tensor), dimension).
 
 /**
  * Computes softsign as input divided by one plus its absolute value.
  */
-pub softsign(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) softsign(): Tensor ->
     let denominator = add_scalar(abs(tensor), 1.0, 1.0);
     divide(tensor, denominator).
 
 /**
  * Computes tanhshrink as input minus its hyperbolic tangent.
  */
-pub tanhshrink(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) tanhshrink(): Tensor ->
     let tangent = tanh(tensor);
     subtract(tensor, tangent, 1.0).
 
@@ -1826,7 +1803,7 @@ is_pinned_cxx(tensor: Tensor, has_device: Bool, device: Device): Bool ->
 /**
  * Public option-normalizing composition for aten::is_pinned.
  */
-pub is_pinned(tensor: Tensor, has_device: Bool, device: Device): Bool ->
+pub (tensor: Tensor) is_pinned(has_device: Bool, device: Device): Bool ->
     is_pinned_cxx(tensor, has_device, device).
 
 /**
@@ -1839,7 +1816,7 @@ resize_cxx(tensor: Tensor, size: List[Int], has_memory_format: Bool, memory_form
 /**
  * Resizes a tensor to the requested shape and optional memory format.
  */
-pub resize(tensor: Tensor, size: List[Int], has_memory_format: Bool, memory_format: Int): Tensor ->
+pub (tensor: Tensor) resize(size: List[Int], has_memory_format: Bool, memory_format: Int): Tensor ->
     resize_cxx(tensor, size, has_memory_format, memory_format).
 
 /**
@@ -1858,8 +1835,7 @@ resize_out_cxx(
 /**
  * Resizes the retained output tensor to the requested shape.
  */
-pub resize_out(
-    out: Tensor,
+pub (out: Tensor) resize_out(
     tensor: Tensor,
     size: List[Int],
     has_memory_format: Bool,
@@ -1882,8 +1858,7 @@ resize_in_place_cxx(
 /**
  * Resizes the retained tensor in place.
  */
-pub resize_in_place(
-    tensor: Tensor,
+pub (tensor: Tensor) resize_in_place(
     size: List[Int],
     has_memory_format: Bool,
     memory_format: Int,
@@ -1946,7 +1921,7 @@ empty_strided_out_cxx(out: Tensor, size: List[Int], stride: List[Int]): Unit ->
 /**
  * Reshapes retained output storage with explicit strides.
  */
-pub empty_strided_out(out: Tensor, size: List[Int], stride: List[Int]): Unit ->
+pub (out: Tensor) empty_strided_out(size: List[Int], stride: List[Int]): Unit ->
     empty_strided_out_cxx(out, size, stride).
 
 /**
@@ -2005,7 +1980,7 @@ empty_permuted_out_cxx(out: Tensor, size: List[Int], physical_layout: List[Int])
 /**
  * Writes explicit physical dimension order into retained output.
  */
-pub empty_permuted_out(out: Tensor, size: List[Int], physical_layout: List[Int]): Unit ->
+pub (out: Tensor) empty_permuted_out(size: List[Int], physical_layout: List[Int]): Unit ->
     empty_permuted_out_cxx(out, size, physical_layout).
 
 @compiler.native {pytorch.dense.type_as}
@@ -2113,25 +2088,25 @@ tensor_multiply_in_place(left: Tensor, right: Tensor): Unit ->
 /**
  * Compatibility alias for the floating-point scalar multiplication leaf.
  */
-pub mul_float(tensor: Tensor, value: Float): Tensor ->
+pub (tensor: Tensor) mul_float(value: Float): Tensor ->
     multiply_scalar(tensor, value).
 
 /**
  * Compatibility alias for the tensor rank projection.
  */
-pub rank(tensor: Tensor): Int ->
+pub (tensor: Tensor) rank(): Int ->
     dim(tensor).
 
 /**
  * Compatibility alias for the tensor element-count projection.
  */
-pub element_count(tensor: Tensor): Int ->
+pub (tensor: Tensor) element_count(): Int ->
     numel(tensor).
 
 /**
  * Returns the storage width in bytes for the tensor's scalar dtype.
  */
-pub element_size(tensor: Tensor): Int ->
+pub (tensor: Tensor) element_size(): Int ->
     let code = dtype(tensor);
     if {
         code == 0
@@ -2180,37 +2155,37 @@ pub eye(rows: Int, columns: Int, dtype: DType): Tensor ->
 /**
  * Tensor CPU placement convenience alias matching torch.Tensor.cpu().
  */
-pub cpu(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) cpu(): Tensor ->
     to_device(tensor, 0, -1).
 
 /**
  * Rank compatibility alias matching torch.Tensor.ndimension().
  */
-pub ndimension(tensor: Tensor): Int ->
+pub (tensor: Tensor) ndimension(): Int ->
     dim(tensor).
 
 /**
  * Element-count compatibility alias matching torch.Tensor.nelement().
  */
-pub nelement(tensor: Tensor): Int ->
+pub (tensor: Tensor) nelement(): Int ->
     numel(tensor).
 
 /**
  * Dtype-copy convenience alias matching torch.Tensor.type_as().
  */
-pub type_as(tensor: Tensor, other: Tensor): Tensor ->
+pub (tensor: Tensor) type_as(other: Tensor): Tensor ->
     tensor_type_as(tensor, other).
 
 /**
  * Default pinned-state convenience alias matching torch.Tensor.is_pinned().
  */
-pub is_pinned(tensor: Tensor): Bool ->
+pub (tensor: Tensor) is_pinned(): Bool ->
     is_pinned(tensor, false, cpu()).
 
 /**
  * Device-index convenience alias matching torch.Tensor.get_device().
  */
-pub get_device(tensor: Tensor): Int ->
+pub (tensor: Tensor) get_device(): Int ->
     tensor_get_device(tensor).
 
 /**
@@ -2222,55 +2197,55 @@ pub zeros_on(size: List[Int], dtype: DType, device: Device): Tensor ->
 /**
  * Tensor view convenience aliases matching PyTorch Tensor methods.
  */
-pub adjoint(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) adjoint(): Tensor ->
     tensor_adjoint(tensor).
 
-pub conj(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) conj(): Tensor ->
     tensor_conj(tensor).
 
-pub detach(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) detach(): Tensor ->
     tensor_detach(tensor).
 
-pub positive(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) positive(): Tensor ->
     tensor_positive(tensor).
 
-pub ravel(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) ravel(): Tensor ->
     tensor_ravel(tensor).
 
-pub t(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) t(): Tensor ->
     tensor_t(tensor).
 
-pub resolve_conj(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) resolve_conj(): Tensor ->
     tensor_resolve_conj(tensor).
 
-pub resolve_neg(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) resolve_neg(): Tensor ->
     tensor_resolve_neg(tensor).
 
-pub squeeze(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) squeeze(): Tensor ->
     tensor_squeeze(tensor).
 
 /**
  * Tensor CUDA placement convenience alias matching torch.Tensor.cuda().
  */
-pub cuda(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) cuda(): Tensor ->
     to_device(tensor, 1, 0).
 
 /**
  * Tensor CUDA placement convenience alias with an explicit ordinal.
  */
-pub cuda(tensor: Tensor, index: Int): Tensor ->
+pub (tensor: Tensor) cuda(index: Int): Tensor ->
     to_device(tensor, 1, index).
 
 /**
  * Explicit-gradient overload matching torch.Tensor.backward(gradient).
  */
-pub backward(loss: Tensor, gradient: Tensor): Unit ->
+pub (loss: Tensor) backward(gradient: Tensor): Unit ->
     backward_with_gradient(loss, gradient, false, false).
 
 /**
  * Explicit-gradient overload with graph-retention controls.
  */
-pub backward(loss: Tensor, gradient: Tensor, retain_graph: Bool, create_graph: Bool): Unit ->
+pub (loss: Tensor) backward(gradient: Tensor, retain_graph: Bool, create_graph: Bool): Unit ->
     backward_with_gradient(loss, gradient, retain_graph, create_graph).
 
 /**
@@ -2291,92 +2266,92 @@ pub backward_many(
  * reviewed CXX overloads preserve the ownership and conversion semantics
  * available in the generated manifest without reintroducing ABI glue.
  */
-pub to(tensor: Tensor, dtype: Int): Tensor ->
+pub (tensor: Tensor) to(dtype: Int): Tensor ->
     to_dtype(tensor, dtype).
 
 /**
  * Device overload of torch.Tensor.to().
  */
-pub to(tensor: Tensor, device_type: Int, device_index: Int): Tensor ->
+pub (tensor: Tensor) to(device_type: Int, device_index: Int): Tensor ->
     to_device(tensor, device_type, device_index).
 
 /**
  * Tensor clip alias matching the common floating-point torch.Tensor.clip overload.
  */
-pub clip(tensor: Tensor, minimum: Float, maximum: Float): Tensor ->
+pub (tensor: Tensor) clip(minimum: Float, maximum: Float): Tensor ->
     tensor_clip_float(tensor, false, 0, minimum, false, 0, maximum).
 
 /**
  * Tensor in-place addition alias matching torch.Tensor.add_.
  */
-pub add_in_place(left: Tensor, right: Tensor, alpha: Float): Unit ->
+pub (left: Tensor) add_in_place(right: Tensor, alpha: Float): Unit ->
     tensor_add_in_place(left, right, false, 0, alpha).
 
 /**
  * Tensor in-place subtraction alias matching torch.Tensor.sub_ / subtract_.
  */
-pub subtract_in_place(left: Tensor, right: Tensor, alpha: Float): Unit ->
+pub (left: Tensor) subtract_in_place(right: Tensor, alpha: Float): Unit ->
     tensor_subtract_in_place(left, right, false, 0, alpha).
 
 /**
  * Tensor in-place multiplication alias matching torch.Tensor.multiply_.
  */
-pub multiply_in_place(left: Tensor, right: Tensor): Unit ->
+pub (left: Tensor) multiply_in_place(right: Tensor): Unit ->
     tensor_multiply_in_place(left, right).
 
 /**
  * Dense-to-COO convenience alias matching torch.Tensor.to_sparse_coo().
  */
-pub to_sparse_coo(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) to_sparse_coo(): Tensor ->
     tensor_to_sparse_configured(tensor, 1, true, [], false, 0, false).
 
 /**
  * Sparse-to-dense convenience alias matching torch.Tensor.to_dense().
  */
-pub to_dense(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) to_dense(): Tensor ->
     tensor_to_dense_configured(tensor, 0, false, false, false).
 
 /**
  * Complex-half conversion matching torch.chalf's default policy.
  */
-pub chalf(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) chalf(): Tensor ->
     to_dtype(tensor, 8).
 
 /**
  * Tensor dtype convenience aliases matching PyTorch's no-argument methods.
  */
-pub float(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) float(): Tensor ->
     to_dtype(tensor, 6).
 
-pub double(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) double(): Tensor ->
     to_dtype(tensor, 7).
 
-pub half(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) half(): Tensor ->
     to_dtype(tensor, 5).
 
-pub int(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) int(): Tensor ->
     to_dtype(tensor, 3).
 
-pub long(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) long(): Tensor ->
     to_dtype(tensor, 4).
 
-pub bool(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) bool(): Tensor ->
     to_dtype(tensor, 11).
 
-pub bfloat16(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) bfloat16(): Tensor ->
     to_dtype(tensor, 15).
 
-pub byte(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) byte(): Tensor ->
     to_dtype(tensor, 0).
 
-pub cdouble(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) cdouble(): Tensor ->
     to_dtype(tensor, 10).
 
-pub cfloat(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) cfloat(): Tensor ->
     to_dtype(tensor, 9).
 
-pub char(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) char(): Tensor ->
     to_dtype(tensor, 1).
 
-pub short(tensor: Tensor): Tensor ->
+pub (tensor: Tensor) short(): Tensor ->
     to_dtype(tensor, 2).

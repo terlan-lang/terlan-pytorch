@@ -29,6 +29,7 @@ generate:
 	"$(TERLC)" bind cpp --manifest "$(MANIFEST)" --out "$(GENERATED)"
 	cp -a package-src/. "$(GENERATED)/src/"
 	"$(TERLC)" run scripts/PatchCxxGeneratedSurface.terls -- "$(GENERATED)" "$(CURDIR)"
+	"$(TERLC)" lint --fix --only TL0507 "$(GENERATED)/src"
 	"$(TERLC)" run scripts/CheckCxxExceptionSurface.terls -- "$(CURDIR)" "$(GENERATED)"
 	"$(TERLC)" run scripts/CheckCxxSourceOwnership.terls -- "$(CURDIR)" "$(GENERATED)"
 	"$(TERLC)" fmt --write "$(GENERATED)/src"
@@ -117,6 +118,7 @@ generate:
 	cp tests/pytorch/IndexTensorOptionalParityTest.terl "$(GENERATED)/tests/pytorch/IndexTensorOptionalParityTest.terl"
 	cp tests/pytorch/GeneratorParityTest.terl "$(GENERATED)/tests/pytorch/GeneratorParityTest.terl"
 	cp tests/pytorch/RangeParityTest.terl "$(GENERATED)/tests/pytorch/RangeParityTest.terl"
+	cp tests/pytorch/RangeReceiverTest.terl "$(GENERATED)/tests/pytorch/RangeReceiverTest.terl"
 	cp tests/pytorch/TriangularIndicesParityTest.terl "$(GENERATED)/tests/pytorch/TriangularIndicesParityTest.terl"
 	cp tests/pytorch/IsPinnedParityTest.terl "$(GENERATED)/tests/pytorch/IsPinnedParityTest.terl"
 	cp tests/pytorch/ResizeParityTest.terl "$(GENERATED)/tests/pytorch/ResizeParityTest.terl"
@@ -587,3 +589,18 @@ tensor-packet-check:
 	LD_LIBRARY_PATH="$(LIBTORCH)/lib:$${LD_LIBRARY_PATH:-}" \
 	TERLAN_PYTORCH_NATIVE_BOUNDARY_HELPER_PATH="$(CURDIR)/native/rust/target/debug/native-boundary-helper" \
 		"$(TERLC)" run fixtures/packet-consumer --target terlan-vm
+
+# Trusted torch.save-compatible named tensor checkpoints; no Python runtime.
+.PHONY: checkpoint-check
+CHECKPOINT_TARGET ?= $(CURDIR)/_build/checkpoint-target
+checkpoint-check: LIBTORCH := $(if $(LIBTORCH),$(LIBTORCH),$(PINNED_LIBTORCH))
+checkpoint-check:
+	mkdir -p _build/checkpoint-check fixtures/models
+	$(CXX) -std=c++17 -O0 -Ibindings/cxx -I"$(LIBTORCH)/include" -I"$(LIBTORCH)/include/torch/csrc/api/include" tests/checkpoint-native-test.cpp bindings/cxx/checkpoint.cc -L"$(LIBTORCH)/lib" -Wl,-rpath,"$(LIBTORCH)/lib" -ltorch -ltorch_cpu -lc10 -o _build/checkpoint-check/native-test
+	_build/checkpoint-check/native-test fixtures/models/checkpoint-weights.pth
+	python3 tests/build-ordered-checkpoint-fixture.py
+	$(CXX) -std=c++17 -Ibindings/cxx tests/checkpoint-pickle-test.cpp -o _build/checkpoint-check/pickle-test
+	_build/checkpoint-check/pickle-test
+	LIBTORCH="$(LIBTORCH)" CARGO_TARGET_DIR="$(CHECKPOINT_TARGET)" cargo build --manifest-path native/rust/Cargo.toml --bin native-boundary-helper -j 2
+	LD_LIBRARY_PATH="$(LIBTORCH)/lib:$$LD_LIBRARY_PATH" python3 tests/checkpoint-helper-test.py "$(CHECKPOINT_TARGET)/debug/native-boundary-helper" fixtures/models/checkpoint-weights.pth
+	LIBTORCH="$(LIBTORCH)" LD_LIBRARY_PATH="$(LIBTORCH)/lib:$$LD_LIBRARY_PATH" TERLAN_PYTORCH_NATIVE_BOUNDARY_HELPER_PATH="$(CHECKPOINT_TARGET)/debug/native-boundary-helper" $(TERLC) test tests/pytorch/CheckpointTest.terl

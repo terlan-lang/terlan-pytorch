@@ -32,14 +32,11 @@ discovery_program(): String ->
  */
 entry(): Bool ->
     let request =
-        Process.with_arguments(
-            Process.command(discovery_program()),
-            ["--query-gpu=index", "--format=csv,noheader"],
-        );
-    case Process.run(request) {
+        (Process.command(discovery_program())).with_arguments(["--query-gpu=index", "--format=csv,noheader"],);
+    case request.run() {
         Ok(output) ->
             if {
-                output.status == 0 and String.trim(output.stdout) != "" -> let _printed = println("[terlan-pytorch-cuda-device] status=available");
+                output.status == 0 and output.stdout.trim() != "" -> let _printed = println("[terlan-pytorch-cuda-device] status=available");
                 true;
                 true -> failure()
             };

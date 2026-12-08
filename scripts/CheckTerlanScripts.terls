@@ -13,7 +13,7 @@ import std.system.{Arguments, Environment}.
  * Reports one stable script-policy failure.
  */
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_shell_script]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_shell_script]: ").append(message));
     false.
 
 /**
@@ -24,7 +24,7 @@ find_shell_script(paths: List[String]): Option[String] ->
         [] -> None;
         [path | rest] ->
             if {
-                String.ends_with(path, ".sh") -> Some(path);
+                path.ends_with(".sh") -> Some(path);
                 true -> find_shell_script(rest)
             }
     }.
@@ -37,13 +37,13 @@ find_legacy_abi_source(paths: List[String]): Option[String] ->
         [] -> None;
         [path | rest] ->
             if {
-                String.contains(path, "/bindings/terlan_pytorch_")
-                    and (String.ends_with(path, ".c")
-    or String.ends_with(path, ".cc")
-    or String.ends_with(path, ".cpp")
-    or String.ends_with(path, ".h")
-    or String.ends_with(path, ".hpp")) -> Some(path);
-                String.contains(path, "/native/rust/c/") -> Some(path);
+                path.contains("/bindings/terlan_pytorch_")
+                    and (path.ends_with(".c")
+    or path.ends_with(".cc")
+    or path.ends_with(".cpp")
+    or path.ends_with(".h")
+    or path.ends_with(".hpp")) -> Some(path);
+                path.contains("/native/rust/c/") -> Some(path);
                 true -> find_legacy_abi_source(rest)
             }
     }.
@@ -57,15 +57,12 @@ check(root: String): Bool ->
         Ok(paths) ->
             case find_shell_script(paths) {
                 Some(path) ->
-                    failure(String.append("support shell script must be Terlan-owned: ", path));
+                    failure(("support shell script must be Terlan-owned: ").append(path));
                 None ->
                     case find_legacy_abi_source(paths) {
                         Some(path) ->
                             failure(
-                                String.append(
-                                    "hand-written PyTorch ABI source must be migrated to CXX: ",
-                                    path,
-                                ),
+                                ("hand-written PyTorch ABI source must be migrated to CXX: ").append(path,),
                             );
                         None ->
                             let _printed =

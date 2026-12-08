@@ -14,7 +14,7 @@ import type std.vm.Bytes.
 
 rejected(packet: Bytes): Bool ->
     case Tensor.try_from_packet(packet) {
-        Err(error) -> Atom.to_string(error.code) == "tensor_packet_rejected";
+        Err(error) -> error.code.to_string() == "tensor_packet_rejected";
         Ok(tensor) ->
             let _disposed = Tensor.dispose(tensor);
             false
@@ -27,15 +27,12 @@ reject_all(packets: List[Bytes]): Bool ->
     }.
 
 replace_byte(packet: Bytes, index: Int, value: Int): Bytes ->
-    Bytes.concat(
-        Bytes.concat(Bytes.slice(packet, 0, index), Bytes.from_list([value])),
-        Bytes.slice(packet, index + 1, Bytes.length(packet) - index - 1),
-    ).
+    ((packet.slice(0, index)).concat(Bytes.from_list([value]))).concat(packet.slice(index + 1, packet.length() - index - 1),).
 
 double_bytes(value: Bytes, remaining: Int): Bytes ->
     if {
         remaining == 0 -> value;
-        true -> double_bytes(Bytes.concat(value, value), remaining - 1)
+        true -> double_bytes(value.concat(value), remaining - 1)
     }.
 
 exercise(): Bool ->
@@ -47,9 +44,9 @@ exercise(): Bool ->
         reject_all(
             [
                 Bytes.from_list([]),
-                Bytes.slice(valid, 0, 15),
-                Bytes.slice(valid, 0, 23),
-                Bytes.concat(valid, Bytes.from_list([0])),
+                valid.slice(0, 15),
+                valid.slice(0, 23),
+                valid.concat(Bytes.from_list([0])),
                 replace_byte(valid, 0, 0),
                 replace_byte(valid, 4, 2),
                 replace_byte(valid, 5, 2),
@@ -83,5 +80,5 @@ exercise(): Bool ->
 pub main(): Unit ->
     if {
         exercise() -> Console.println("PYTORCH_TRY_PACKET_OK");
-        true -> Process.fail(Process.exit_reason(1))
+        true -> (Process.exit_reason(1)).fail()
     }.

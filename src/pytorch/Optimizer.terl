@@ -28,7 +28,7 @@ pub adam(
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.add_parameter}
-pub add_parameter(optimizer: Adam, parameter: Tensor): Unit ->
+pub (optimizer: Adam) add_parameter(parameter: Tensor): Unit ->
     native.
 
 /**
@@ -48,54 +48,54 @@ pub sgd(
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.zero_grad}
-pub zero_grad(optimizer: Adam): Unit ->
+pub (optimizer: Adam) zero_grad(): Unit ->
     native.
 
 /**
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.step}
-pub step(optimizer: Adam): Unit ->
+pub (optimizer: Adam) step(): Unit ->
     native.
 
 /**
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.parameter_count}
-pub parameter_count(optimizer: Adam): Int ->
+pub (optimizer: Adam) parameter_count(): Int ->
     native.
 
 /**
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.step_count}
-pub step_count(optimizer: Adam): Int ->
+pub (optimizer: Adam) step_count(): Int ->
     native.
 
 /**
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.checkpoint}
-pub checkpoint(optimizer: Adam): Bytes ->
+pub (optimizer: Adam) checkpoint(): Bytes ->
     native.
 
 /**
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.restore}
-pub restore(optimizer: Adam, checkpoint: Bytes): Unit ->
+pub (optimizer: Adam) restore(checkpoint: Bytes): Unit ->
     native.
 
 /**
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.cancel}
-pub cancel(optimizer: Adam): Unit ->
+pub (optimizer: Adam) cancel(): Unit ->
     native.
 
 /**
  * Generated CXX optimizer adapter.
  */
 @compiler.native {pytorch.optimizer.adam.dispose}
-pub dispose(optimizer: Adam): Unit ->
+pub (optimizer: Adam) dispose(): Unit ->
     native.

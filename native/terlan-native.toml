@@ -18433,3 +18433,66 @@ arity = 1
 returns = "Result[Tensor, std.core.Error.Error]"
 blocking = "blocking"
 resource = "owned_handle"
+
+[functions."pytorch.Checkpoint.load"]
+operation = "pytorch.checkpoint.load"
+arity = 1
+returns = "Checkpoint"
+blocking = "blocking"
+resource = "owned_handle"
+
+[functions."pytorch.Checkpoint.decode"]
+operation = "pytorch.checkpoint.decode"
+arity = 1
+returns = "IValue"
+blocking = "blocking"
+resource = "owned_handle"
+
+[functions."pytorch.Checkpoint.from_value"]
+operation = "pytorch.checkpoint.from_value"
+arity = 1
+returns = "Checkpoint"
+blocking = "blocking"
+resource = "owned_handle"
+
+[functions."pytorch.Checkpoint.names"]
+operation = "pytorch.checkpoint.names"
+arity = 1
+returns = "List[String]"
+blocking = "blocking"
+resource = "value"
+
+[functions."pytorch.Checkpoint.tensor"]
+operation = "pytorch.checkpoint.tensor"
+arity = 2
+returns = "Tensor"
+blocking = "blocking"
+resource = "owned_handle"
+
+[functions."pytorch.Checkpoint.dispose"]
+operation = "pytorch.checkpoint.dispose"
+arity = 1
+returns = "Unit"
+blocking = "fast"
+resource = "dispose_handle"
+
+[functions."pytorch.Checkpoint.dispose_value"]
+operation = "pytorch.checkpoint.dispose_value"
+arity = 1
+returns = "Unit"
+blocking = "fast"
+resource = "dispose_handle"
+
+[functions."pytorch.Checkpoint.try_load_native"]
+operation = "pytorch.checkpoint.try_load"
+arity = 1
+returns = "Result[Checkpoint, std.core.Error.Error]"
+blocking = "blocking"
+resource = "owned_handle"
+
+[functions."pytorch.Checkpoint.last_error"]
+operation = "pytorch.checkpoint.last_error"
+arity = 0
+returns = "String"
+blocking = "fast"
+resource = "value"

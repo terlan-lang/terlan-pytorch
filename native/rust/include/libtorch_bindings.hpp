@@ -1,6 +1,7 @@
 #pragma once
 
 #include "terlan_tensor_packet.hpp"
+#include "checkpoint.hpp"
 
 #include <tuple>
 #include <stdexcept>

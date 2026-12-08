@@ -56,8 +56,7 @@ pub set_rng_state(state: Tensor): Unit ->
  * Generates random values with an explicit seeded generator and option presence.
  */
 @compiler.native {pytorch.rand.generator}
-pub rand_generator(
-    generator: Generator,
+pub (generator: Generator) rand_generator(
     size: List[Int],
     has_dtype: Bool,
     dtype: Int,
@@ -82,8 +81,7 @@ pub rand_generator_out(out: Tensor, size: List[Int], generator: Generator): Unit
  * Generates normally distributed values with an explicit seeded generator.
  */
 @compiler.native {pytorch.randn.generator}
-pub randn_generator(
-    generator: Generator,
+pub (generator: Generator) randn_generator(
     size: List[Int],
     has_dtype: Bool,
     dtype: Int,
@@ -108,8 +106,7 @@ pub randn_generator_out(out: Tensor, size: List[Int], generator: Generator): Uni
  * Generates a random permutation with an explicit seeded generator.
  */
 @compiler.native {pytorch.randperm.generator}
-pub randperm_generator(
-    generator: Generator,
+pub (generator: Generator) randperm_generator(
     n: Int,
     has_dtype: Bool,
     dtype: Int,
@@ -134,8 +131,7 @@ pub randperm_generator_out(out: Tensor, n: Int, generator: Generator): Unit ->
  * Generates like the input with an explicit seeded generator.
  */
 @compiler.native {pytorch.rand_like.generator}
-pub generator_rand_like(
-    generator: Generator,
+pub (generator: Generator) generator_rand_like(
     input: Tensor,
     has_dtype: Bool,
     dtype: Int,
@@ -168,8 +164,7 @@ pub generator_rand_like_out(
  * Generates normally distributed values like the input with an explicit seeded generator.
  */
 @compiler.native {pytorch.randn_like.generator}
-pub generator_randn_like(
-    generator: Generator,
+pub (generator: Generator) generator_randn_like(
     input: Tensor,
     has_dtype: Bool,
     dtype: Int,
@@ -202,8 +197,7 @@ pub generator_randn_like_out(
  * Generates bounded integer values with an explicit seeded generator.
  */
 @compiler.native {pytorch.randint.generator}
-pub generator_randint(
-    generator: Generator,
+pub (generator: Generator) generator_randint(
     high: Int,
     size: List[Int],
     has_dtype: Bool,
@@ -229,8 +223,7 @@ pub generator_randint_out(out: Tensor, high: Int, size: List[Int], generator: Ge
  * Generates low/high bounded integers with an explicit seeded generator.
  */
 @compiler.native {pytorch.randint.low_generator}
-pub generator_randint_low(
-    generator: Generator,
+pub (generator: Generator) generator_randint_low(
     low: Int,
     high: Int,
     size: List[Int],
@@ -263,8 +256,7 @@ pub generator_randint_low_out(
  * Generates scalar-bounded integer values like an input with an explicit generator.
  */
 @compiler.native {pytorch.randint_like.generator}
-pub generator_randint_like(
-    generator: Generator,
+pub (generator: Generator) generator_randint_like(
     input: Tensor,
     high: Int,
     has_dtype: Bool,
@@ -299,8 +291,7 @@ pub generator_randint_like_out(
  * Generates tensor-bounded integer values like an input with an explicit generator.
  */
 @compiler.native {pytorch.randint_like.Tensor_generator}
-pub generator_randint_like_tensor(
-    generator: Generator,
+pub (generator: Generator) generator_randint_like_tensor(
     input: Tensor,
     high: Tensor,
     has_dtype: Bool,
@@ -335,8 +326,7 @@ pub generator_randint_like_tensor_out(
  * Generates low/high integer values like an input with an explicit generator.
  */
 @compiler.native {pytorch.randint_like.low_generator_dtype}
-pub generator_randint_like_low(
-    generator: Generator,
+pub (generator: Generator) generator_randint_like_low(
     input: Tensor,
     low: Int,
     high: Int,
@@ -373,7 +363,7 @@ pub generator_randint_like_low_out(
  * Releases an owned seeded CPU generator.
  */
 @compiler.native {pytorch.random.generator.dispose}
-pub generator_dispose(generator: Generator): Unit ->
+pub (generator: Generator) generator_dispose(): Unit ->
     native.
 
 /**

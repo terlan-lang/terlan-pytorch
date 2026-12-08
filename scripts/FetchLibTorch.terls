@@ -14,7 +14,7 @@ import std.system.{Environment, Process}.
  */
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -22,7 +22,7 @@ child(parent: String, relative: String): String ->
  * Reports one stable distribution-fetch failure.
  */
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_fetch_libtorch]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_fetch_libtorch]: ").append(message));
     false.
 
 /**
@@ -39,22 +39,13 @@ archive_valid(archive: String, expected: String): Bool ->
  */
 download(url: String, archive: String): Bool ->
     let request =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_arguments(
-                    Process.command("curl"),
-                    ["--fail", "--location", "--retry", "3", url, "--output", archive],
-                ),
-                600_000,
-            ),
-            16_777_216,
-        );
-    case Process.run(request) {
+        (((Process.command("curl")).with_arguments(["--fail", "--location", "--retry", "3", url, "--output", archive],)).with_timeout_ms(600_000,)).with_output_limit_bytes(16_777_216,);
+    case request.run() {
         Err(reason) -> failure(reason.message);
         Ok(output) ->
             if {
                 output.status == 0 -> true;
-                true -> failure(String.append(output.stderr, output.stdout))
+                true -> failure(output.stderr.append(output.stdout))
             }
     }.
 
@@ -87,7 +78,7 @@ ensure_archive(archive: String, url: String, expected: String): Bool ->
  */
 distribution_valid(destination: String, version: String): Bool ->
     case File.read_text(child(destination, "libtorch/build-version")) {
-        Ok(actual) -> String.trim(actual) == version;
+        Ok(actual) -> actual.trim() == version;
         Err(_reason) -> false
     }.
 
@@ -125,7 +116,7 @@ entry(): Bool ->
     let version = "2.13.0+cpu";
     let vendor = child(root, "vendor");
     let archive = child(vendor, String.concat(["libtorch-", version, ".zip"]));
-    let destination = child(vendor, String.append("libtorch-", version));
+    let destination = child(vendor, ("libtorch-").append(version));
     let url = "https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.13.0%2Bcpu.zip";
     let expected = "edbf4cbed78433d803e90a65f1752e57783d164bce66c95c0872b2ab8f5c159e";
     when {

@@ -12,7 +12,7 @@ import std.system.{Arguments, Environment, Process}.
  * Reports one stable negative-gate failure.
  */
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_cuda_device_negative]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_cuda_device_negative]: ").append(message));
     false.
 
 /**
@@ -20,22 +20,13 @@ failure(message: String): Bool ->
  */
 rejects(compiler: String, repository: String, discovery: String): Bool ->
     let request =
-        Process.with_environment(
-            Process.with_working_directory(
-                Process.with_arguments(
-                    Process.command(compiler),
-                    ["run", "scripts/CheckCudaDevice.terls"],
-                ),
-                repository,
-            ),
-            [Process.environment_entry("NVIDIA_SMI", discovery)],
-        );
-    case Process.run(request) {
+        (((Process.command(compiler)).with_arguments(["run", "scripts/CheckCudaDevice.terls"],)).with_working_directory(repository,)).with_environment([Process.environment_entry("NVIDIA_SMI", discovery)],);
+    case request.run() {
         Err(reason) -> failure(reason.message);
         Ok(output) ->
             if {
-                output.status == 0 -> failure(String.append("command unexpectedly passed: ", discovery));
-                not String.contains(output.stderr, "error[terlan_pytorch_cuda_device]") -> failure(String.append("diagnostic missing for: ", discovery));
+                output.status == 0 -> failure(("command unexpectedly passed: ").append(discovery));
+                not output.stderr.contains("error[terlan_pytorch_cuda_device]") -> failure(("diagnostic missing for: ").append(discovery));
                 true -> true
             }
     }.

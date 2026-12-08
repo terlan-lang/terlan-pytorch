@@ -1,0 +1,70 @@
+module pytorch.CheckpointTest.
+
+import pytorch.Checkpoint.{CheckpointLoadFailed, decode, dispose, dispose_value, from_value, load, names, tensor, try_load}.
+import pytorch.Tensor.{dispose, dtype, item_float, shape, sum}.
+import std.core.Result.{Err, Ok}.
+import std.io.File.
+
+@test
+pub named_weights_preserve_shapes_dtypes_and_ownership(): Bool ->
+    let checkpoint = load("fixtures/models/checkpoint-weights.pth");
+    let names = checkpoint.names();
+    let weight = checkpoint.tensor("layer.weight");
+    let bias = checkpoint.tensor("layer.bias");
+    let half = checkpoint.tensor("half");
+    checkpoint.dispose();
+    let total = weight.sum();
+    let valid =
+        names == ["layer.weight", "layer.bias", "half"]
+            and weight.shape() == [2, 3]
+            and weight.dtype() == 6
+            and bias.dtype() == 4
+            and half.dtype() == 15
+            and total.item_float() == 15.0;
+    (total.dispose(); half.dispose(); bias.dispose(); weight.dispose(); valid).
+
+@test
+pub direct_decode_uses_generated_byte_vector_binding(): Bool ->
+    when {
+        Ok(bytes) <- File.read_bytes("fixtures/models/checkpoint-weights.pth")
+    } else {
+        _ -> false
+    };
+    (let value = decode(bytes); let checkpoint = value.from_value(); (value.dispose_value(); let weight = checkpoint.tensor("layer.weight"); (checkpoint.dispose(); let valid = weight.shape() == [2, 3] and weight.dtype() == 6; (weight.dispose(); valid)))).
+
+@test
+pub ordered_dict_metadata_and_tensor_ownership(): Bool ->
+    when { Ok(checkpoint) <- try_load("fixtures/models/checkpoint-ordered.pth") } else { _ -> false };
+    (let weight = checkpoint.tensor("layer.weight");
+    let names = checkpoint.names();
+    checkpoint.dispose();
+    let total = weight.sum();
+    let valid = weight.shape() == [2, 3] and weight.dtype() == 6
+        and names == ["layer.weight", "layer.bias", "half", "collections\nOrderedDict\nb"]
+        and total.item_float() == 15.0;
+    total.dispose();
+    weight.dispose();
+    valid).
+
+@test
+pub ordered_dict_bytes_use_the_same_native_reader(): Bool ->
+    when {
+        Ok(bytes) <- File.read_bytes("fixtures/models/checkpoint-ordered.pth")
+    } else {
+        _ -> false
+    };
+    (let value = decode(bytes); let checkpoint = value.from_value(); (value.dispose_value(); let tensor = checkpoint.tensor("half"); (checkpoint.dispose(); let valid = tensor.dtype() == 15 and tensor.shape() == [3]; (tensor.dispose(); valid)))).
+
+@test
+pub checkpoint_errors_are_typed_and_worker_recovers(): Bool ->
+    let rejected =
+        case try_load("fixtures/models/nonexistent-checkpoint.pth") {
+            Ok(checkpoint) -> (checkpoint.dispose(); false);
+            Err(error) -> error.code == CheckpointLoadFailed and error.message != ""
+        };
+    when {
+        Ok(checkpoint) <- try_load("fixtures/models/checkpoint-ordered.pth")
+    } else {
+        _ -> false
+    };
+    (checkpoint.dispose(); rejected).

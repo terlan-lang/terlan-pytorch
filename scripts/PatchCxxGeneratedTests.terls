@@ -19,7 +19,7 @@ import type std.core.Result.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -56,25 +56,25 @@ dtype_code(name: String): String ->
 
 remove_import_name(body: String, name: String): String ->
     body
-        .replace(String.append(name, ", "), "")
-        .replace(String.append(", ", name), "")
+        .replace(name.append(", "), "")
+        .replace((", ").append(name), "")
         .replace(name, "").
 
 normalize_import_body(body: String): String ->
-    let trimmed = String.trim(body);
+    let trimmed = body.trim();
     let without_leading =
         if {
-            String.starts_with(trimmed, ",") -> String.trim(trimmed.utf8_slice(1, trimmed.length() - 1));
+            trimmed.starts_with(",") -> (trimmed.utf8_slice(1, trimmed.length() - 1)).trim();
             true -> trimmed
         };
     if {
-        String.ends_with(without_leading, ",") -> String.trim(without_leading.utf8_slice(0, without_leading.length() - 1));
+        without_leading.ends_with(",") -> (without_leading.utf8_slice(0, without_leading.length() - 1)).trim();
         true -> without_leading
     }.
 
 patch_import(line: String): String ->
     if {
-        String.starts_with(String.trim(line), "import pytorch.Tensor.{") -> when {
+        (line.trim()).starts_with("import pytorch.Tensor.{") -> when {
             Some({prefix, rest}) <- line.split_once("{");
             Some({body, suffix}) <- rest.split_once("}")
         } else {
@@ -93,15 +93,15 @@ remove_imports(body: String, names: List[String]): String ->
 protected_path(text: String, index: Int, name: String): String ->
     text
         .replace(
-            String.append("pytorch.", name),
-            String.concat(["__TERLAN_CXX_PATH_", to_string(index), "__"]),
+            ("pytorch.").append(name),
+            String.concat(["__TERLAN_CXX_PATH_", index.to_string(), "__"]),
         ).
 
 restore_path(text: String, index: Int, name: String): String ->
     text
         .replace(
-            String.concat(["__TERLAN_CXX_PATH_", to_string(index), "__"]),
-            String.append("pytorch.", name),
+            String.concat(["__TERLAN_CXX_PATH_", index.to_string(), "__"]),
+            ("pytorch.").append(name),
         ).
 
 patch_expression(line: String): String ->
@@ -138,7 +138,7 @@ replace_dtypes(text: String, names: List[String]): String ->
     }.
 
 patch_source(text: String): String ->
-    patch_lines(String.split(text, "\n"), "").
+    patch_lines(text.split("\n"), "").
 
 patch_lines(lines: List[String], accumulated: String): String ->
     case lines {
@@ -146,13 +146,13 @@ patch_lines(lines: List[String], accumulated: String): String ->
         [line | rest] ->
             let patched =
                 if {
-                    String.starts_with(String.trim(line), "import ") -> patch_import(line);
+                    (line.trim()).starts_with("import ") -> patch_import(line);
                     true -> patch_expression(line)
                 };
             let next =
                 if {
-                    rest == [] -> String.append(accumulated, patched);
-                    true -> String.append(accumulated, String.append(patched, "\n"))
+                    rest == [] -> accumulated.append(patched);
+                    true -> accumulated.append(patched.append("\n"))
                 };
             patch_lines(rest, next)
     }.
@@ -175,7 +175,7 @@ patch_file(path: String): Bool ->
                 };
             let tensor =
                 if {
-                    String.ends_with(path, "/TensorTest.terl") -> case File.write_text(path, tensor_runtime_source()) {
+                    path.ends_with("/TensorTest.terl") -> case File.write_text(path, tensor_runtime_source()) {
                         Ok(Unit) -> true;
                         Err(_) -> false
                     };
@@ -183,7 +183,7 @@ patch_file(path: String): Bool ->
                 };
             let cuda =
                 if {
-                    String.ends_with(path, "/CudaTest.terl") -> when {
+                    path.ends_with("/CudaTest.terl") -> when {
                         Ok(text) <- File.read_text(path);
                         Ok(Unit) <-
                             File.write_text(
@@ -204,8 +204,8 @@ patch_paths(paths: List[String], support_only: Bool): Bool ->
         [] -> true;
         [path | rest] ->
             let selected =
-                String.ends_with(path, ".terl")
-                    and (not support_only or String.ends_with(path, "Support.terl"));
+                path.ends_with(".terl")
+                    and (not support_only or path.ends_with("Support.terl"));
             (not selected or patch_file(path)) and patch_paths(rest, support_only)
     }.
 

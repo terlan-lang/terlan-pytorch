@@ -1,0 +1,7 @@
+
+[functions."pytorch.Checkpoint.try_load_native"]
+operation = "pytorch.checkpoint.try_load"
+arity = 1
+returns = "Result[Checkpoint, std.core.Error.Error]"
+blocking = "blocking"
+resource = "owned_handle"

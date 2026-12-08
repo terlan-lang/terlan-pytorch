@@ -18,19 +18,19 @@ import type std.data.Json.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_cuda_report]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_cuda_report]: ").append(message));
     false.
 
 first_nonempty(lines: List[String]): Option[String] ->
     case lines {
         [] -> None;
         [line | rest] ->
-            let trimmed = String.trim(line);
+            let trimmed = line.trim();
             if {
                 trimmed == "" -> first_nonempty(rest);
                 true -> Some(trimmed)
@@ -39,20 +39,11 @@ first_nonempty(lines: List[String]): Option[String] ->
 
 device_description(): Option[String] ->
     let request =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_arguments(
-                    Process.command("nvidia-smi"),
-                    ["--query-gpu=index,name,compute_cap", "--format=csv,noheader"],
-                ),
-                120_000,
-            ),
-            1_048_576,
-        );
-    case Process.run(request) {
+        (((Process.command("nvidia-smi")).with_arguments(["--query-gpu=index,name,compute_cap", "--format=csv,noheader"],)).with_timeout_ms(120_000,)).with_output_limit_bytes(1_048_576,);
+    case request.run() {
         Ok(output) ->
             if {
-                output.status == 0 -> first_nonempty(String.split(output.stdout, "\n"));
+                output.status == 0 -> first_nonempty(output.stdout.split("\n"));
                 true -> None
             };
         Err(_) -> None
@@ -80,7 +71,7 @@ first_existing(paths: List[String]): Option[String] ->
 
 read_required(path: String): Option[String] ->
     case File.read_text(path) {
-        Ok(value) -> Some(String.trim(value));
+        Ok(value) -> Some(value.trim());
         Err(_) -> None
     }.
 
@@ -157,9 +148,9 @@ render(
                             .push(Json.string("invalid-device"))
                             .push(Json.string("stale-stream")),
                     );
-            case Json.stringify_pretty(report) {
+            case report.stringify_pretty() {
                 Ok(contents) ->
-                    case File.write_text(output_path, String.append(contents, "\n")) {
+                    case File.write_text(output_path, contents.append("\n")) {
                         Ok(Unit) -> true;
                         Err(_) -> failure("could not write CUDA execution report")
                     };

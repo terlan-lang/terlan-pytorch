@@ -25,7 +25,7 @@ struct Fixture {
  */
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -33,7 +33,7 @@ child(parent: String, relative: String): String ->
  * Reports one stable fixture-build failure.
  */
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_torchscript_fixture]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_torchscript_fixture]: ").append(message));
     false.
 
 /**
@@ -41,7 +41,7 @@ failure(message: String): Bool ->
  */
 prepare_parent(path: String): Bool ->
     case Path.from_string(path) {
-        Err(_reason) -> failure(String.append("invalid output path: ", path));
+        Err(_reason) -> failure(("invalid output path: ").append(path));
         Ok(parsed) ->
             case parsed.parent() {
                 None -> true;
@@ -102,22 +102,13 @@ fixture_paths(fixtures: List[Fixture]): List[String] ->
  */
 run_command(program: String, arguments: List[String], working_directory: String): Bool ->
     let request =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_working_directory(
-                    Process.with_arguments(Process.command(program), arguments),
-                    working_directory,
-                ),
-                600_000,
-            ),
-            16_777_216,
-        );
-    case Process.run(request) {
+        ((((Process.command(program)).with_arguments(arguments)).with_working_directory(working_directory,)).with_timeout_ms(600_000,)).with_output_limit_bytes(16_777_216,);
+    case request.run() {
         Err(reason) -> failure(reason.message);
         Ok(output) ->
             if {
                 output.status == 0 -> true;
-                true -> failure(String.append(output.stderr, output.stdout))
+                true -> failure(output.stderr.append(output.stdout))
             }
     }.
 
@@ -139,10 +130,10 @@ build_real(libtorch: String, fixtures: List[Fixture]): Bool ->
                         "-std=c++20",
                         "-O0",
                         "-D_GLIBCXX_USE_CXX11_ABI=1",
-                        String.append("-I", include_root),
-                        String.append("-I", child(include_root, "torch/csrc/api/include")),
+                        ("-I").append(include_root),
+                        ("-I").append(child(include_root, "torch/csrc/api/include")),
                         child(root, "scripts/build-torchscript-fixture.cpp"),
-                        String.append("-L", library),
+                        ("-L").append(library),
                         String.concat(["-Wl,-rpath,", library]),
                         "-ltorch",
                         "-ltorch_cpu",
@@ -191,7 +182,7 @@ collect_arguments_at(index: Int, remaining: Int, collected: List[String]): Optio
     }.
 
 collect_arguments(index: Int, remaining: Int): Option[List[String]] ->
-    collect_arguments_at(index, remaining, List.new[String]()).
+    collect_arguments_at(index, remaining, List[String]()).
 
 /**
  * Zips the thirteen generated output paths with their stable descriptions.
@@ -210,7 +201,7 @@ fixture_contract_at(
     }.
 
 fixture_contract(paths: List[String], descriptions: List[String]): Option[List[Fixture]] ->
-    fixture_contract_at(paths, descriptions, List.new[Fixture]()).
+    fixture_contract_at(paths, descriptions, List[Fixture]()).
 
 /**
  * Materializes the collected LibTorch root and output-path contract.

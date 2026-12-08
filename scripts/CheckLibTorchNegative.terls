@@ -17,7 +17,7 @@ import type std.system.Process.Output.
  */
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -25,7 +25,7 @@ child(parent: String, relative: String): String ->
  * Reports one stable negative-check failure.
  */
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_libtorch_negative]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_libtorch_negative]: ").append(message));
     false.
 
 /**
@@ -33,19 +33,13 @@ failure(message: String): Bool ->
  */
 run(program: String, arguments: List[String], working_directory: Option[String]): Option[Output] ->
     let base =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_arguments(Process.command(program), arguments),
-                600_000,
-            ),
-            16_777_216,
-        );
+        (((Process.command(program)).with_arguments(arguments)).with_timeout_ms(600_000,)).with_output_limit_bytes(16_777_216,);
     let request =
         case working_directory {
-            Some(path) -> Process.with_working_directory(base, path);
+            Some(path) -> base.with_working_directory(path);
             None -> base
         };
-    case Process.run(request) {
+    case request.run() {
         Ok(output) -> Some(output);
         Err(reason) ->
             let _reported = failure(reason.message);
@@ -61,7 +55,7 @@ run_success(program: String, arguments: List[String]): Bool ->
         Some(output) ->
             if {
                 output.status == 0 -> true;
-                true -> failure(String.append(output.stderr, output.stdout))
+                true -> failure(output.stderr.append(output.stdout))
             }
     }.
 
@@ -78,10 +72,10 @@ rejects(
     case run(compiler, ["run", "scripts/CheckLibTorch.terls", "--", candidate, flavor], Some(repository)) {
         None -> false;
         Some(output) ->
-            let diagnostics = String.append(output.stdout, output.stderr);
+            let diagnostics = output.stdout.append(output.stderr);
             if {
-                output.status == 0 -> failure(String.append("candidate unexpectedly passed: ", candidate));
-                not String.contains(diagnostics, expected) -> failure(
+                output.status == 0 -> failure(("candidate unexpectedly passed: ").append(candidate));
+                not diagnostics.contains(expected) -> failure(
                     String.concat(["expected ", expected, " for ", candidate, ": ", diagnostics]),
                 );
                 true -> true
@@ -125,7 +119,7 @@ make_cuda_candidate(candidate: String, valid_cpu_root: String): Bool ->
             );
         Ok(Unit) <- File.write_text(child(candidate, "build-version"), "2.13.0+cu129\n")
     } else {
-        _ -> failure(String.append("cannot create CUDA candidate: ", candidate))
+        _ -> failure(("cannot create CUDA candidate: ").append(candidate))
     };
     true.
 

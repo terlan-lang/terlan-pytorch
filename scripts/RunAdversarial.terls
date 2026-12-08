@@ -37,7 +37,7 @@ struct AdversarialSuite {
  */
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -45,7 +45,7 @@ child(parent: String, relative: String): String ->
  * Reports one stable adversarial-runner failure.
  */
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_adversarial]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_adversarial]: ").append(message));
     false.
 
 /**
@@ -411,42 +411,30 @@ run_case(
         Err(reason) -> failure(reason.message);
         Ok(Unit) ->
             let base =
-                Process.with_output_limit_bytes(
-                    Process.with_timeout_ms(
-                        Process.with_arguments(
-                            Process.command(compiler),
-                            [
+                (((Process.command(compiler)).with_arguments([
                                 "run",
                                 consumer,
                                 "--target",
                                 "terlan-vm",
                                 "--out-dir",
-                                child(workspace, String.append("build-", current.name)),
-                            ],
-                        ),
-                        600_000,
-                    ),
-                    16_777_216,
-                );
+                                child(workspace, ("build-").append(current.name)),
+                            ],)).with_timeout_ms(600_000,)).with_output_limit_bytes(16_777_216,);
             let request =
                 if {
-                    current.disable_cuda -> Process.with_environment(
-                        base,
-                        [Process.environment_entry("CUDA_VISIBLE_DEVICES", "")],
-                    );
+                    current.disable_cuda -> base.with_environment([Process.environment_entry("CUDA_VISIBLE_DEVICES", "")],);
                     true -> base
                 };
-            case Process.run(request) {
+            case request.run() {
                 Err(reason) -> failure(reason.message);
                 Ok(output) ->
-                    let diagnostics = String.append(output.stdout, output.stderr);
+                    let diagnostics = output.stdout.append(output.stderr);
                     if {
                         output.status == 0 -> failure(
                             String.concat(
                                 [selected.name, ".", current.name, " unexpectedly succeeded"],
                             ),
                         );
-                        not String.contains(diagnostics, current.expected) -> failure(
+                        not diagnostics.contains(current.expected) -> failure(
                             String.concat(
                                 [
                                     selected.name,
@@ -540,7 +528,7 @@ entry(): Bool ->
         {Some(name), Some(compiler), Some(repository), None} ->
             case suite(name, "available") {
                 Some(selected) -> execute(selected, compiler, repository, "");
-                None -> failure(String.append("unknown suite: ", name))
+                None -> failure(("unknown suite: ").append(name))
             };
         {Some(name), Some(compiler), Some(repository), Some(mode)} ->
             case suite(name, mode) {

@@ -14,7 +14,7 @@ import std.system.Arguments.
  */
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -101,19 +101,13 @@ write_manifest(generated: String, repository: String): Bool ->
             failure("terlan_pytorch_materialize_read", "could not read generated manifest");
         Ok(generated_contents) ->
             let contents =
-                String.replace(
-                    generated_contents,
-                    "[package]\n",
-                    "[package]\ncompiler = \">= 0.0.10\"\n",
-                );
+                generated_contents.replace("[package]\n",
+                    "[package]\ncompiler = \">= 0.0.10\"\n",);
             if {
-                String.contains(contents, generated_dependency) -> case File.write_text(
+                contents.contains(generated_dependency) -> case File.write_text(
                     destination,
-                    String.replace(
-                        contents,
-                        generated_dependency,
-                        "ndarray = { path = \"../terlan-ndarray\" }",
-                    ),
+                    contents.replace(generated_dependency,
+                        "ndarray = { path = \"../terlan-ndarray\" }",),
                 ) {
                     Ok(Unit) -> true;
                     Err(_reason) ->
@@ -122,18 +116,15 @@ write_manifest(generated: String, repository: String): Bool ->
                             "could not write repository manifest",
                         )
                 };
-                String.contains(contents, "[native.rust]") -> case File.write_text(
+                contents.contains("[native.rust]") -> case File.write_text(
                     destination,
-                    String.replace(
-                        contents,
-                        "[native.rust]",
+                    contents.replace("[native.rust]",
                         String.concat(
                             [
                                 "[dependencies]\nndarray = { path = \"../terlan-ndarray\" }\n\n",
                                 "[native.rust]",
                             ],
-                        ),
-                    ),
+                        ),),
                 ) {
                     Ok(Unit) -> true;
                     Err(_reason) ->
@@ -158,8 +149,8 @@ normalize_file(path: String): Bool ->
             failure("terlan_pytorch_materialize_read", "could not read materialized file");
         Ok(contents) ->
             if {
-                not String.ends_with(contents, "\n\n") -> true;
-                true -> case File.write_text(path, String.utf8_slice(contents, 0, String.length(contents) - 1)) {
+                not contents.ends_with("\n\n") -> true;
+                true -> case File.write_text(path, contents.utf8_slice(0, contents.length() - 1)) {
                     Ok(Unit) -> true;
                     Err(_reason) ->
                         failure(

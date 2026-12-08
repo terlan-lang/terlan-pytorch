@@ -37,8 +37,8 @@ skip_name(name: String): Bool ->
         or name == "q_zero_point".
 
 declaration_name(line: String): String ->
-    let after_fn = first_segment(drop_first(String.split(line, "fn ")), "");
-    String.trim(first_segment(String.split(after_fn, "("), after_fn)).
+    let after_fn = first_segment(drop_first(line.split("fn ")), "");
+    (first_segment(after_fn.split("("), after_fn)).trim().
 
 collect_direct_names(
     lines: List[String],
@@ -50,8 +50,8 @@ collect_direct_names(
         [line | rest] ->
             if {
                 not before_marker -> output;
-                String.contains(line, "fn terlan_owned_value_pytorch_tensor_ones") -> collect_direct_names(rest, false, output);
-                String.contains(line, "fn ") and String.contains(line, "(") -> let name = declaration_name(line);
+                line.contains("fn terlan_owned_value_pytorch_tensor_ones") -> collect_direct_names(rest, false, output);
+                line.contains("fn ") and line.contains("(") -> let name = declaration_name(line);
                 if {
                     skip_name(name) -> collect_direct_names(rest, true, output);
                     true -> collect_direct_names(rest, true, [name | output])
@@ -66,11 +66,11 @@ declarations_are_result_wrapped(lines: List[String], before_marker: Bool): Bool 
         [line | rest] ->
             if {
                 not before_marker -> true;
-                String.contains(line, "fn terlan_owned_value_pytorch_tensor_ones") -> declarations_are_result_wrapped(rest, false);
-                String.contains(line, "fn ") and String.contains(line, "(") -> let name = declaration_name(line);
+                line.contains("fn terlan_owned_value_pytorch_tensor_ones") -> declarations_are_result_wrapped(rest, false);
+                line.contains("fn ") and line.contains("(") -> let name = declaration_name(line);
                 if {
                     skip_name(name) -> declarations_are_result_wrapped(rest, true);
-                    String.contains(line, "Result<") -> declarations_are_result_wrapped(rest, true);
+                    line.contains("Result<") -> declarations_are_result_wrapped(rest, true);
                     true -> false
                 };
                 true -> declarations_are_result_wrapped(rest, true)
@@ -82,9 +82,9 @@ helper_calls_are_wrapped(lines: List[String], names: List[String]): Bool ->
         [] -> true;
         [line | rest] ->
             if {
-                String.contains(line, "ffi::") and String.contains(line, "(") -> if {
-                    String.contains(line, "ffi_result!(ffi::")
-                        or String.contains(line, "ffi_packet_result!(ffi::") -> helper_calls_are_wrapped(rest, names);
+                line.contains("ffi::") and line.contains("(") -> if {
+                    line.contains("ffi_result!(ffi::")
+                        or line.contains("ffi_packet_result!(ffi::") -> helper_calls_are_wrapped(rest, names);
                     helper_line_matches_name(line, names) -> false;
                     true -> helper_calls_are_wrapped(rest, names)
                 };
@@ -96,7 +96,7 @@ helper_line_matches_name(line: String, names: List[String]): Bool ->
     case names {
         [] -> false;
         [name | rest] ->
-            String.contains(line, String.concat(["ffi::", name, "("]))
+            line.contains(String.concat(["ffi::", name, "("]))
                 or helper_line_matches_name(line, rest)
     }.
 
@@ -105,17 +105,17 @@ check_file(root: String): Bool ->
     let helper = String.concat([root, "/native/rust/src/bin/native_boundary_helper.rs"]);
     case {File.read_text(lib), File.read_text(helper)} {
         {Ok(source), Ok(helper_source)} ->
-            let lines = String.split(source, "\n");
+            let lines = source.split("\n");
             let names = collect_direct_names(lines, true, []);
             if {
                 not declarations_are_result_wrapped(lines, true) -> false;
-                true -> helper_calls_are_wrapped(String.split(helper_source, "\n"), names)
+                true -> helper_calls_are_wrapped(helper_source.split("\n"), names)
             };
         _ -> false
     }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[cxx_exception_surface]: ", message));
+    let _printed = eprintln(("error[cxx_exception_surface]: ").append(message));
     false.
 
 check_all(roots: List[String]): Bool ->

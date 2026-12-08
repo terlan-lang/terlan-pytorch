@@ -13,6 +13,10 @@ pub mod ffi {
         #[namespace = "at"]
         type Tensor;
         type Adam;
+        type Checkpoint;
+        fn checkpoint_last_error() -> Result<UniquePtr<CxxString>>;
+        #[namespace = "c10"]
+        type IValue;
         type AnomalyModeGuard;
         type AutocastCpuGuard;
         type CudaStream;
@@ -3180,5 +3184,10 @@ pub mod ffi {
         fn terlan_exception_pytorch_cuda_device_index(stream: &CudaStream) -> UniquePtr<TerlanExceptionEnvelope>;
         fn terlan_enum_pytorch_tensor_dtype(value: &Tensor) -> UniquePtr<CxxString>;
         fn terlan_enum_pytorch_tensor_layout(value: &Tensor) -> UniquePtr<CxxString>;
+        fn names(self: &Checkpoint) -> Result<UniquePtr<CxxVector<CxxString>>>;
+        fn terlan_owned_value_pytorch_checkpoint_load(path: &str) -> UniquePtr<Checkpoint>;
+        fn terlan_owned_value_pytorch_checkpoint_decode(bytes: &[u8]) -> UniquePtr<IValue>;
+        fn terlan_owned_value_pytorch_checkpoint_from_value(value: &IValue) -> UniquePtr<Checkpoint>;
+        fn terlan_owned_value_pytorch_checkpoint_tensor(value: &Checkpoint, name: &str) -> UniquePtr<Tensor>;
     }
 }

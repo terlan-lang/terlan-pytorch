@@ -1193,6 +1193,10 @@ std::unique_ptr<at::Tensor> terlan_owned_value_pytorch_quantizedpooling_quantize
 std::unique_ptr<at::Tensor> terlan_owned_value_pytorch_quantizedpooling_quantized_max_pool3d(const Tensor & self, rust::Slice<const std::int64_t> kernel_size, rust::Slice<const std::int64_t> stride, rust::Slice<const std::int64_t> padding, rust::Slice<const std::int64_t> dilation, bool ceil_mode) noexcept;
 std::unique_ptr<at::Tensor> terlan_owned_value_pytorch_quantizednormalization_quantized_batch_norm(const at::Tensor & input, bool has_weight, const at::Tensor & weight, bool has_bias, const at::Tensor & bias, const at::Tensor & mean, const at::Tensor & var, double eps, double output_scale, std::int64_t output_zero_point) noexcept;
 std::unique_ptr<at::Tensor> terlan_owned_value_pytorch_scalartensorcompletion_scalar_tensor(bool scalar_is_integer, int64_t scalar_integer, double scalar_floating) noexcept;
+std::unique_ptr<at::native::Checkpoint> terlan_owned_value_pytorch_checkpoint_load(rust::Str path) noexcept;
+std::unique_ptr<c10::IValue> terlan_owned_value_pytorch_checkpoint_decode(rust::Slice<const std::uint8_t> bytes) noexcept;
+std::unique_ptr<at::native::Checkpoint> terlan_owned_value_pytorch_checkpoint_from_value(const c10::IValue& value) noexcept;
+std::unique_ptr<at::Tensor> terlan_owned_value_pytorch_checkpoint_tensor(const at::native::Checkpoint& value, rust::Str name) noexcept;
 class TerlanOwnedTuplePytorchTensorEmbeddingBag final {
  public:
   explicit TerlanOwnedTuplePytorchTensorEmbeddingBag(std::unique_ptr<at::Tensor> value_0, std::unique_ptr<at::Tensor> value_1, std::unique_ptr<at::Tensor> value_2, std::unique_ptr<at::Tensor> value_3) noexcept : value_0_(std::move(value_0)), value_1_(std::move(value_1)), value_2_(std::move(value_2)), value_3_(std::move(value_3)) {}

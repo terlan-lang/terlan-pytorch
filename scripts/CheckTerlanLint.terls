@@ -14,27 +14,18 @@ import std.system.{Arguments, Process}.
 import type std.system.Process.Output.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_lint]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_lint]: ").append(message));
     false.
 
 run_check(compiler: String, arguments: List[String], repository: String): Bool ->
     let request =
-        Process.with_output_limit_bytes(
-            Process.with_timeout_ms(
-                Process.with_working_directory(
-                    Process.with_arguments(Process.command(compiler), arguments),
-                    repository,
-                ),
-                600_000,
-            ),
-            16_777_216,
-        );
-    case Process.run(request) {
+        ((((Process.command(compiler)).with_arguments(arguments)).with_working_directory(repository,)).with_timeout_ms(600_000,)).with_output_limit_bytes(16_777_216,);
+    case request.run() {
         Err(reason) -> failure(reason.message);
         Ok(output) ->
             if {
                 output.status == 0 -> true;
-                true -> failure(String.append(output.stderr, output.stdout))
+                true -> failure(output.stderr.append(output.stdout))
             }
     }.
 

@@ -9,6 +9,9 @@ from pathlib import Path
 
 
 PAIRS = (
+    ("native/rust/include/checkpoint_pickle.hpp", "native/rust/include/checkpoint_pickle.hpp"),
+    ("native/rust/cpp/checkpoint.cc", "native/rust/cpp/checkpoint.cc"),
+    ("native/rust/include/checkpoint.hpp", "native/rust/include/checkpoint.hpp"),
     ("native/rust/build.rs", "native/rust/build.rs"),
     ("native/rust/src/lib.rs", "native/rust/src/lib.rs"),
     ("native/rust/cpp/cuda_stream.cc", "native/rust/cpp/cuda_stream.cc"),

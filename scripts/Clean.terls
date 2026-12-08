@@ -10,7 +10,7 @@ import std.io.{Directory, File}.
 import std.system.{Arguments}.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[terlan_pytorch_clean]: ", message));
+    let _printed = eprintln(("error[terlan_pytorch_clean]: ").append(message));
     false.
 
 remove_tree(path: String): Bool ->
@@ -33,7 +33,7 @@ remove_file(path: String): Bool ->
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 

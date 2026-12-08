@@ -13,7 +13,9 @@
       "bindings/cxx/tensor_compat.hpp",
       "bindings/cxx/tensor_ops.hpp",
       "bindings/cxx/tensor_advanced.hpp",
-      "bindings/cxx/torchscript_compat.hpp"
+      "bindings/cxx/torchscript_compat.hpp",
+      "bindings/cxx/checkpoint.hpp",
+      "bindings/cxx/checkpoint_pickle.hpp"
     ],
     "include_roots": [
       "include"
@@ -99,7 +101,8 @@
       "bindings/cxx/tensor_compat.cc",
       "bindings/cxx/tensor_ops.cc",
       "bindings/cxx/tensor_advanced.cc",
-      "bindings/cxx/torchscript_compat.cc"
+      "bindings/cxx/torchscript_compat.cc",
+      "bindings/cxx/checkpoint.cc"
     ],
     "symbols": [
       {
@@ -215310,6 +215313,340 @@
         "fields": [],
         "enum_values": [],
         "direct_calls": []
+      },
+      {
+        "id": "record:c10::IValue",
+        "cpp_name": "IValue",
+        "source": {
+          "path": "ATen/core/ivalue.h",
+          "line": 225,
+          "column": 1
+        },
+        "kind": "record",
+        "documentation": "Owned native checkpoint value.",
+        "annotations": [],
+        "overload_set": "c10::IValue",
+        "receiver": null,
+        "receiver_mutable": false,
+        "returns": null,
+        "parameters": [],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 0,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
+      },
+      {
+        "id": "record:at::native::Checkpoint",
+        "cpp_name": "Checkpoint",
+        "source": {
+          "path": "bindings/cxx/checkpoint.hpp",
+          "line": 13,
+          "column": 1
+        },
+        "kind": "record",
+        "documentation": "Owned native checkpoint value.",
+        "annotations": [],
+        "overload_set": "at::native::Checkpoint",
+        "receiver": null,
+        "receiver_mutable": false,
+        "returns": null,
+        "parameters": [],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 0,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
+      },
+      {
+        "id": "function:at::native::checkpoint_decode(const std::vector<char>&)",
+        "cpp_name": "checkpoint_decode",
+        "source": {
+          "path": "bindings/cxx/checkpoint.hpp",
+          "line": 24,
+          "column": 1
+        },
+        "kind": "function",
+        "documentation": "Decode a native checkpoint with protocol-2 OrderedDict compatibility.",
+        "annotations": [],
+        "overload_set": "at::native::checkpoint_decode",
+        "receiver": null,
+        "receiver_mutable": false,
+        "returns": {
+          "spelling": "c10::IValue",
+          "canonical": "c10::IValue",
+          "is_const": false,
+          "pointer_depth": 0,
+          "reference": "none",
+          "function_pointer": false,
+          "template_dependent": false,
+          "enum_type": false
+        },
+        "parameters": [
+          {
+            "name": "bytes",
+            "ty": {
+              "spelling": "const std::vector<char>&",
+              "canonical": "const std::vector<char>&",
+              "is_const": true,
+              "pointer_depth": 0,
+              "reference": "lvalue",
+              "function_pointer": false,
+              "template_dependent": false,
+              "enum_type": false
+            },
+            "direction": "input",
+            "default": null
+          }
+        ],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 1,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
+      },
+      {
+        "id": "function:at::native::checkpoint_from_value(const c10::IValue&)",
+        "cpp_name": "checkpoint_from_value",
+        "source": {
+          "path": "bindings/cxx/checkpoint.hpp",
+          "line": 22,
+          "column": 1
+        },
+        "kind": "function",
+        "documentation": "Native named-tensor checkpoint ownership projection.",
+        "annotations": [],
+        "overload_set": "at::native::checkpoint_from_value",
+        "receiver": null,
+        "receiver_mutable": false,
+        "returns": {
+          "spelling": "at::native::Checkpoint",
+          "canonical": "at::native::Checkpoint",
+          "is_const": false,
+          "pointer_depth": 0,
+          "reference": "none",
+          "function_pointer": false,
+          "template_dependent": false,
+          "enum_type": false
+        },
+        "parameters": [
+          {
+            "name": "value",
+            "ty": {
+              "spelling": "const c10::IValue&",
+              "canonical": "const c10::IValue&",
+              "is_const": true,
+              "pointer_depth": 0,
+              "reference": "lvalue",
+              "function_pointer": false,
+              "template_dependent": false,
+              "enum_type": false
+            },
+            "direction": "input",
+            "default": null
+          }
+        ],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 1,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
+      },
+      {
+        "id": "function:at::native::checkpoint_load(std::string_view)",
+        "cpp_name": "checkpoint_load",
+        "source": {
+          "path": "bindings/cxx/checkpoint.hpp",
+          "line": 23,
+          "column": 1
+        },
+        "kind": "function",
+        "documentation": "Native named-tensor checkpoint ownership projection.",
+        "annotations": [],
+        "overload_set": "at::native::checkpoint_load",
+        "receiver": null,
+        "receiver_mutable": false,
+        "returns": {
+          "spelling": "at::native::Checkpoint",
+          "canonical": "at::native::Checkpoint",
+          "is_const": false,
+          "pointer_depth": 0,
+          "reference": "none",
+          "function_pointer": false,
+          "template_dependent": false,
+          "enum_type": false
+        },
+        "parameters": [
+          {
+            "name": "path",
+            "ty": {
+              "spelling": "std::string_view",
+              "canonical": "std::string_view",
+              "is_const": false,
+              "pointer_depth": 0,
+              "reference": "none",
+              "function_pointer": false,
+              "template_dependent": false,
+              "enum_type": false
+            },
+            "direction": "input",
+            "default": null
+          }
+        ],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 1,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
+      },
+      {
+        "id": "method:at::native::Checkpoint::names()",
+        "cpp_name": "names",
+        "source": {
+          "path": "bindings/cxx/checkpoint.hpp",
+          "line": 16,
+          "column": 1
+        },
+        "kind": "method",
+        "documentation": "Native named-tensor checkpoint ownership projection.",
+        "annotations": [],
+        "overload_set": "at::native::Checkpoint::names",
+        "receiver": "at::native::Checkpoint",
+        "receiver_mutable": false,
+        "returns": {
+          "spelling": "std::unique_ptr<std::vector<std::string>>",
+          "canonical": "std::unique_ptr<std::vector<std::string>>",
+          "is_const": false,
+          "pointer_depth": 0,
+          "reference": "none",
+          "function_pointer": false,
+          "template_dependent": false,
+          "enum_type": false
+        },
+        "parameters": [],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 1,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
+      },
+      {
+        "id": "method:at::native::Checkpoint::tensor(std::string_view)",
+        "cpp_name": "tensor",
+        "source": {
+          "path": "bindings/cxx/checkpoint.hpp",
+          "line": 17,
+          "column": 1
+        },
+        "kind": "method",
+        "documentation": "Native named-tensor checkpoint ownership projection.",
+        "annotations": [],
+        "overload_set": "at::native::Checkpoint::tensor",
+        "receiver": "at::native::Checkpoint",
+        "receiver_mutable": false,
+        "returns": {
+          "spelling": "at::Tensor",
+          "canonical": "at::Tensor",
+          "is_const": false,
+          "pointer_depth": 0,
+          "reference": "none",
+          "function_pointer": false,
+          "template_dependent": false,
+          "enum_type": false
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "ty": {
+              "spelling": "std::string_view",
+              "canonical": "std::string_view",
+              "is_const": false,
+              "pointer_depth": 0,
+              "reference": "none",
+              "function_pointer": false,
+              "template_dependent": false,
+              "enum_type": false
+            },
+            "direction": "input",
+            "default": null
+          }
+        ],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 1,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
+      },
+      {
+        "id": "function:at::native::checkpoint_last_error()",
+        "cpp_name": "checkpoint_last_error",
+        "source": {
+          "path": "bindings/cxx/checkpoint.hpp",
+          "line": 24,
+          "column": 1
+        },
+        "kind": "function",
+        "documentation": "Decode a native checkpoint with protocol-2 OrderedDict compatibility.",
+        "annotations": [],
+        "overload_set": "at::native::checkpoint_last_error",
+        "receiver": null,
+        "receiver_mutable": false,
+        "returns": {
+          "spelling": "std::unique_ptr<std::string>",
+          "canonical": "std::unique_ptr<std::string>",
+          "is_const": false,
+          "pointer_depth": 0,
+          "reference": "none",
+          "function_pointer": false,
+          "template_dependent": false,
+          "enum_type": false
+        },
+        "parameters": [],
+        "noexcept": false,
+        "template_parameters": [],
+        "template_arguments": [],
+        "overload_candidates": 1,
+        "variadic": false,
+        "inheritance": [],
+        "public_inheritance": [],
+        "fields": [],
+        "enum_values": [],
+        "direct_calls": []
       }
     ]
   },
@@ -241659,6 +241996,88 @@
         "exception": {
           "error_code": "pytorch_operation_failed",
           "message": "LibTorch comparison operation failed."
+        }
+      },
+      {
+        "symbol": "record:c10::IValue",
+        "disposition": "bind",
+        "ownership": "unique",
+        "thread_safety": "thread_confined",
+        "rejection": null,
+        "exception": null
+      },
+      {
+        "symbol": "record:at::native::Checkpoint",
+        "disposition": "bind",
+        "ownership": "unique",
+        "thread_safety": "thread_confined",
+        "rejection": null,
+        "exception": null
+      },
+      {
+        "symbol": "function:at::native::checkpoint_decode(const std::vector<char>&)",
+        "disposition": "bind",
+        "ownership": null,
+        "thread_safety": null,
+        "rejection": null,
+        "exception": {
+          "error_code": "pytorch_checkpoint_failed",
+          "message": "LibTorch checkpoint operation failed."
+        }
+      },
+      {
+        "symbol": "function:at::native::checkpoint_from_value(const c10::IValue&)",
+        "disposition": "bind",
+        "ownership": null,
+        "thread_safety": null,
+        "rejection": null,
+        "exception": {
+          "error_code": "pytorch_checkpoint_failed",
+          "message": "LibTorch checkpoint operation failed."
+        }
+      },
+      {
+        "symbol": "function:at::native::checkpoint_load(std::string_view)",
+        "disposition": "bind",
+        "ownership": null,
+        "thread_safety": null,
+        "rejection": null,
+        "exception": {
+          "error_code": "pytorch_checkpoint_failed",
+          "message": "LibTorch checkpoint operation failed."
+        }
+      },
+      {
+        "symbol": "method:at::native::Checkpoint::names()",
+        "disposition": "bind",
+        "ownership": null,
+        "thread_safety": null,
+        "rejection": null,
+        "exception": {
+          "error_code": "pytorch_checkpoint_failed",
+          "message": "LibTorch checkpoint operation failed."
+        }
+      },
+      {
+        "symbol": "method:at::native::Checkpoint::tensor(std::string_view)",
+        "disposition": "bind",
+        "ownership": null,
+        "thread_safety": null,
+        "rejection": null,
+        "exception": {
+          "error_code": "pytorch_checkpoint_failed",
+          "message": "LibTorch checkpoint operation failed."
+        }
+      },
+      {
+        "symbol": "function:at::native::checkpoint_last_error()",
+        "disposition": "bind",
+        "ownership": null,
+        "thread_safety": null,
+        "rejection": null,
+        "exception": {
+          "error_code": "pytorch_checkpoint_failed",
+          "message": "LibTorch checkpoint operation failed."
         }
       }
     ]
@@ -337607,6 +338026,187 @@
           "blocking": "fast",
           "resource": "value",
           "documentation": "Converts flattened integer indices into one coordinate tensor per shape dimension."
+        }
+      ]
+    },
+    {
+      "module": "pytorch.Checkpoint",
+      "documentation": "Native LibTorch checkpoint decoding and named tensor ownership. Trusted torch.save archives only.",
+      "type_imports": [
+        "pytorch.Tensor.Tensor"
+      ],
+      "types": [
+        {
+          "name": "IValue",
+          "cpp_symbol": "record:c10::IValue",
+          "kind": "opaque_resource",
+          "fields": [],
+          "variants": [],
+          "stringifier": null,
+          "documentation": "Owned native value. Dispose explicitly."
+        },
+        {
+          "name": "Checkpoint",
+          "cpp_symbol": "record:at::native::Checkpoint",
+          "kind": "opaque_resource",
+          "fields": [],
+          "variants": [],
+          "stringifier": null,
+          "documentation": "Owned native value. Dispose explicitly."
+        }
+      ],
+      "functions": [
+        {
+          "name": "load",
+          "operation": "pytorch.checkpoint.load",
+          "cpp_symbol": "function:at::native::checkpoint_load(std::string_view)",
+          "role": "constructor",
+          "args": [
+            {
+              "name": "path",
+              "ty": "String",
+              "fields": []
+            }
+          ],
+          "projections": [],
+          "fallible": null,
+          "returns": "Checkpoint",
+          "blocking": "blocking",
+          "resource": "owned_handle",
+          "documentation": "Trusted native checkpoint operation; dispose owned results explicitly."
+        },
+        {
+          "name": "decode",
+          "operation": "pytorch.checkpoint.decode",
+          "cpp_symbol": "function:at::native::checkpoint_decode(const std::vector<char>&)",
+          "role": "constructor",
+          "args": [
+            {
+              "name": "bytes",
+              "ty": "Bytes",
+              "fields": []
+            }
+          ],
+          "projections": [],
+          "fallible": null,
+          "returns": "IValue",
+          "blocking": "blocking",
+          "resource": "owned_handle",
+          "documentation": "Trusted native checkpoint operation; dispose owned results explicitly."
+        },
+        {
+          "name": "from_value",
+          "operation": "pytorch.checkpoint.from_value",
+          "cpp_symbol": "function:at::native::checkpoint_from_value(const c10::IValue&)",
+          "role": "constructor",
+          "args": [
+            {
+              "name": "value",
+              "ty": "IValue",
+              "fields": []
+            }
+          ],
+          "projections": [],
+          "fallible": null,
+          "returns": "Checkpoint",
+          "blocking": "blocking",
+          "resource": "owned_handle",
+          "documentation": "Trusted native checkpoint operation; dispose owned results explicitly."
+        },
+        {
+          "name": "names",
+          "operation": "pytorch.checkpoint.names",
+          "cpp_symbol": "method:at::native::Checkpoint::names()",
+          "role": "immutable_method",
+          "args": [
+            {
+              "name": "checkpoint",
+              "ty": "Checkpoint",
+              "fields": []
+            }
+          ],
+          "projections": [],
+          "fallible": null,
+          "returns": "List[String]",
+          "blocking": "blocking",
+          "resource": "value",
+          "documentation": "Trusted native checkpoint operation; dispose owned results explicitly."
+        },
+        {
+          "name": "tensor",
+          "operation": "pytorch.checkpoint.tensor",
+          "cpp_symbol": "method:at::native::Checkpoint::tensor(std::string_view)",
+          "role": "immutable_method",
+          "args": [
+            {
+              "name": "checkpoint",
+              "ty": "Checkpoint",
+              "fields": []
+            },
+            {
+              "name": "name",
+              "ty": "String",
+              "fields": []
+            }
+          ],
+          "projections": [],
+          "fallible": null,
+          "returns": "Tensor",
+          "blocking": "blocking",
+          "resource": "owned_handle",
+          "documentation": "Trusted native checkpoint operation; dispose owned results explicitly."
+        },
+        {
+          "name": "dispose",
+          "operation": "pytorch.checkpoint.dispose",
+          "cpp_symbol": null,
+          "role": "dispose",
+          "args": [
+            {
+              "name": "value",
+              "ty": "Checkpoint",
+              "fields": []
+            }
+          ],
+          "projections": [],
+          "fallible": null,
+          "returns": "Unit",
+          "blocking": "fast",
+          "resource": "dispose_handle",
+          "documentation": "Dispose the native value."
+        },
+        {
+          "name": "dispose_value",
+          "operation": "pytorch.checkpoint.dispose_value",
+          "cpp_symbol": null,
+          "role": "dispose",
+          "args": [
+            {
+              "name": "value",
+              "ty": "IValue",
+              "fields": []
+            }
+          ],
+          "projections": [],
+          "fallible": null,
+          "returns": "Unit",
+          "blocking": "fast",
+          "resource": "dispose_handle",
+          "documentation": "Dispose the native value."
+        },
+        {
+          "args": [],
+          "blocking": "fast",
+          "cpp_symbol": "function:at::native::checkpoint_last_error()",
+          "documentation": "Copies the current native checkpoint diagnostic.",
+          "fallible": null,
+          "name": "last_error",
+          "operation": "pytorch.checkpoint.last_error",
+          "projections": [],
+          "resource": "value",
+          "returns": "String",
+          "role": "free_function",
+          "visibility": "private"
         }
       ]
     }
