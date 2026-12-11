@@ -7,7 +7,7 @@ import pytorch.MultiMarginLossCompletion.{multi_margin_loss_backward, multi_marg
 import pytorch.RandomCompletion.{rrelu_with_noise_backward, rrelu_with_noise_backward_out}.
 import pytorch.Tensor.{backward, clone, dispose, from_floats, from_ints, gradient, item_float, mse_loss, require_grad, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @test
 pub rrelu_with_noise_backward_forms_match(): Bool ->

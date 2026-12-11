@@ -3,7 +3,7 @@
  */
 module pytorch.IndexMutationNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns exact indexed addition with a tagged integer or floating-point Scalar alpha.

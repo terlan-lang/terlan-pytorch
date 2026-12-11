@@ -5,7 +5,7 @@ module pytorch.IndexFill.
 
 import pytorch.IndexFillNative.{index_fill_scalar, index_fill_scalar_in_place, index_fill_scalar_out, index_fill_tensor as native_index_fill_tensor, index_fill_tensor_in_place as native_index_fill_tensor_in_place, index_fill_tensor_out as native_index_fill_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns a copy with indexed slices filled by an integer scalar.

@@ -3,7 +3,7 @@
  */
 module pytorch.InstanceNormCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Applies instance normalization using input statistics and default absent

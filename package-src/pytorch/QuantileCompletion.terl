@@ -3,7 +3,7 @@
  */
 module pytorch.QuantileCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @compiler.native {pytorch.quantile.tensor}
 pub quantile_tensor(

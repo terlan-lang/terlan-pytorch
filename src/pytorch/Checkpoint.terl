@@ -7,7 +7,7 @@ import std.core.Error.
 import std.core.Result.{Err, Ok, Result}.
 import std.vm.Bytes.
 
-import type pytorch.Tensor.Tensor.
+import pytorch.Tensor.Tensor.
 
 /**
  * Owned native value. Dispose explicitly.

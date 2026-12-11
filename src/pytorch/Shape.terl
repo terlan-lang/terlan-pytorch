@@ -3,7 +3,7 @@
  */
 module pytorch.Shape.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX shape leaf for channel_shuffle.

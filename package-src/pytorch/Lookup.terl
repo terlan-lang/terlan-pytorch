@@ -5,7 +5,7 @@ module pytorch.Lookup.
 
 import pytorch.LookupNative.{bucketize_scalar as native_bucketize_scalar, bucketize_scalar_out as native_bucketize_scalar_out, bucketize_tensor_out as native_bucketize_tensor_out, isin_scalar as native_isin_scalar, isin_scalar_out as native_isin_scalar_out, isin_tensor_out as native_isin_tensor_out, searchsorted_scalar as native_searchsorted_scalar, searchsorted_scalar_out as native_searchsorted_scalar_out, searchsorted_tensor as native_searchsorted_tensor, searchsorted_tensor_out as native_searchsorted_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Selects default, left, or right insertion semantics.

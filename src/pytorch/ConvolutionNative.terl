@@ -3,7 +3,7 @@
  */
 module pytorch.ConvolutionNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX tuple leaf for aten::convolution_backward.

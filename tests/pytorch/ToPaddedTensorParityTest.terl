@@ -5,7 +5,7 @@ module pytorch.ToPaddedTensorParityTest.
 
 import pytorch.Tensor.{dispose, flatten, from_floats, item_float, narrow, nested_from_tensor_list, nested_to_padded_tensor, shape, to_padded_tensor, to_padded_tensor_out, zeros}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 flat_item(tensor: Tensor, index: Int): Float ->
     let values = flatten(tensor, 0, -1);

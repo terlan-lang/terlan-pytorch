@@ -9,7 +9,7 @@ import pytorch.TypeRelations.equal.
 import std.core.Option.{None, Some}.
 import std.system.Environment.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 placed_float(values: List[Float], shape: List[Int], device: Int): Tensor ->
     let host = from_floats(values, shape);

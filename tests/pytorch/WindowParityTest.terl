@@ -5,7 +5,7 @@ import pytorch.TypeRelations.allclose.
 import pytorch.Window.{bartlett_window, bartlett_window_on, bartlett_window_out, blackman_window, blackman_window_out, hamming_window, hamming_window_out, hann_window, hann_window_out, kaiser_window, kaiser_window_out}.
 import std.collections.List.
 
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Tensor.{DType, Tensor}.
 
 /**
  * Creates one float32 vector used as independent expected-value evidence.

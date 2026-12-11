@@ -2,7 +2,7 @@ module pytorch.TensorListOutputTest.
 
 import pytorch.Tensor.{dispose, dispose_model, from_float, item_float, load_torchscript, torchscript_forward_tensor_list}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @test
 pub tensor_list_output_owns_each_returned_tensor(): Bool ->

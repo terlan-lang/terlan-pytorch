@@ -5,7 +5,7 @@ module pytorch.Scatter.
 
 import pytorch.ScatterNative.{scatter_scalar as native_scatter_scalar, scatter_scalar_in_place as native_scatter_scalar_in_place, scatter_scalar_out as native_scatter_scalar_out, scatter_tensor as native_scatter_tensor, scatter_tensor_in_place as native_scatter_tensor_in_place, scatter_tensor_out as native_scatter_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Selects one legacy scatter reduction admitted by LibTorch.

@@ -3,7 +3,7 @@
  */
 module pytorch.HashCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes LibTorch tensor hash values over selected dimensions.

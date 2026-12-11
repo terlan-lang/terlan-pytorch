@@ -2,7 +2,7 @@ module pytorch.OutputCompletionDTypeSupport.
 
 import pytorch.Tensor.{DType, dtype_code, ones_device}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Constructs the Boolean mask without shadowing the language Bool type.

@@ -5,7 +5,7 @@ module pytorch.FunctionalCompletion.
 
 import std.core.Option.{None, Option, Some}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::linear without bias.

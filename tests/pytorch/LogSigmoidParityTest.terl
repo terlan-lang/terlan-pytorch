@@ -7,7 +7,7 @@ import pytorch.Regularization.{log_sigmoid_backward, log_sigmoid_backward_out, l
 import pytorch.Special.{log_sigmoid}.
 import pytorch.Tensor.{backward, clone, dispose, from_floats, full_float, gradient, item_float, mse_loss, require_grad, shape, sum, to_dtype}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 matches(actual: Tensor, expected: Tensor): Bool ->
     let error = mse_loss(actual, expected, 1);

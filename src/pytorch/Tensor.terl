@@ -8,10 +8,10 @@ import std.core.Result.{Err, Ok}.
 import std.core.String.{length, starts_with, utf8_slice}.
 import std.vm.Bytes.
 
-import type pytorch.CorrectionStatisticsPairNative.TensorPair.
-import type std.collections.List.
-import type std.core.{Error, Option, Result}.
-import type std.vm.Bytes.
+import pytorch.CorrectionStatisticsPairNative.TensorPair.
+import std.collections.List.
+import std.core.{Error, Option, Result}.
+import std.vm.Bytes.
 
 /**
  * Opaque uniquely owned LibTorch tensor.

@@ -3,7 +3,7 @@
  */
 module pytorch.Statistics.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX statistics leaf for cholesky.

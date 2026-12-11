@@ -6,7 +6,7 @@ module pytorch.UniqueCompletion.
 import pytorch.Tensor.{dispose, flatten}.
 import std.core.Option.{None, Option, Some}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @compiler.native {pytorch.unique_consecutive.default}
 pub unique_consecutive(

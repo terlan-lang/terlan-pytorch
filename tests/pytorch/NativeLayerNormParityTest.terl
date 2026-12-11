@@ -6,7 +6,7 @@ module pytorch.NativeLayerNormParityTest.
 import pytorch.Regularization.{native_layer_norm, native_layer_norm_out}.
 import pytorch.Tensor.{clone, dispose, from_floats, full_float, item_float, layer_norm, mse_loss, shape, to_dtype}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 matches(actual: Tensor, expected: Tensor): Bool ->
     let error = mse_loss(actual, expected, 1);

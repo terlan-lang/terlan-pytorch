@@ -3,7 +3,7 @@
  */
 module pytorch.UpsampleTrilinear3dCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Upsamples a 5-D tensor to an explicit output size.

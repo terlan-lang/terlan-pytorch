@@ -4,7 +4,7 @@ import pytorch.Sparse.to_sparse_dimensions.
 import pytorch.SparseCompletion.sparse_sum.
 import pytorch.Tensor.{dispose, dtype, from_floats, item_float, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Proves torch.sparse.sum-compatible reductions over an owned COO tensor,

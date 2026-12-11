@@ -3,7 +3,7 @@
  */
 module pytorch.AttentionCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX scaled dot-product attention leaf with default mask, scale, and GQA settings.

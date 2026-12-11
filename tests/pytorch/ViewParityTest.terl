@@ -5,7 +5,7 @@ import pytorch.Tensor.{dispose, from_float, from_floats, item_float, narrow, sha
 import pytorch.Unary.{abs}.
 import pytorch.View.{adjoint, alias, alias_copy, atleast_1d, atleast_2d, atleast_3d, conj, data, detach, detach_copy, imag, lift, lift_fresh, lift_fresh_copy, mH, mT, matrix_H, numpy_T, positive, ravel, real, resolve_conj, resolve_neg, squeeze, squeeze_copy, t, t_copy, view_as_complex, view_as_complex_copy, view_as_real, view_as_real_copy}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reduces a floating-point tensor and releases its scalar result.

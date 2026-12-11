@@ -3,7 +3,7 @@
  */
 module pytorch.NllLossCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes mean NLL loss without class weights.

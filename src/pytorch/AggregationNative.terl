@@ -5,7 +5,7 @@ module pytorch.AggregationNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Counts nonnegative integer values with optional weights and a minimum output length.

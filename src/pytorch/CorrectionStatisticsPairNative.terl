@@ -3,7 +3,7 @@
  */
 module pytorch.CorrectionStatisticsPairNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Owned pair of LibTorch tensors.

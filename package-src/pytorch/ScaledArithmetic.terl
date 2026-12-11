@@ -5,7 +5,7 @@ module pytorch.ScaledArithmetic.
 
 import pytorch.ScaledArithmeticNative.{scaled_scalar_float, scaled_scalar_float_in_place, scaled_scalar_float_out, scaled_scalar_int, scaled_scalar_int_in_place, scaled_scalar_int_out, scaled_tensor, scaled_tensor_in_place, scaled_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Top-level `torch.rsub` alias for a floating-point scalar operand and alpha.

@@ -9,7 +9,7 @@ import pytorch.Statistics.renorm.
 import pytorch.Tensor.{copy_in_place, dispose}.
 import pytorch.View.detach.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Applies integer thresholding while retaining the caller's tensor handle.

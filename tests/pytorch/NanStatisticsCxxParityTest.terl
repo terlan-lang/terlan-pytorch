@@ -7,7 +7,7 @@ import pytorch.Statistics.{nanmean, nanmean_dimensions, nanmean_dimensions_dtype
 import pytorch.Tensor.{dispose, from_float, from_floats, item_float, shape, sqrt, sum, zeros}.
 import pytorch.TensorJoining.stack.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @test
 pub nan_statistics_compositions_match_libtorch(): Bool ->

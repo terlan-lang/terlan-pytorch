@@ -7,7 +7,7 @@ import pytorch.CreationCompletion.{configured, configured_float}.
 import pytorch.ResizeAsCompletion.resize_as_in_place.
 import pytorch.Tensor.{copy_in_place, device_index, device_type, dispose, dtype}.
 
-import type pytorch.{Scalar, Tensor}.
+import pytorch.{Scalar, Tensor}.
 
 new_configured(input: Tensor, operation: Int, size: List[Int]): Tensor ->
     configured(

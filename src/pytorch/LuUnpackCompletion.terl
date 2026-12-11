@@ -3,7 +3,7 @@
  */
 module pytorch.LuUnpackCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact LU unpacking tuple form.

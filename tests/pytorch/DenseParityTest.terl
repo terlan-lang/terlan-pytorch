@@ -5,7 +5,7 @@ import pytorch.Dense.{bmm, bmm_out, complex, divide_tensor, expand_as, fill_tens
 import pytorch.Tensor.{clone, dispose, dtype, from_float, from_floats, from_ints, item_bool, item_float, matmul, shape, sum}.
 import pytorch.Unary.{abs, all, isfinite}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reduces a floating-point tensor and releases its scalar result.

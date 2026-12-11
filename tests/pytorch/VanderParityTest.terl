@@ -4,7 +4,7 @@ import pytorch.Tensor.{dispose, from_floats}.
 import pytorch.TypeRelations.equal.
 import pytorch.VanderCompletion.vander.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Proves default, explicit-width, and increasing Vandermonde construction.

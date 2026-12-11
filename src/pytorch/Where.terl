@@ -5,7 +5,7 @@ module pytorch.Where.
 
 import pytorch.WhereNative.{where_indices as native_where_indices, where_scalar, where_scalar_other, where_scalar_self, where_tensor_out as native_where_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns one owned index tensor for each condition dimension.

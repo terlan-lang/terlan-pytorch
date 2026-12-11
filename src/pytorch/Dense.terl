@@ -3,7 +3,7 @@
  */
 module pytorch.Dense.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes the exact aten::bmm dense two-tensor schema.

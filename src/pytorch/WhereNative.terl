@@ -3,7 +3,7 @@
  */
 module pytorch.WhereNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns independently owned index tensors through exact aten::nonzero_numpy.

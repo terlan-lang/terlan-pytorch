@@ -1,7 +1,0 @@
-//! Generated exact CXX covariance completion surface.
-
-module pytorch.CovCompletion.
-
-/// Exact generated CXX covariance leaf.
-
-pub cov(input: pytorch.Tensor, correction: Int = 1): pytorch.Tensor.

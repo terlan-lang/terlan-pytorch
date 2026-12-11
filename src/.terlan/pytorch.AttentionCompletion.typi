@@ -1,7 +1,0 @@
-//! Generated exact CXX scaled dot-product attention completion surface.
-
-module pytorch.AttentionCompletion.
-
-/// Exact generated CXX scaled dot-product attention leaf with default mask, scale, and GQA settings.
-
-pub scaled_dot_product_attention_default(query: pytorch.Tensor, key: pytorch.Tensor, value: pytorch.Tensor, dropout_p: Float = 0.0, is_causal: Bool = false): pytorch.Tensor.

@@ -3,7 +3,7 @@ module pytorch.LinalgScalarOutParityTest.
 import pytorch.Linalg.{linalg_cond_default_out, linalg_cond_float_out, linalg_cond_int_out, linalg_matrix_norm_float_configured_out, linalg_matrix_norm_float_out, linalg_matrix_norm_int_configured_out, linalg_matrix_norm_int_out, linalg_norm_default_out, linalg_norm_float_configured_out, linalg_norm_float_out, linalg_norm_int_configured_out, linalg_norm_int_out, linalg_vector_norm_float_configured_out, linalg_vector_norm_float_out, linalg_vector_norm_int_configured_out, linalg_vector_norm_int_out}.
 import pytorch.Tensor.{dispose, dtype, dtype_code, from_float, from_floats, item_float, shape, zeros}.
 
-import type pytorch.Tensor.DType.
+import pytorch.Tensor.DType.
 
 /**
  * Proves absent, integer, and floating condition-number output orders.

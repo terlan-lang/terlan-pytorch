@@ -3,7 +3,7 @@
  */
 module pytorch.RandomCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Owned seeded CPU random generator.

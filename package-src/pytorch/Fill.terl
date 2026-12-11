@@ -5,7 +5,7 @@ module pytorch.Fill.
 
 import pytorch.FillNative.{fill_diagonal_in_place as native_fill_diagonal_in_place, fill_scalar as native_fill_scalar, fill_scalar_in_place as native_fill_scalar_in_place, fill_scalar_out as native_fill_scalar_out, fill_tensor_in_place as native_fill_tensor_in_place, fill_tensor_out as native_fill_tensor_out, masked_fill_scalar as native_masked_fill_scalar, masked_fill_scalar_in_place as native_masked_fill_scalar_in_place, masked_fill_scalar_out as native_masked_fill_scalar_out, masked_fill_tensor_in_place as native_masked_fill_tensor_in_place, masked_fill_tensor_out as native_masked_fill_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns a copy filled with an integer value.

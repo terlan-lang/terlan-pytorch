@@ -3,7 +3,7 @@
  */
 module pytorch.Selection.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns cumulative maximum values and source indices along one dimension.

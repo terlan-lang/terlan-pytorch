@@ -10,7 +10,7 @@ import pytorch.TypeRelations.equal.
 import std.core.Option.{None, Some}.
 import std.system.Environment.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 placed(values: List[Float], dimensions: List[Int], device: Int): Tensor ->
     let host = from_floats(values, dimensions);

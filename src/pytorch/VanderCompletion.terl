@@ -10,7 +10,7 @@ module pytorch.VanderCompletion.
 import pytorch.Linalg.{linalg_vander, linalg_vander_columns}.
 import pytorch.Shape.flip.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 pub vander(input: Tensor, columns: Int = -1, increasing: Bool = false): Tensor ->
     let result =

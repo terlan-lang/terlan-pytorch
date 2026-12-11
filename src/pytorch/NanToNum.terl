@@ -5,7 +5,7 @@ module pytorch.NanToNum.
 
 import pytorch.NanToNumNative.{nan_to_num_configured, nan_to_num_configured_in_place, nan_to_num_configured_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Replaces NaN with zero and infinities with the finite dtype limits.

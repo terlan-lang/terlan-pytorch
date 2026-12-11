@@ -3,7 +3,7 @@
  */
 module pytorch.SegmentReduceCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX segment_reduce lengths form.

@@ -5,7 +5,7 @@ module pytorch.ScatterNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX scatter dispatcher.

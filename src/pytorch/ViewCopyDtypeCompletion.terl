@@ -3,7 +3,7 @@
  */
 module pytorch.ViewCopyDtypeCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Copies a tensor while converting to the requested scalar type.

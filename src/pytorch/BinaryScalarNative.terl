@@ -5,8 +5,8 @@ module pytorch.BinaryScalarNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
-import type pytorch.Tensor.Scalar.
+import pytorch.Tensor.
+import pytorch.Tensor.Scalar.
 
 /**
  * Writes a selected two-tensor binary operation into retained output storage.

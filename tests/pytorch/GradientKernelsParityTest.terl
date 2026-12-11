@@ -5,7 +5,7 @@ import pytorch.Gradients.{cumprod_backward, embedding_backward, embedding_dense_
 import pytorch.Statistics.cumprod.
 import pytorch.Tensor.{dispose, flatten, from_float, from_floats, from_ints, item_float, narrow, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reads one floating-point value from a flattened tensor without consuming it.

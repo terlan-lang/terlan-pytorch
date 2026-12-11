@@ -1,9 +1,0 @@
-module=pytorch.Unary
-syntax_contract_schema=terlan-syntax-contract-v1
-syntax_contract_fingerprint_algorithm=fnv1a64
-syntax_contract_fingerprint=fnv1a64:b9e183c0575aeaba
-source_hash=5572991186495651099
-interface_hash=16921874541330919628
-interface_doc_hash=4547856913917913436
-deps=1
-pytorch.Tensor=1089416781329568890

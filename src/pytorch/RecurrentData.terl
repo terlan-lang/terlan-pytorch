@@ -3,7 +3,7 @@
  */
 module pytorch.RecurrentData.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX packed tanh RNN sequence leaf.

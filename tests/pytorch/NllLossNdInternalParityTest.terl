@@ -7,7 +7,7 @@ import pytorch.Loss.{nll_loss_nd}.
 import pytorch.NllLoss2dCompletion.{nll_loss2d_default}.
 import pytorch.Tensor.{dispose, from_floats, from_ints, item_float, mse_loss, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @test
 pub nll_loss_nd_matches_2d_autograd(): Bool ->

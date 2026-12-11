@@ -9,7 +9,7 @@ module pytorch.NativeDropoutParityTest.
 import pytorch.Regularization.{native_dropout, native_dropout_out}.
 import pytorch.Tensor.{clone, dispose, from_floats, item_float, mse_loss, shape, zeros}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 matches(actual: Tensor, expected: Tensor): Bool ->
     let error = mse_loss(actual, expected, 1);

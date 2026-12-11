@@ -7,8 +7,8 @@ import pytorch.RangeNative.{arange_exact_native, arange_out_exact_native, eye_ex
 import pytorch.Scalar.{from_int, one}.
 import pytorch.Tensor.{cpu, device_index_for, device_kind, dtype_code}.
 
-import type pytorch.Scalar.
-import type pytorch.Tensor.{DType, Device, Tensor}.
+import pytorch.Scalar.
+import pytorch.Tensor.{DType, Device, Tensor}.
 
 /**
  * A tensor layout admitted by PyTorch range constructors.

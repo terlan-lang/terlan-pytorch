@@ -6,7 +6,7 @@ module pytorch.Convolution.
 import pytorch.ConvolutionNative.{conv1d_no_bias, conv1d_padding_no_bias, conv1d_padding_with_bias, conv1d_with_bias, conv2d_no_bias, conv2d_padding_no_bias, conv2d_padding_with_bias, conv2d_with_bias, conv3d_no_bias, conv3d_padding_no_bias, conv3d_padding_with_bias, conv3d_with_bias, conv_transpose1d_no_bias, conv_transpose1d_with_bias, conv_transpose2d_no_bias, conv_transpose2d_with_bias, conv_transpose3d_no_bias, conv_transpose3d_with_bias}.
 import pytorch.Tensor.{copy_in_place, dispose, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Derives the channel-group count used by a depthwise convolution.

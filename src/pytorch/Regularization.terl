@@ -3,7 +3,7 @@
  */
 module pytorch.Regularization.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Applies functional alpha dropout without mutating the caller-owned tensor.

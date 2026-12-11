@@ -3,7 +3,7 @@
  */
 module pytorch.TypeRelationsNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Tests complete tensor contents with explicit PyTorch tolerance and NaN policy.

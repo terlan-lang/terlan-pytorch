@@ -7,8 +7,8 @@ import pytorch.FusedArithmeticNative.{fused_arithmetic, fused_arithmetic_in_plac
 import pytorch.Scalar.one.
 import pytorch.Tensor.dtype_code.
 
-import type pytorch.Scalar.
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Scalar.
+import pytorch.Tensor.{DType, Tensor}.
 
 /**
  * Computes sparse-matrix addmm using the same ownership-preserving CXX

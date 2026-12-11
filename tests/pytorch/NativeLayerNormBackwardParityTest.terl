@@ -6,7 +6,7 @@ module pytorch.NativeLayerNormBackwardParityTest.
 import pytorch.Regularization.{native_layer_norm, native_layer_norm_backward, native_layer_norm_backward_out}.
 import pytorch.Tensor.{backward, clone, dispose, from_floats, full_float, gradient, item_float, layer_norm, mse_loss, require_grad, shape, sum, to_dtype}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 matches(actual: Tensor, expected: Tensor): Bool ->
     let error = mse_loss(actual, expected, 1);

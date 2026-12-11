@@ -3,7 +3,7 @@
  */
 module pytorch.Gradients.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes numerical gradients along requested dimensions.

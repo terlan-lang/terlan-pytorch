@@ -4,7 +4,7 @@ import pytorch.ClampNative.{clamp_scalar, clamp_scalar_in_place, clamp_scalar_ou
 import pytorch.Tensor.{DType, clone, dispose, dtype, dtype_code, is_cuda, mul_float, ones_device, shape}.
 import pytorch.TypeRelationsNative.{allclose_native}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 matches_value(tensor: Tensor, value: Float, device_name: String): Bool ->
     let base = ones_device([2], dtype_code(DType.FLOAT64), 0, device_name);

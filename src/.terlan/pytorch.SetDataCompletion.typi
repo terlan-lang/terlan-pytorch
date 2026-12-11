@@ -1,7 +1,0 @@
-//! Generated CXX tensor data replacement surface.
-
-module pytorch.SetDataCompletion.
-
-/// Replaces the tensor data handle with another tensor.
-
-pub set_data(self: pytorch.Tensor, new_data: pytorch.Tensor): Unit.

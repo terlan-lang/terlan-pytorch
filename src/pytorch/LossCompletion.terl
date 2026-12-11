@@ -3,7 +3,7 @@
  */
 module pytorch.LossCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes the multilabel margin loss.

@@ -3,7 +3,7 @@
  */
 module pytorch.ShapeCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::channel_shuffle.out. Preserves upstream output values and ownership.

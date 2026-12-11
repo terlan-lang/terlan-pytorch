@@ -3,7 +3,7 @@
  */
 module pytorch.Spatial.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::affine_grid_generator spatial transformation with explicit shape, interpolation, padding, and alignment arguments.

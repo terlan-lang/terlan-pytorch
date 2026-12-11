@@ -3,7 +3,7 @@
  */
 module pytorch.UpsampleBackwardCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @compiler.native {pytorch.upsample_backward.upsample_nearest1d_backward}
 pub upsample_nearest1d_backward(

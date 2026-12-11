@@ -4,7 +4,7 @@ import pytorch.Tensor.
 import pytorch.TensorPacketBehaviorSupport.{tensor_packet_contracts_on}.
 import std.core.Result.{Err, Ok}.
 
-import type pytorch.Tensor.DType.
+import pytorch.Tensor.DType.
 
 @test
 pub generated_cxx_tensor_packet_cuda_contracts(): Bool ->

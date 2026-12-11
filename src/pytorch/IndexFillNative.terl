@@ -3,7 +3,7 @@
  */
 module pytorch.IndexFillNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::index_fill with a tagged integer or floating-point Scalar value.

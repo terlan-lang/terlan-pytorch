@@ -3,7 +3,7 @@
  */
 module pytorch.SliceInverseCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Writes source into the full input slice.

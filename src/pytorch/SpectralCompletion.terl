@@ -3,7 +3,7 @@
  */
 module pytorch.SpectralCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX stft form with LibTorch defaults.

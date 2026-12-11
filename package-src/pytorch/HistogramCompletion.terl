@@ -5,7 +5,7 @@ module pytorch.HistogramCompletion.
 
 import pytorch.HistogramddNative.{histogramdd_bins_result, histogramdd_int_result, histogramdd_result_bin_edges, histogramdd_result_dispose, histogramdd_result_hist, histogramdd_tensor_bins_result}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @compiler.native {pytorch.histogram.bin_ct}
 pub histogram_bin_ct(

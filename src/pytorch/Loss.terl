@@ -3,7 +3,7 @@
  */
 module pytorch.Loss.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes cosine embedding loss with explicit margin and reduction.

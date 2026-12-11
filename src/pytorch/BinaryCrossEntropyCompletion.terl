@@ -3,7 +3,7 @@
  */
 module pytorch.BinaryCrossEntropyCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes exact aten::binary_cross_entropy without weight.

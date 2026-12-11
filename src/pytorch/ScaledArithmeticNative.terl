@@ -5,7 +5,7 @@ module pytorch.ScaledArithmeticNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Applies alpha-scaled tensor arithmetic selected by a reviewed operation identifier.

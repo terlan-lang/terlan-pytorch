@@ -3,7 +3,7 @@
  */
 module pytorch.StorageNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Owned LibTorch storage handle.

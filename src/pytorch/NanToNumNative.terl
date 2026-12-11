@@ -3,7 +3,7 @@
  */
 module pytorch.NanToNumNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Replaces non-finite values with independently present replacement values.

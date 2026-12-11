@@ -3,7 +3,7 @@
  */
 module pytorch.Linalg.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Generated exact CXX linalg leaf for geqrf.

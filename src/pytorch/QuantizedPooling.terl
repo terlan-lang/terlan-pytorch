@@ -3,7 +3,7 @@
  */
 module pytorch.QuantizedPooling.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX quantized 1D max-pooling leaf.

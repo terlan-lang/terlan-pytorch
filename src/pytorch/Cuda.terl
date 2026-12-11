@@ -3,7 +3,7 @@
  */
 module pytorch.Cuda.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Owned CUDA stream resource.

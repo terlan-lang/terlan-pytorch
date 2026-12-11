@@ -3,7 +3,7 @@ module pytorch.TensorListTransformsBehaviorSupport.
 import pytorch.Tensor.{DType, dispose, dtype_code, is_cuda, ones_device, shape}.
 import pytorch.TensorListTransforms.{broadcast_tensors, flatten_dense_tensors, meshgrid, meshgrid_indexing, unflatten_dense_tensors}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 pair_has_shapes(
     tensors: List[Tensor],

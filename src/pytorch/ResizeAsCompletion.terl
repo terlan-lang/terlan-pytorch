@@ -3,7 +3,7 @@
  */
 module pytorch.ResizeAsCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Public-compatible resize_as form using LibTorch's default memory format.

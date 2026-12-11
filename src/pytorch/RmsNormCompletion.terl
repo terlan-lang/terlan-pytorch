@@ -3,7 +3,7 @@
  */
 module pytorch.RmsNormCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Normalizes by root mean square with default weight and epsilon.

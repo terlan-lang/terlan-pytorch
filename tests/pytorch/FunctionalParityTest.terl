@@ -5,7 +5,7 @@ import pytorch.Distance.{cosine_similarity, pairwise_distance}.
 import pytorch.Regularization.{alpha_dropout, dropout, feature_dropout, native_dropout_backward}.
 import pytorch.Tensor.{dispose, from_float, from_floats, item_bool, item_float, narrow, shape, sum}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reads one floating-point vector element from an owned one-element view.

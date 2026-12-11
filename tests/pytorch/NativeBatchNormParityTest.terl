@@ -7,7 +7,7 @@ import pytorch.Regularization.{batch_norm_update_stats, batch_norm_update_stats_
 import pytorch.Tensor.{batch_norm, clone, dispose, from_floats, full_float, item_float, mse_loss, numel, shape}.
 import pytorch.TypeRelations.allclose.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 matches(actual: Tensor, expected: Tensor): Bool ->
     let error = mse_loss(actual, expected, 1);

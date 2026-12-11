@@ -3,7 +3,7 @@
  */
 module pytorch.Binary.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes the exact aten::arctan2 two-tensor schema with independently owned dispatcher inputs.

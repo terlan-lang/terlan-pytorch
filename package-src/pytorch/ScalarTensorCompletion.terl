@@ -5,7 +5,7 @@ module pytorch.ScalarTensorCompletion.
 
 import pytorch.Tensor.{copy_in_place, dispose, from_float, from_int}.
 
-import type pytorch.{Scalar, Tensor}.
+import pytorch.{Scalar, Tensor}.
 
 /**
  * Constructs a zero-dimensional tensor while preserving integer versus

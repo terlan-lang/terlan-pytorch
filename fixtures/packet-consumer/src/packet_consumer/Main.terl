@@ -9,8 +9,8 @@ import std.core.Result.{Err, Ok}.
 import std.io.Console.
 import std.vm.{Bytes, Process}.
 
-import type std.collections.List.
-import type std.vm.Bytes.
+import std.collections.List.
+import std.vm.Bytes.
 
 rejected(packet: Bytes): Bool ->
     case Tensor.try_from_packet(packet) {

@@ -5,7 +5,7 @@ module pytorch.Clamp.
 
 import pytorch.ClampNative.{clamp_scalar, clamp_scalar_in_place, clamp_scalar_out, clamp_tensor as native_clamp_tensor, clamp_tensor_in_place as native_clamp_tensor_in_place, clamp_tensor_out as native_clamp_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Top-level `torch.clip` alias using the common floating-point bounds contract.

@@ -5,8 +5,8 @@ module pytorch.CreationCompletionNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
-import type pytorch.Tensor.{DType, Device, Layout}.
+import pytorch.Tensor.
+import pytorch.Tensor.{DType, Device, Layout}.
 
 /**
  * Contiguous memory format.

@@ -7,7 +7,7 @@ import pytorch.Tensor.{clone, dispose, from_floats, item_bool, item_float, narro
 import pytorch.Unary.{all}.
 import pytorch.View.{squeeze_copy}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reduces a floating-point tensor and releases its scalar result.

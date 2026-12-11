@@ -5,7 +5,7 @@ module pytorch.QuantizationCompletion.
 
 import pytorch.Tensor.{copy_in_place, dispose}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Applies per-tensor affine fake quantization.

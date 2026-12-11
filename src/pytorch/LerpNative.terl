@@ -3,7 +3,7 @@
  */
 module pytorch.LerpNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::lerp with a tagged integer or floating-point Scalar weight.

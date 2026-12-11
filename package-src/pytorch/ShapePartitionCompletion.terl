@@ -9,7 +9,7 @@ module pytorch.ShapePartitionCompletion.
 import pytorch.ShapePartition.{chunk, split_size, split_sizes, unbind}.
 import pytorch.Tensor.clone.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @compiler.native {pytorch.shape_partition_completion.unsafe_chunk}
 pub unsafe_chunk_native(input: Tensor, chunks: Int, dimension: Int): List[Tensor] ->

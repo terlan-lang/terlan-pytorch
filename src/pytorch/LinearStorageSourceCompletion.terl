@@ -3,7 +3,7 @@
  */
 module pytorch.LinearStorageSourceCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Mutably rebinds tensor storage to an exact source tensor.

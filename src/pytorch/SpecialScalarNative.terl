@@ -5,7 +5,7 @@ module pytorch.SpecialScalarNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX special-scalar dispatcher.

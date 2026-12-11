@@ -4,7 +4,7 @@ import pytorch.Tensor.{Tensor, TorchScriptModel, adaptive_avg_pool2d, add, amax,
 import std.collections.List.
 import std.core.Result.{Err, Ok}.
 
-import type pytorch.CorrectionStatisticsPairNative.TensorPair.
+import pytorch.CorrectionStatisticsPairNative.TensorPair.
 
 item(tensor: Tensor): Int ->
     case scalar_to_int(item_scalar(tensor)) {

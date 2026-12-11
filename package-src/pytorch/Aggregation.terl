@@ -5,7 +5,7 @@ module pytorch.Aggregation.
 
 import pytorch.AggregationNative.{bincount_configured, bincount_configured_out, histc_configured, histc_configured_out, index_reduce_configured, index_reduce_configured_in_place, index_reduce_configured_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * A reduction supported by PyTorch index_reduce.

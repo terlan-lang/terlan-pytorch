@@ -5,7 +5,7 @@ module pytorch.IndexMutation.
 
 import pytorch.IndexMutationNative.{index_add as native_index_add, index_add_in_place as native_index_add_in_place, index_add_out as native_index_add_out, index_copy_in_place as native_index_copy_in_place, index_copy_out as native_index_copy_out, index_select_backward as native_index_select_backward, index_select_out as native_index_select_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Adds source slices at explicit indices with an integer alpha.

@@ -5,7 +5,7 @@ module pytorch.Padding.
 
 import pytorch.PaddingNative.{constant_pad_configured, constant_pad_configured_out, pad_with_value, pad_without_value}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Pads tensor dimensions with an integer scalar value.

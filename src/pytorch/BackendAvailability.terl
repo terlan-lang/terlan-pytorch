@@ -3,7 +3,7 @@
  */
 module pytorch.BackendAvailability.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Owned inference-mode scope guard.

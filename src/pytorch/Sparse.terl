@@ -3,7 +3,7 @@
  */
 module pytorch.Sparse.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Generated exact CXX sparse operation.

@@ -3,7 +3,7 @@ module pytorch.ConvolutionNativeBehaviorSupport.
 import pytorch.ConvolutionNative.{conv1d_no_bias, conv1d_padding_no_bias, conv1d_padding_with_bias, conv1d_with_bias, conv2d_no_bias, conv2d_padding_no_bias, conv2d_padding_with_bias, conv2d_with_bias, conv3d_no_bias, conv3d_padding_no_bias, conv3d_padding_with_bias, conv3d_with_bias, conv_transpose1d_no_bias, conv_transpose1d_with_bias, conv_transpose2d_no_bias, conv_transpose2d_with_bias, conv_transpose3d_no_bias, conv_transpose3d_with_bias}.
 import pytorch.Tensor.{DType, dispose, dispose_scalar, dtype, dtype_code, is_cuda, item, ones_device, scalar_to_float, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 owned_has_shape(tensor: Tensor, expected_shape: List[Int], expected_cuda: Bool): Bool ->
     let valid =

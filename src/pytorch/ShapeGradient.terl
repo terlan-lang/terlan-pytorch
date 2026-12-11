@@ -3,7 +3,7 @@
  */
 module pytorch.ShapeGradient.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::diagonal, preserving dimensions, offsets, strides, and storage ownership.

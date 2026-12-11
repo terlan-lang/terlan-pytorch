@@ -3,7 +3,7 @@
  */
 module pytorch.Pooling.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes the exact aten::adaptive_avg_pool1d schema.

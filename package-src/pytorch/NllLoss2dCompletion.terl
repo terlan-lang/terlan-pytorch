@@ -3,7 +3,7 @@
  */
 module pytorch.NllLoss2dCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @compiler.native {pytorch.nll_loss2d.nll_loss2d_default}
 pub nll_loss2d_default(input: Tensor, target: Tensor, reduction: Int, ignore_index: Int): Tensor ->

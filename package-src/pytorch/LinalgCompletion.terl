@@ -7,7 +7,7 @@ import pytorch.Linalg.{geqrf, linalg_qr_out, triangular_solve}.
 import pytorch.ResizeAsCompletion.resize_as_in_place.
 import pytorch.Tensor.{copy_in_place, dispose}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes legacy aten::geqrf and writes both results into retained outputs.

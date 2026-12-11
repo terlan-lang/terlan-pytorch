@@ -3,7 +3,7 @@
  */
 module pytorch.SetDataCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Replaces the tensor data handle with another tensor.

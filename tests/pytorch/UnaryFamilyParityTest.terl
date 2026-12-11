@@ -5,7 +5,7 @@ import pytorch.Unary.{acos, acosh, all, any, argwhere, asin, asinh, atan, atanh,
 import std.core.Result.{Err, Ok}.
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reads an exact integer and releases the owned Scalar before returning.

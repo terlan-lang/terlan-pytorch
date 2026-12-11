@@ -5,7 +5,7 @@ import pytorch.Tensor.{dispose, dispose_scalar, dtype, dtype_code, from_float, f
 import std.core.Result.{Err, Ok}.
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Tensor.{DType, Tensor}.
 
 /**
  * Reads an exact integer and releases the owned Scalar before returning.

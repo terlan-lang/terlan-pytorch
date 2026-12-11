@@ -3,7 +3,7 @@
  */
 module pytorch.NewEmptyStridedCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Creates a strided tensor in retained output storage using input options.

@@ -3,7 +3,7 @@
  */
 module pytorch.QuantizationInternals.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes the frozen CPU choose_qparams_optimized quantization kernel.

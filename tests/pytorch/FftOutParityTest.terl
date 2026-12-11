@@ -4,7 +4,7 @@ import pytorch.Fft.{fft, fft2, fft2_out, fft_out, fftfreq, fftfreq_out, fftn, ff
 import pytorch.Tensor.{dispose, dtype_code, from_floats, item_float, mse_loss, shape, sum, zeros}.
 import pytorch.View.real.
 
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Tensor.{DType, Tensor}.
 
 /**
  * Compares tensors through mean-squared error and releases the scalar.

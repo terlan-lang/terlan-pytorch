@@ -6,8 +6,8 @@ module pytorch.TypeRelations.
 import pytorch.Tensor.dtype_code.
 import pytorch.TypeRelationsNative.{allclose_native, can_cast_native, equal_native, get_device_native, is_complex_native, is_conj_native, is_distributed_native, is_floating_point_native, is_inference_native, is_leaf_native, is_neg_native, is_nonzero_native, is_same_size_native, is_set_to_native, is_signed_native, output_nr_native, promote_types_native, result_type_scalar_native, result_type_scalar_scalar_native, result_type_scalar_tensor_native, result_type_tensor_native, retain_grad_native, retains_grad_native, size_dimension_native, stride_dimension_native}.
 
-import type pytorch.Scalar.
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Scalar.
+import pytorch.Tensor.{DType, Tensor}.
 
 /**
  * Tests whether two tensors are elementwise close with PyTorch defaults.

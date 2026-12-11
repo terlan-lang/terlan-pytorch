@@ -5,7 +5,7 @@ import pytorch.ShapeCompletion.{narrow_view}.
 import pytorch.Tensor.{DType, dispose, dispose_scalar, dtype, dtype_code, is_cuda, item, ones_device, scalar_to_int, shape}.
 import std.core.Result.{Err, Ok}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 integer_element(tensor: Tensor, index: Int): Int ->
     let element = narrow_view(tensor, 0, index, 1);

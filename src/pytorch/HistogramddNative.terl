@@ -3,7 +3,7 @@
  */
 module pytorch.HistogramddNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Owned histogramdd result carrier.

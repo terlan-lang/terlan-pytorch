@@ -14,7 +14,7 @@ import std.io.Console.eprintln.
 import std.io.File.
 import std.system.Arguments.
 
-import type std.core.Option.
+import std.core.Option.
 
 failure(message: String): Bool ->
     let _printed = eprintln(("error[terlan_pytorch_manifest]: ").append(message));

@@ -3,7 +3,7 @@
  */
 module pytorch.Strided.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::as_strided with the input storage offset. The result shares storage with the input; overlapping in-place writes have undefined upstream behavior.

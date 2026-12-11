@@ -3,7 +3,7 @@
  */
 module pytorch.TensorJoining.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Creates a block-diagonal matrix from tensors.

@@ -4,7 +4,7 @@ import pytorch.ComparisonScalar.{eq_right_int}.
 import pytorch.Tensor.{dispose, from_bool, from_float, from_ints, item_float, numel, sum}.
 import pytorch.Where.{where_float_float, where_float_int, where_float_tensor, where_indices, where_int_float, where_int_int, where_int_tensor, where_tensor_float, where_tensor_int, where_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Proves true-index extraction returns one independently owned tensor per dimension.

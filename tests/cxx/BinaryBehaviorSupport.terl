@@ -3,7 +3,7 @@ module pytorch.BinaryBehaviorSupport.
 import pytorch.Binary.{arctan2, arctan2_out, fmod_tensor, gcd_in_place, isclose, logical_and, max_dim_out, maximum}.
 import pytorch.Tensor.{DType, clone, dispose, dtype_code, is_cuda, ones_device, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exercises functional, retained-output, in-place, and multi-output Binary leaves.

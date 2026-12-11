@@ -1,9 +1,0 @@
-module=pytorch.NanToNumNative
-syntax_contract_schema=terlan-syntax-contract-v1
-syntax_contract_fingerprint_algorithm=fnv1a64
-syntax_contract_fingerprint=fnv1a64:b9e183c0575aeaba
-source_hash=16310489032541015240
-interface_hash=11264150532996895050
-interface_doc_hash=11296821775991085027
-deps=1
-pytorch.Tensor=1089416781329568890

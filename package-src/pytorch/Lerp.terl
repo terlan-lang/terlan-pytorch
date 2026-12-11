@@ -6,7 +6,7 @@ module pytorch.Lerp.
 import pytorch.LerpNative.{lerp_scalar, lerp_scalar_out, lerp_tensor as native_lerp_tensor, lerp_tensor_in_place as native_lerp_tensor_in_place, lerp_tensor_out as native_lerp_tensor_out}.
 import pytorch.Tensor.{copy_in_place, dispose}.
 
-import type pytorch.{Scalar, Tensor}.
+import pytorch.{Scalar, Tensor}.
 
 /**
  * Interpolates between tensors using an integer scalar weight.

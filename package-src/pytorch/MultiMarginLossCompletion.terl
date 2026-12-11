@@ -3,7 +3,7 @@
  */
 module pytorch.MultiMarginLossCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes multi-margin loss without class weights.

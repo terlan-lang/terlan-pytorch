@@ -7,7 +7,7 @@ import pytorch.Loss.{nll_loss_backward, nll_loss_backward_out, nll_loss_forward,
 import pytorch.NllLossCompletion.{nll_loss_default}.
 import pytorch.Tensor.{backward, clone, dispose, from_floats, from_ints, gradient, item_float, mse_loss, require_grad, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 matches(actual: Tensor, expected: Tensor): Bool ->
     let error = mse_loss(actual, expected, 1);

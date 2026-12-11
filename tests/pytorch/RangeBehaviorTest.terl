@@ -2,7 +2,7 @@ module pytorch.RangeBehaviorTest.
 
 import pytorch.Tensor.{arange, dispose, dtype_code, eye, item_float, linspace, logspace_typed_native, narrow, shape}.
 
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Tensor.{DType, Tensor}.
 
 /**
  * Reads one vector element through an independently owned one-element view.

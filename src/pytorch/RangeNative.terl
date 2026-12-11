@@ -5,8 +5,8 @@ module pytorch.RangeNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
-import type pytorch.Tensor.{DType, Device, Layout}.
+import pytorch.Tensor.
+import pytorch.Tensor.{DType, Device, Layout}.
 
 /**
  * Creates an exact arange overload with integer-preserving scalar inference and explicit option presence.

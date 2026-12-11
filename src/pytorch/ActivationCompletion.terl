@@ -3,7 +3,7 @@
  */
 module pytorch.ActivationCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact hardshrink with the public integer Scalar form.

@@ -3,7 +3,7 @@
  */
 module pytorch.UpsampleBilinear2dCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Upsamples a 4-D tensor to an explicit output size.

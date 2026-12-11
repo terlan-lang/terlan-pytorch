@@ -5,7 +5,7 @@ import pytorch.DenseCompletion.{bmm_dtype, bmm_dtype_out, mm_dtype, mm_dtype_out
 import pytorch.Tensor.{dispose, dtype, from_floats, item_bool, ones_dtype}.
 import pytorch.Unary.{all}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 same_and_dispose(actual: Tensor, expected: Tensor): Bool ->
     let comparisons = eq_tensor(actual, expected);

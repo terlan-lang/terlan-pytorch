@@ -10,7 +10,7 @@ import pytorch.Unary.{all, any, isfinite, isinf, isnan, reciprocal}.
 import std.core.Option.{None, Some}.
 import std.system.Environment.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 placed_scalar(value: Float, device: Int): Tensor ->
     let host = from_float(value);

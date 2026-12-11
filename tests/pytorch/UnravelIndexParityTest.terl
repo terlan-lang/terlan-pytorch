@@ -8,7 +8,7 @@ import pytorch.Tensor.{dispose, from_ints, item_bool}.
 import pytorch.Unary.{all}.
 import pytorch.UnravelIndex.{unravel_index}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 same_and_dispose(actual: Tensor, expected: Tensor): Bool ->
     let comparison = eq_tensor(actual, expected);

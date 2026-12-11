@@ -3,7 +3,7 @@
  */
 module pytorch.PaddingNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::constant_pad_nd with an integer or floating Scalar value.

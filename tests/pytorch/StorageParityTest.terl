@@ -4,8 +4,8 @@ import pytorch.StorageCompletion.share_memory.
 import pytorch.StorageNative.{storage_dispose, storage_from_tensor, storage_is_shared, storage_set, storage_set_in_place, storage_set_in_place_offset, storage_set_offset, storage_set_offset_out}.
 import pytorch.Tensor.{clone, dispose, from_floats, item_float, shape}.
 
-import type pytorch.StorageNative.StorageHandle.
-import type pytorch.Tensor.
+import pytorch.StorageNative.StorageHandle.
+import pytorch.Tensor.
 
 finish(target: Tensor, result: Tensor, source: Tensor, handle: StorageHandle, valid: Bool): Bool ->
     storage_dispose(handle);

@@ -6,7 +6,7 @@ module pytorch.Window.
 import pytorch.Tensor.{cpu, device_index_for, device_kind, dtype_code}.
 import pytorch.WindowNative.{window_native, window_out_native}.
 
-import type pytorch.Tensor.{DType, Device, Tensor}.
+import pytorch.Tensor.{DType, Device, Tensor}.
 
 /**
  * Constructs a periodic CPU float32 Bartlett window.

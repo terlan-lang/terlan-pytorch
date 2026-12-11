@@ -3,7 +3,7 @@
  */
 module pytorch.ExtendedActivationCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes the exact frozen ATen celu schema with integer Scalar parameters through the typed direct-ATen path.

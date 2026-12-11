@@ -6,7 +6,7 @@ module pytorch.LegacyCompletion.
 import pytorch.Linalg.{linalg_eigh, linalg_eigvalsh}.
 import pytorch.Tensor.{device_index, device_type, dtype, empty_typed_native}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Preserves Tensor.symeig's upper-triangle default and always-pair return.

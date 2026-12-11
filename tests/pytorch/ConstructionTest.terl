@@ -2,7 +2,7 @@ module pytorch.ConstructionTest.
 
 import pytorch.Tensor.{device_index, device_type, dispose, dtype, dtype_code, empty_typed_native, full_typed_native, is_contiguous, numel, ones, shape, storage_offset, strides, zeros, zeros_on}.
 
-import type pytorch.Tensor.{DType}.
+import pytorch.Tensor.{DType}.
 
 /**
  * Creates and validates one typed scalar tensor, then releases it.

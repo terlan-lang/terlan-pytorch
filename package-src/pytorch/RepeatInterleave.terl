@@ -5,7 +5,7 @@ module pytorch.RepeatInterleave.
 
 import pytorch.RepeatInterleaveNative.{repeat_indices_native, repeat_indices_out_native, repeat_indices_out_output_size_native, repeat_indices_output_size_native, repeat_scalar_dimension_native, repeat_scalar_dimension_output_size_native, repeat_scalar_flat_native, repeat_scalar_flat_output_size_native, repeat_tensor_dimension_native, repeat_tensor_dimension_output_size_native, repeat_tensor_flat_native, repeat_tensor_flat_output_size_native}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns indices repeated by each element of `repeats`.

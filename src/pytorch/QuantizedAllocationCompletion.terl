@@ -3,7 +3,7 @@
  */
 module pytorch.QuantizedAllocationCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX empty quantized leaf with default tensor options.

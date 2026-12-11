@@ -3,7 +3,7 @@
  */
 module pytorch.LinearStorageCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::bilinear without a bias tensor.

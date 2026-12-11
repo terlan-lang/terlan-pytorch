@@ -3,7 +3,7 @@
  */
 module pytorch.Indexing.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns stable or unstable sort indices along one dimension with explicit direction.

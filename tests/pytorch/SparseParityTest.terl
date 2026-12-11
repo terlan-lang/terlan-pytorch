@@ -3,7 +3,7 @@ module pytorch.SparseParityTest.
 import pytorch.Sparse.{ccol_indices, ccol_indices_copy, ccol_indices_copy_out, coalesce, col_indices, col_indices_copy, col_indices_copy_out, compressed_from_components_configured, coo_empty_configured, coo_empty_out, coo_from_components_configured, copy_sparse_to_sparse, copy_sparse_to_sparse_in_place, copy_sparse_to_sparse_out, crow_indices, crow_indices_copy, crow_indices_copy_out, dense_dim, indices, indices_copy, indices_copy_out, is_coalesced, resize_as_sparse, resize_as_sparse_in_place, resize_as_sparse_out, row_indices, row_indices_copy, row_indices_copy_out, sampled_addmm_numeric, sampled_addmm_numeric_out, sparse_dim, sparse_mask, sparse_mask_out, sparse_resize, sparse_resize_and_clear, sparse_resize_and_clear_in_place, sparse_resize_and_clear_out, sparse_resize_in_place, sparse_resize_out, to_dense, to_dense_backward_configured, to_dense_configured, to_sparse_bsc, to_sparse_bsc_configured, to_sparse_bsr, to_sparse_bsr_configured, to_sparse_configured, to_sparse_csc, to_sparse_csc_configured, to_sparse_csr, to_sparse_csr_configured, to_sparse_dimensions, values, values_copy, values_copy_out}.
 import pytorch.Tensor.{dispose, dtype, from_floats, from_ints, item_float, shape, sum, to_dtype}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Sums all tensor values and releases the temporary scalar.

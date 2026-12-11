@@ -10,7 +10,7 @@ import std.collections.List.
 import std.core.Option.{None, Some}.
 import std.system.Environment.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 placed(values: List[Float], device: Int): Tensor ->
     let host = from_floats(values, [values.length()]);

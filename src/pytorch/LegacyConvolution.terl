@@ -3,7 +3,7 @@
  */
 module pytorch.LegacyConvolution.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX THNN 2D convolution leaf.

@@ -8,7 +8,7 @@ import pytorch.View.{alias, conj}.
 import std.core.Option.{None, Some}.
 import std.system.Environment.
 
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Tensor.{DType, Tensor}.
 
 /**
  * Proves every pinned scalar-type tag has its exact LibTorch integer identity.

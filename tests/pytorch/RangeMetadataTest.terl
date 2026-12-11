@@ -2,7 +2,7 @@ module pytorch.RangeMetadataTest.
 
 import pytorch.Tensor.{arange, device_index, device_type, dispose, dtype, eye, linspace, logspace_typed_native, shape}.
 
-import type pytorch.Tensor.{DType}.
+import pytorch.Tensor.{DType}.
 
 @test
 pub range_and_identity_constructors_preserve_metadata(): Bool ->

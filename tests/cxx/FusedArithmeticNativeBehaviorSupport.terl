@@ -4,7 +4,7 @@ import pytorch.FusedArithmeticNative.{fused_arithmetic, fused_arithmetic_in_plac
 import pytorch.Tensor.{DType, clone, dispose, dtype, dtype_code, is_cuda, mul_float, ones_device, shape}.
 import pytorch.TypeRelationsNative.{allclose_native}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 tensor_matches(
     tensor: Tensor,

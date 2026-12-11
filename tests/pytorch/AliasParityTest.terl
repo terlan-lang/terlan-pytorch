@@ -5,7 +5,7 @@ import pytorch.ShapePartitionCompletion.{split_copy, split_with_sizes_copy, unbi
 import pytorch.Tensor.{dispose, from_floats, from_ints, ones}.
 import pytorch.TypeRelations.equal.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 dispose_pair(first: Tensor, second: Tensor): Unit ->
     dispose(second);

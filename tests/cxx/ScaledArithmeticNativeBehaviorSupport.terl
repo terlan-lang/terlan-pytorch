@@ -4,7 +4,7 @@ import pytorch.ScaledArithmeticNative.{scaled_scalar_float, scaled_scalar_float_
 import pytorch.Tensor.{DType, clone, dispose, dtype, dtype_code, is_cuda, mul_float, ones_device, shape}.
 import pytorch.TypeRelationsNative.{allclose_native}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 tensor_matches(tensor: Tensor, expected: Tensor, expected_cuda: Bool): Bool ->
     shape(tensor) == [2]

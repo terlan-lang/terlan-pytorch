@@ -3,7 +3,7 @@
  */
 module pytorch.Fft.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact LibTorch fft through compiler-generated CXX adaptation.

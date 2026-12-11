@@ -5,7 +5,7 @@ module pytorch.Slice.
 
 import pytorch.SliceNative.{slice_all, slice_bounds, slice_copy_all, slice_copy_bounds, slice_copy_from, slice_copy_out_all, slice_copy_out_bounds, slice_copy_out_from, slice_copy_out_until, slice_copy_until, slice_from, slice_scatter_all, slice_scatter_bounds, slice_scatter_from, slice_scatter_out_all, slice_scatter_out_bounds, slice_scatter_out_from, slice_scatter_out_until, slice_scatter_until, slice_until}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Returns an absent slice endpoint.

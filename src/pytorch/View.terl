@@ -3,7 +3,7 @@
  */
 module pytorch.View.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes the exact aten::adjoint dense view, alias, or explicit copy schema.

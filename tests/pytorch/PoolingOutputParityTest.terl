@@ -6,7 +6,7 @@ import pytorch.Shape.{adaptive_avg_pool3d}.
 import pytorch.Tensor.{adaptive_avg_pool2d, clone, dispose, from_floats, item_bool}.
 import pytorch.Unary.{all}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Compares complete tensor contents and releases both operands.

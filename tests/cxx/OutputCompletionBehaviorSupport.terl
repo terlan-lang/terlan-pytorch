@@ -6,7 +6,7 @@ import pytorch.OutputCompletionDTypeSupport.{bool_mask_on}.
 import pytorch.ShapeCompletion.{narrow_view, zero}.
 import pytorch.Tensor.{DType, abs, dispose, dispose_scalar, dtype, dtype_code, is_cuda, item, ones_device, scalar_to_float, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 value(tensor: Tensor): Float ->
     let scalar = item(tensor);

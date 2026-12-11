@@ -6,7 +6,7 @@ module pytorch.SelectionCompletion.
 import pytorch.Selection.{sort}.
 import pytorch.Tensor.{copy_in_place, dispose, gather, resize_in_place, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 pub sort_stable(
     input: Tensor,

@@ -5,7 +5,7 @@ module pytorch.LookupNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Writes tensor membership results into retained output storage.

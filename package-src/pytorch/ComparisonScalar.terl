@@ -5,7 +5,7 @@ module pytorch.ComparisonScalar.
 
 import pytorch.BinaryScalarNative.{binary_scalar_right_float, binary_scalar_right_float_in_place, binary_scalar_right_float_out, binary_scalar_right_int, binary_scalar_right_int_in_place, binary_scalar_right_int_out, binary_tensor_in_place, binary_tensor_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Writes eq comparison for two tensors into retained output storage.

@@ -3,7 +3,7 @@
  */
 module pytorch.NanquantileCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @compiler.native {pytorch.nanquantile.tensor}
 pub nanquantile_tensor(

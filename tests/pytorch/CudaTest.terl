@@ -9,7 +9,7 @@ import pytorch.TypeRelationsNative.{result_type_tensor_native}.
 import pytorch.UnravelIndex.{unravel_index}.
 import pytorch.Window.{bartlett_window, bartlett_window_on, blackman_window, blackman_window_on, hamming_window, hamming_window_on, hann_window, hann_window_on, kaiser_window, kaiser_window_on}.
 
-import type pytorch.Tensor.DType.
+import pytorch.Tensor.DType.
 
 @test
 pub cpu_cuda_cpu_matmul_preserves_exact_tensor_semantics(): Bool ->

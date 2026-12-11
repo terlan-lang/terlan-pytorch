@@ -13,8 +13,8 @@ import std.io.Console.eprintln.
 import std.io.File.
 import std.system.{Arguments, Process}.
 
-import type std.core.Option.
-import type std.data.Json.
+import std.core.Option.
+import std.data.Json.
 
 child(parent: String, relative: String): String ->
     if {

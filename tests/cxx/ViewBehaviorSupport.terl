@@ -5,7 +5,7 @@ import pytorch.ShapeCompletion.{zero}.
 import pytorch.Tensor.{DType, abs, dispose, dtype, dtype_code, is_cuda, ones_device, shape}.
 import pytorch.View.{adjoint, alias, alias_copy, atleast_1d, atleast_1d_sequence, atleast_2d, atleast_2d_sequence, atleast_3d, atleast_3d_sequence, conj, data, detach, detach_copy, imag, lift, lift_fresh, lift_fresh_copy, mH, mT, matrix_H, numpy_T, positive, ravel, real, resolve_conj, resolve_neg, squeeze, squeeze_copy, t, t_copy, view_as_complex, view_as_complex_copy, view_as_real, view_as_real_copy}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 pair_has_shapes(
     tensors: List[Tensor],

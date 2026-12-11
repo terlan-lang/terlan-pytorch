@@ -3,8 +3,8 @@ module pytorch.OptionalOutputTest.
 import pytorch.Tensor.{dispose, dispose_model, from_float, item_float, load_torchscript, torchscript_forward_optional_tensor}.
 import std.core.Option.{None, Some}.
 
-import type pytorch.Tensor.
-import type std.core.Option.
+import pytorch.Tensor.
+import std.core.Option.
 
 @test
 pub optional_tensor_output_preserves_none_and_owned_some_semantics(): Bool ->

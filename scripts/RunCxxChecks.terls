@@ -13,8 +13,8 @@ import std.io.Console.{eprintln, println}.
 import std.io.{Directory, File, Path}.
 import std.system.{Arguments, Process}.
 
-import type std.core.Option.
-import type std.system.Process.{EnvironmentEntry, Output}.
+import std.core.Option.
+import std.system.Process.{EnvironmentEntry, Output}.
 
 child(parent: String, relative: String): String ->
     if {

@@ -5,7 +5,7 @@ module pytorch.CreationCompletion.
 
 import pytorch.CreationCompletionNative.{create_configured, create_out, like_configured, like_out}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Creates a tensor with exact optional creation arguments and an integer fill scalar.

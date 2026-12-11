@@ -1,4 +1,4 @@
-module test.PytorchSgd.
+module pytorch.SgdTest.
 
 import pytorch.Optimizer.{add_parameter, checkpoint, dispose as dispose_optimizer, restore, sgd, step, step_count, zero_grad}.
 import pytorch.Tensor.{backward, dispose, from_floats, item_float, mse_loss, require_grad}.

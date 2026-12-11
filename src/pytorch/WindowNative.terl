@@ -5,8 +5,8 @@ module pytorch.WindowNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
-import type pytorch.Tensor.{DType, Device, Layout}.
+import pytorch.Tensor.
+import pytorch.Tensor.{DType, Device, Layout}.
 
 /**
  * Constructs one exact signal-processing window with explicit dtype, device, and pin-memory controls.

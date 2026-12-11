@@ -5,7 +5,7 @@ module pytorch.NumericalCompletion.
 
 import pytorch.NumericalCompletionNative.{argsort_stable_out, cdist_compute, cdist_default_compute, chain_matmul_native, chain_matmul_out_native, clone_out_default_memory, clone_out_memory, contiguous_native, cross_default_dimension, cross_dimension, cross_out_default_dimension, cross_out_dimension}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * A memory format accepted by clone and contiguous.

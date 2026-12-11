@@ -3,7 +3,7 @@
  */
 module pytorch.GluCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Writes exact aten::glu.out into retained storage.

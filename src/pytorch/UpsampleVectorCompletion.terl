@@ -3,7 +3,7 @@
  */
 module pytorch.UpsampleVectorCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact vector bicubic upsampling overload.

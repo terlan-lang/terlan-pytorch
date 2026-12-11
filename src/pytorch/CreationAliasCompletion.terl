@@ -5,9 +5,8 @@ module pytorch.CreationAliasCompletion.
 
 import pytorch.CreationCompletion.{configured, configured_float}.
 import pytorch.ResizeAsCompletion.resize_as_in_place.
-import pytorch.Tensor.{copy_in_place, device_index, device_type, dispose, dtype}.
-
-import type pytorch.{Scalar, Tensor}.
+import pytorch.Scalar.{Scalar}.
+import pytorch.Tensor.{Tensor, copy_in_place, device_index, device_type, dispose, dtype}.
 
 new_configured(input: Tensor, operation: Int, size: List[Int]): Tensor ->
     configured(
@@ -75,7 +74,7 @@ pub new_zeros(input: Tensor, size: List[Int]): Tensor ->
 pub new_full(input: Tensor, size: List[Int], fill: Scalar): Tensor ->
     if {
         fill.is_integer -> new_configured_int(input, 1, size, fill.integer_value);
-        true -> new_configured_float(input, 1, size, fill.floating_value)
+        _ -> new_configured_float(input, 1, size, fill.floating_value)
     }.
 
 new_out(output: Tensor, input: Tensor, operation: Int, size: List[Int]): Unit ->

@@ -3,7 +3,7 @@
  */
 module pytorch.TensorListTransforms.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::broadcast_tensors over one or more tensors.

@@ -10,7 +10,7 @@ import std.io.Console.eprintln.
 import std.io.{Directory, File, Path}.
 import std.system.{Arguments, Environment, Process}.
 
-import type std.core.Option.
+import std.core.Option.
 
 /**
  * Fixture pairs one output path with its stable placeholder description.

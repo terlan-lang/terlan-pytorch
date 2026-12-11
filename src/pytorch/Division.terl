@@ -3,7 +3,7 @@
  */
 module pytorch.Division.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Divides a tensor by a integer scalar through exact aten::div.Scalar.

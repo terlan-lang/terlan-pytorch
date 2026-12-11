@@ -10,7 +10,7 @@ import pytorch.Sparse.to_sparse_dimensions.
 import pytorch.Tensor.{dispose, from_floats, item_bool}.
 import pytorch.Unary.all.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @test
 pub public_sparse_addmm_matches_libtorch(): Bool ->

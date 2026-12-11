@@ -3,7 +3,7 @@
  */
 module pytorch.QuantizedNormalization.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX quantized batch-normalization leaf.

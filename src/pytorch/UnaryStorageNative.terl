@@ -3,7 +3,7 @@
  */
 module pytorch.UnaryStorageNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX unary-storage leaf for acos_out.

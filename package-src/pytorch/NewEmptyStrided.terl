@@ -5,7 +5,7 @@ module pytorch.NewEmptyStrided.
 
 import pytorch.Tensor.{device, dtype, empty_strided, layout}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Creates an empty strided tensor inheriting dtype, layout, and device.

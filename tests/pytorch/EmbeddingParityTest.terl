@@ -4,7 +4,7 @@ import pytorch.Gradients.{embedding_dense_backward_out, embedding_sparse_backwar
 import pytorch.Sparse.to_dense.
 import pytorch.Tensor.{dispose, embedding_bag, embedding_bag_padding, embedding_bag_padding_weighted, embedding_bag_public, embedding_bag_weighted, embedding_out, embedding_renorm, embedding_renorm_in_place, embedding_renorm_out, flatten, from_floats, from_ints, gather_out, item_float, narrow, shape, sum}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reads one floating-point value from a flattened tensor.

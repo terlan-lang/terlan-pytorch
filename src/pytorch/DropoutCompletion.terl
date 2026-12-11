@@ -3,7 +3,7 @@
  */
 module pytorch.DropoutCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::alpha_dropout_ mutation.

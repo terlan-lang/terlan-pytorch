@@ -6,7 +6,7 @@ module pytorch.EinsumCxxParityTest.
 import pytorch.Tensor.{dispose, from_floats, item_float, shape, sum}.
 import pytorch.TensorListTransforms.einsum.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @test
 pub einsum_composition_matches_libtorch(): Bool ->

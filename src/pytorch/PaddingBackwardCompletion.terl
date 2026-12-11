@@ -3,7 +3,7 @@
  */
 module pytorch.PaddingBackwardCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::reflection_pad1d_backward.

@@ -1,4 +1,4 @@
-module test.PytorchTraining.
+module pytorch.TrainingTest.
 
 import pytorch.Tensor.{amax, dispose, from_floats, full_float, item_float, mse_loss, shape}.
 import pytorch.Training.{batch_norm_training}.

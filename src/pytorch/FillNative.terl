@@ -3,7 +3,7 @@
  */
 module pytorch.FillNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact fill scalar behavior through the selected upstream overload.

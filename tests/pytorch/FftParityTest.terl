@@ -4,7 +4,7 @@ import pytorch.Fft.{fft, fft2, fftn, fftshift, fftshift_all, hfft, hfft2, hfftn,
 import pytorch.Tensor.{dispose, from_floats, item_float, mse_loss, shape}.
 import pytorch.View.{real}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Compares two tensors with mean-squared error and releases the scalar result.

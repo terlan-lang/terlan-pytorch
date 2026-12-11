@@ -7,7 +7,7 @@ import pytorch.HistogramCompletion.{histogram_bin_ct, histogram_bin_ct_out, hist
 import pytorch.Tensor.{dispose, from_floats, shape}.
 import pytorch.TypeRelations.allclose.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 dispose_edges(edges: List[Tensor]): Unit ->
     case edges {

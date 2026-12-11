@@ -3,7 +3,7 @@ module pytorch.ScatterBehaviorSupport.
 import pytorch.Scatter.{LegacyReduction, Reduction, scatter_add_in_place, scatter_add_out, scatter_reduce, scatter_tensor_in_place, scatter_tensor_out, scatter_tensor_reduce, scatter_value_int, scatter_value_int_in_place, scatter_value_int_out}.
 import pytorch.Tensor.{DType, clone, dispose, dtype_code, is_cuda, ones_device, shape}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 pub scatter_contracts_on(device_name: String, expected_cuda: Bool): Bool ->
     let input = ones_device([2, 3], dtype_code(DType.FLOAT64), 0, device_name);

@@ -5,7 +5,7 @@ import pytorch.IndexFillNative.{index_fill_scalar_in_place}.
 import pytorch.Tensor.{DType, clone, dispose, dtype, dtype_code, is_cuda, mul_float, mul_int, ones_device, shape}.
 import pytorch.TypeRelationsNative.{allclose_native, equal_native}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 integer_count_expected(device_name: String): Tensor ->
     let base = ones_device([3], dtype_code(DType.INT64), 0, device_name);

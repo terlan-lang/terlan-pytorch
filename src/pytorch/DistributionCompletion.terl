@@ -3,7 +3,7 @@
  */
 module pytorch.DistributionCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Samples an exponential distribution into a tensor-shaped result.

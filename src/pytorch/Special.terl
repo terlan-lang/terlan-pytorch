@@ -3,7 +3,7 @@
  */
 module pytorch.Special.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX special leaf for absolute.

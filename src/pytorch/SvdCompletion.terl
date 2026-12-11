@@ -3,7 +3,7 @@
  */
 module pytorch.SvdCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Exact generated CXX legacy SVD leaf.

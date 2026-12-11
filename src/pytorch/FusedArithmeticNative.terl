@@ -5,7 +5,7 @@ module pytorch.FusedArithmeticNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes one exact fused arithmetic schema through private generated CXX leaves selected in Terlan.

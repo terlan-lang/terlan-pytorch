@@ -3,8 +3,8 @@
  */
 module pytorch.Optimizer.
 
-import type pytorch.Tensor.
-import type std.vm.Bytes.
+import pytorch.Tensor.
+import std.vm.Bytes.
 
 /**
  * Owned optimizer resource.

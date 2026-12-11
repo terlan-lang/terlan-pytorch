@@ -3,7 +3,7 @@
  */
 module pytorch.RepeatInterleaveNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Builds repeated source indices with inferred output size.

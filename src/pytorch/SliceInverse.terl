@@ -5,7 +5,7 @@ module pytorch.SliceInverse.
 
 import pytorch.SliceInverseCompletion.{slice_inverse_all, slice_inverse_bounds, slice_inverse_from, slice_inverse_until}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 has_no_bound(values: List[Int]): Bool ->
     case values {

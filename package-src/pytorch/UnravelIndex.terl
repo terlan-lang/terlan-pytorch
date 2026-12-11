@@ -8,7 +8,7 @@ module pytorch.UnravelIndex.
 import pytorch.BinaryScalar.{floor_divide_right_int, remainder_right_int}.
 import pytorch.Tensor.{to_dtype}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 has_no_values(values: List[Int]): Bool ->
     case values {

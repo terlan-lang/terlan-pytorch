@@ -6,7 +6,7 @@ module pytorch.SparseCompletion.
 import pytorch.Sparse.to_sparse_configured.
 import pytorch.Tensor.{dispose, sum as dense_sum, sum_dimensions, to_dtype}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Converts a dense tensor to the default sparse COO layout.

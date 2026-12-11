@@ -5,7 +5,7 @@ module pytorch.ClampNative.
 
 import std.vm.Process.{exit_reason, fail}.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Clamps a tensor using explicitly present integer or floating-point scalar bounds.

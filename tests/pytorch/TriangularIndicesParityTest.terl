@@ -4,7 +4,7 @@ import pytorch.Range.{options, tril_indices, tril_indices_out, tril_indices_with
 import pytorch.Tensor.{cpu, dispose, dtype, dtype_code, from_floats, ones, shape, to_dtype}.
 import pytorch.TypeRelations.allclose.
 
-import type pytorch.Tensor.{DType, Tensor}.
+import pytorch.Tensor.{DType, Tensor}.
 
 expected(values: List[Float], wanted_dtype: DType, dimensions: List[Int]): Tensor ->
     let source = from_floats(values, dimensions);

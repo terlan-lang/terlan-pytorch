@@ -3,7 +3,7 @@
  */
 module pytorch.RandpermCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Creates a Long permutation of 0..n-1.

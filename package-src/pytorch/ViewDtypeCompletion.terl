@@ -3,7 +3,7 @@
  */
 module pytorch.ViewDtypeCompletion.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Reinterprets tensor storage with the requested scalar type.

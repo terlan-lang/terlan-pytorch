@@ -3,7 +3,7 @@
  */
 module pytorch.SliceNative.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Executes exact aten::slice.Tensor with all optional bounds. Returns a shared-storage view.

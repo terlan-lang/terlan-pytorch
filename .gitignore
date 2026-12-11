@@ -1,5 +1,5 @@
 /generated/
-/.terlan/
+**/.terlan/
 /_build/
 /fixtures/dist/
 /fixtures/models/double.pt

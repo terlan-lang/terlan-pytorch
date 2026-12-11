@@ -6,7 +6,7 @@ module pytorch.NonzeroNumpyParityTest.
 import pytorch.Tensor.{dispose, from_ints, shape}.
 import pytorch.WhereNative.nonzero_numpy.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 @test
 pub nonzero_numpy_cpu_forms_match_libtorch(): Bool ->

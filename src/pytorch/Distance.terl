@@ -3,7 +3,7 @@
  */
 module pytorch.Distance.
 
-import type pytorch.Tensor.
+import pytorch.Tensor.
 
 /**
  * Computes cosine similarity along one dimension with an explicit denominator floor.
